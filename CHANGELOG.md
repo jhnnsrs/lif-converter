@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v1.2.7 (2026-12-18)
+
+### Bug Fixes
+
+- A channel's light path is the state of a content-stored instrument, on arkitekt 19.9, rekuest 19.7
+  and mikro 16.2
+  ([`3d2ecd2`](https://github.com/jhnnsrs/lif-converter/commit/3d2ecd27edd7fd67d6ac4ef159a358b2deb430ae))
+
+
 ## v1.2.6 (2026-11-25)
 
 ### Bug Fixes
