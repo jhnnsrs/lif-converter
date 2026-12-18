@@ -19,7 +19,7 @@ with [liffile](https://pypi.org/project/liffile/):
   as `{"format": "leica-lif", "xml": …}` in the anchor's metadata blob. Each channel
   anchor gets its dye and its LUT. It also gets the sequential setting and detector that
   recorded it (gain, offset, photon-counting mode, detection band), the AOTF laser lines
-  that fired, and the pinhole in µm and Airy units, as device settings and a light path.
+  that fired, and the pinhole in µm and Airy units, as device settings and as the state of an instrument the server stores by content.
   The image anchor pins no axis, so it holds over the whole image. It carries the stand,
   objective (NA, immersion), zoom, scan speed, dwell time, averaging and the stage. It also
   carries the acquisition window, which runs from the first frame's time stamp to the last

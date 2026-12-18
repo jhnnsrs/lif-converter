@@ -26,8 +26,8 @@ Where the facts live, as checked against real files from an SP8 / STELLARIS:
   ``LifImage.tilescan``, which parses the same element).
 
 This module reads; it does not decide what kind of microscope it is reading. That, and
-the light path laid out the way that microscope is built, is `leica_instruments`; the
-`channel_lightpath` here is the generic one it falls back to.
+the instrument laid out the way that microscope is built, is `leica_instruments`; the
+`channel_instrument` here is the generic one it falls back to.
 
 Absent facts stay absent, as in the OME converter: every reader here returns ``None``
 for a missing or empty attribute, and a channel whose hardware link does not check out
@@ -43,15 +43,12 @@ from dataclasses import dataclass
 
 from mikro.api.schema import (
     BeamSplitterElementInput,
-    BeamStateInput,
     ChannelKind,
+    ChannelSpectrumInput,
     DetectorElementInput,
     LaserElementInput,
-    LightEdgeInput,
-    LightpathGraphInput,
     ObjectiveElementInput,
     ObjectiveImmersion,
-    OpticalElementInput,
     OptikitStateInput,
     PinholeElementInput,
     PortRole,
@@ -61,7 +58,7 @@ from mikro.api.schema import (
 from mikro.inputs.lightpath import in_out as _in_out
 from mikro.inputs.lightpath import port as _port
 
-from converter_metadata import device, devices, setting, text
+from converter_metadata import InstrumentPath, device, devices, setting, slug, text
 
 logger = logging.getLogger(__name__)
 
@@ -836,74 +833,67 @@ def channel_optikit(channel: LeicaChannel) -> OptikitStateInput | None:
 # ---------------------------------------------------------------------------
 
 
-def channel_lightpath(
+def channel_instrument(
     channel: LeicaChannel,
     scan: LeicaScan | None,
-    sample_label: str,
-) -> LightpathGraphInput | None:
-    """The light path for one channel, as far as LAS X recorded it.
+) -> OptikitStateInput | None:
+    """The instrument one channel went through, and how it was set, as far as LAS X recorded it.
 
     Lines → (combiner) → objective → sample → objective → pinhole → detector, each hop
-    only where the file names the element. Built from one ``hops`` list, as in the OME
-    converter, so that an edge cannot name a port its element does not declare.
+    only where the file names the element.
     """
+    path = InstrumentPath("leica.confocal")
     detector = channel.detector
-    band = (
-        SpectrumInput(min=nm(detector.band_nm[0]), max=nm(detector.band_nm[1]))
-        if detector and detector.band_nm
-        else None
-    )
-    excitation_beam = BeamStateInput(
-        wavelength=nm(channel.lines[0].wavelength_nm)
-        if len(channel.lines) == 1
-        else None,
-    )
-    emission_beam = BeamStateInput(
-        wavelength=nm(sum(detector.band_nm) / 2) if detector and detector.band_nm else None,
-        mode_hint=detector.mode if detector else None,
-    )
+    excitation = {
+        "wavelength": nm(channel.lines[0].wavelength_nm) if len(channel.lines) == 1 else None
+    }
+    emission = {
+        "wavelength": nm(sum(detector.band_nm) / 2) if detector and detector.band_nm else None,
+        "mode_hint": detector.mode if detector else None,
+    }
     immersion = scan.immersion_kind if scan else None
     medium = immersion.value if immersion is not None else "AIR"
-
-    elements: list[OpticalElementInput] = []
-    hops: list[tuple[str, str, str, str, BeamStateInput | None, str]] = []
     tail: tuple[str, str] | None = None
 
     for index, line in enumerate(channel.lines):
-        elements.append(
+        path.add(
             LaserElementInput(
                 id=f"line-{index}",
                 label=f"{line.source or 'Laser'} {line.wavelength_nm:g} nm",
                 nominal_wavelength=nm(line.wavelength_nm),
                 channel=ChannelKind.FREE_SPACE,
                 ports=[_port("out", "output", PortRole.OUTPUT)],
-            )
+            ),
+            setting("aotf-intensity-percent", number=line.intensity_percent),
+            on=True,
         )
     if len(channel.lines) == 1:
         tail = ("line-0", "out")
     elif len(channel.lines) > 1:
+        # The AOTF is what actually merges the lines on a Leica point scanner; an input
+        # per line, named by the line, so channels with other lines share it.
+        labels = {e.id: e.label for e in path.elements}
+        inputs = {i: f"in-{slug(labels.get(f'line-{i}') or str(i))}" for i in range(len(channel.lines))}
         ports = [
-            _port(f"in-{i}", f"line {i}", PortRole.INPUT)
+            _port(inputs[i], labels.get(f"line-{i}") or f"line {i}", PortRole.INPUT)
             for i in range(len(channel.lines))
         ]
         ports.append(_port("out", "combined", PortRole.OUTPUT))
-        # The AOTF is what actually merges the lines on a Leica point scanner.
-        elements.append(BeamSplitterElementInput(id="aotf", label="AOTF", ports=ports))
+        path.add(BeamSplitterElementInput(id="aotf", label="AOTF", ports=ports))
         for i in range(len(channel.lines)):
-            hops.append((f"line-{i}", "out", "aotf", f"in-{i}", None, "AIR"))
+            path.hop((f"line-{i}", "out"), ("aotf", inputs[i]))
         tail = ("aotf", "out")
 
     has_objective = scan is not None and (
         scan.objective_name or scan.numerical_aperture or scan.magnification
     )
     if has_objective:
-        elements.append(
+        path.add(
             ObjectiveElementInput(
                 id="objective",
                 label=scan.objective_name or "Objective",
                 brand="Leica",
                 model=scan.objective_name,
-                serial_number=scan.objective_number,
                 magnification=scan.magnification,
                 numerical_aperture=scan.numerical_aperture,
                 immersion_medium=immersion,
@@ -915,75 +905,64 @@ def channel_lightpath(
                 ],
             )
         )
-        if tail is not None:
-            hops.append((*tail, "objective", "illum-in", excitation_beam, "AIR"))
+        path.hop(tail, ("objective", "illum-in"), excitation)
         tail = ("objective", "illum-out")
 
-    elements.append(
+    path.add(
         SampleElementInput(
             id="sample",
-            label=sample_label,
-            description=f"stained for {channel.label}" if channel.label else None,
+            label="Sample",
             ports=[
                 _port("illum-in", "illuminated volume", PortRole.INPUT),
-                _port("em-out", "fluorescence", PortRole.OUTPUT, band),
+                _port("em-out", "fluorescence", PortRole.OUTPUT),
             ],
         )
     )
-    if tail is not None:
-        hops.append((*tail, "sample", "illum-in", excitation_beam, medium))
+    path.hop(tail, ("sample", "illum-in"), excitation, medium)
     tail = ("sample", "em-out")
 
     if has_objective:
-        hops.append((*tail, "objective", "det-in", emission_beam, medium))
+        path.hop(tail, ("objective", "det-in"), emission, medium)
         tail = ("objective", "det-out")
 
     if channel.pinhole_m is not None:
-        elements.append(
-            PinholeElementInput(
-                id="pinhole",
-                label="Confocal pinhole"
-                + (
-                    f" ({channel.pinhole_airy:.2f} AU)"
-                    if channel.pinhole_airy is not None
-                    else ""
-                ),
-                diameter=um(channel.pinhole_m),
-                ports=_in_out(),
-            )
+        path.add(
+            PinholeElementInput(id="pinhole", label="Confocal pinhole", ports=_in_out()),
+            setting("airy-units", number=channel.pinhole_airy),
+            diameter=um(channel.pinhole_m),
         )
-        hops.append((*tail, "pinhole", "in", emission_beam, "AIR"))
+        path.hop(tail, ("pinhole", "in"), emission)
         tail = ("pinhole", "out")
 
     if detector is not None:
-        elements.append(
+        path.add(
             DetectorElementInput(
                 id="detector",
                 label=detector.name or "Detector",
                 manufacturer="Leica",
                 model=detector.type,
-                gain=detector.gain,
-                ports=[_port("in", "sensor", PortRole.INPUT, band)],
-            )
+                ports=[_port("in", "sensor", PortRole.INPUT)],
+            ),
+            gain=detector.gain,
+            offset=detector.offset,
         )
-        hops.append((*tail, "detector", "in", emission_beam, "AIR"))
+        path.hop(tail, ("detector", "in"), emission)
 
-    if len(elements) < 2 or not hops:
+    return path.state(channel=channel_spectrum(channel))
+
+
+def channel_spectrum(channel: LeicaChannel) -> ChannelSpectrumInput | None:
+    """What the channel excited and detected: one fired line, and the detection band."""
+    detector = channel.detector
+    band = detector.band_nm if detector else None
+    excitation = channel.lines[0].wavelength_nm if len(channel.lines) == 1 else None
+    if excitation is None and band is None:
         return None
-
-    edges = [
-        LightEdgeInput(
-            id=f"{src}:{src_port}->{dst}:{dst_port}",
-            source_element_id=src,
-            source_port_id=src_port,
-            target_element_id=dst,
-            target_port_id=dst_port,
-            beam=beam,
-            medium=medium_,
-        )
-        for src, src_port, dst, dst_port, beam, medium_ in hops
-    ]
-    return LightpathGraphInput(elements=elements, edges=edges)
+    return ChannelSpectrumInput(
+        excitation=nm(excitation),
+        emission=nm(sum(band) / 2) if band else None,
+        detection=SpectrumInput(min=nm(band[0]), max=nm(band[1])) if band else None,
+    )
 
 
 # ---------------------------------------------------------------------------

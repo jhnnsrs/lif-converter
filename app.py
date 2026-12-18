@@ -11,7 +11,7 @@ in, and where the stage put every tile. See `leica_metadata`.
 Everything the file says about an image is pinned to a *coordinate*: facts true of the
 whole image (the Leica XML record, the stand, the objective, the scanner, the stage, when
 it was acquired) hang off the anchor that pins no axis; facts true of one channel (its
-histogram, dye, detector, laser lines, light path) hang off that channel's anchor.
+histogram, dye, detector, laser lines, instrument) hang off that channel's anchor.
 Physical scale is an edge, not a property. An image shares the file's micrometer world
 only where the file says where it sits along EVERY spatial axis it has: x and y, and z
 for a stack (`world_offsets`). Sharing a space is the claim that positions in it compare,
@@ -917,26 +917,20 @@ def channel_specs(
 def channel_anchors(
     specs: Sequence[ChannelSpec],
     acquisition: LeicaAcquisition,
-    sample_label: str,
     leica_dims: Mapping[str, LeicaDimension] | None = None,
 ) -> list[CoordinateAnchorInput]:
-    """One anchor per channel: its contrast window, its identity, its optics — laid out
-    the way the instrument that recorded it is built."""
+    """One anchor per channel: its contrast window, its identity, its microscope state —
+    naming the instrument laid out the way the one that recorded it is built."""
+    # One instrument for every channel: each state says which part of it was used.
+    microscopes = acquisition.channel_microscopes([spec.leica for spec in specs], leica_dims)
     return [
         CoordinateAnchorInput(
             axis_anchors=(AxisAnchorInput(axis="c", value=spec.index),),
             value_histogram=spec.histogram,
             label=LabelInput(label=spec.label),
-            microscope=(
-                acquisition.channel_devices(spec.leica) if spec.leica is not None else None
-            ),
-            light_graph=(
-                acquisition.channel_lightpath(spec.leica, sample_label, leica_dims)
-                if spec.leica is not None
-                else None
-            ),
+            microscope=microscope,
         )
-        for spec in specs
+        for spec, microscope in zip(specs, microscopes, strict=True)
     ]
 
 
@@ -1496,7 +1490,7 @@ def convert_tile(
             image_anchor(
                 file, image, tile, acquisition, leica_dims, centre, scale_note, whole_window
             ),
-            *channel_anchors(specs, acquisition, text(image.name) or "Sample", leica_dims),
+            *channel_anchors(specs, acquisition, leica_dims),
             # When each timepoint was taken: intervals a nominal increment cannot state.
             *(
                 CoordinateAnchorInput(

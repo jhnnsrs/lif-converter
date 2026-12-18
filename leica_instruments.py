@@ -13,7 +13,7 @@ The family is read from the ``HardwareSetting`` attachment's ``SystemTypeName``
 LAS AF files, and — for widefield, first — from the setting definition being a camera
 one. Names are matched loosely (case, spaces and dashes ignored) because only
 ``STELLARIS 5`` has been seen in a real file. Anything not recognised is the generic
-`LeicaInstrument`, whose light path is exactly `leica_metadata.channel_lightpath`.
+`LeicaInstrument`, whose instrument is exactly `leica_metadata.channel_instrument`.
 
 Recorded and modelled are kept apart. An element the file names (a laser line, the AOBS
 it set, the TD dichroic in its wheel, the detector, the pinhole) is recorded. An element
@@ -21,10 +21,10 @@ only the instrument's design implies (the scanner, the spectral selector, a coup
 the lines that bypass the AOBS must take) is labelled "(implied)", says which model
 implied it where the element can carry a description, and never carries a number.
 
-mikro has no instrument entity, so the identification rides on the ``microscope`` device
-as settings: ``instrument-model`` (this module's key, e.g. ``leica.stellaris``),
-``family``, ``variant``, ``system-type``, the system as ``model`` and the stand as
-``stand``.
+Each channel's graph goes inline as the anchor's instrument, which the server stores by
+content; what this acquisition set (gain, pinhole, lines, AOBS notches) goes into the
+state. The identification rides on the ``microscope`` device: ``instrument-model``
+(e.g. ``leica.stellaris``), ``family``, ``variant``, ``system-type``, ``model``, ``stand``.
 """
 
 from __future__ import annotations
@@ -34,25 +34,25 @@ import logging
 import re
 import xml.etree.ElementTree as ET
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass
+from typing import Any
 
 from mikro.api.schema import (
     BeamSplitterElementInput,
-    BeamStateInput,
     CCDElementInput,
     ChannelKind,
+    ChannelSpectrumInput,
     DetectorElementInput,
     FilterElementInput,
     FilterKind,
     LampElementInput,
     LaserElementInput,
-    LightEdgeInput,
-    LightpathGraphInput,
     LightPortInput,
     MirrorElementInput,
     ObjectiveElementInput,
     OpticalElementInput,
     OptikitStateInput,
+    OtherElementInput,
     PinholeElementInput,
     PortRole,
     SampleElementInput,
@@ -61,8 +61,21 @@ from mikro.api.schema import (
 from mikro.inputs.lightpath import in_out as _in_out
 from mikro.inputs.lightpath import port as _port
 
-from converter_metadata import device, devices, setting
-from leica_legacy import has_legacy_records, legacy_channels, legacy_scan, legacy_system_name
+from converter_metadata import (
+    InstrumentPath,
+    device,
+    devices,
+    merge_states,
+    setting,
+    share_instrument,
+    slug,
+)
+from leica_legacy import (
+    has_legacy_records,
+    legacy_channels,
+    legacy_scan,
+    legacy_system_name,
+)
 from leica_metadata import (
     LaserLine,
     LeicaChannel,
@@ -70,8 +83,9 @@ from leica_metadata import (
     LeicaDimension,
     LeicaScan,
     LeicaSystem,
-    channel_lightpath,
+    channel_instrument,
     channel_optikit,
+    channel_spectrum,
     leica_channels,
     leica_scan,
     leica_system,
@@ -87,9 +101,6 @@ from leica_widefield import (
 )
 
 logger = logging.getLogger(__name__)
-
-Hop = tuple[str, str, str, str, BeamStateInput | None, str]
-
 
 # ---------------------------------------------------------------------------
 # Reading an image
@@ -139,58 +150,8 @@ def normalised(name: str | None) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Building a light path
+# Building an instrument
 # ---------------------------------------------------------------------------
-
-
-@dataclass
-class _Path:
-    """Elements and the hops between them, built together so that no edge can name a
-    port its element does not declare (nothing checks that before the server does)."""
-
-    model: str
-    elements: list[OpticalElementInput] = field(default_factory=list)
-    hops: list[Hop] = field(default_factory=list)
-
-    def add(self, element: OpticalElementInput) -> OpticalElementInput:
-        self.elements.append(element)
-        return element
-
-    def hop(
-        self,
-        source: tuple[str, str] | None,
-        target: tuple[str, str],
-        beam: BeamStateInput | None,
-        medium: str = "AIR",
-    ) -> None:
-        if source is not None:
-            self.hops.append((*source, *target, beam, medium))
-
-    def implied(self, label: str) -> str:
-        return f"{label} (implied)"
-
-    @property
-    def implied_note(self) -> str:
-        return f"implied by {self.model}"
-
-    def graph(self) -> LightpathGraphInput | None:
-        if len(self.elements) < 2 or not self.hops:
-            return None
-        return LightpathGraphInput(
-            elements=self.elements,
-            edges=[
-                LightEdgeInput(
-                    id=f"{src}:{src_port}->{dst}:{dst_port}",
-                    source_element_id=src,
-                    source_port_id=src_port,
-                    target_element_id=dst,
-                    target_port_id=dst_port,
-                    beam=beam,
-                    medium=medium,
-                )
-                for src, src_port, dst, dst_port, beam, medium in self.hops
-            ],
-        )
 
 
 def _four_ports(band: SpectrumInput | None = None) -> list[LightPortInput]:
@@ -211,7 +172,6 @@ def _objective(scan: LeicaScan | None) -> ObjectiveElementInput | None:
         label=scan.objective_name or "Objective",
         brand="Leica",
         model=scan.objective_name,
-        serial_number=scan.objective_number,
         magnification=scan.magnification,
         numerical_aperture=scan.numerical_aperture,
         immersion_medium=scan.immersion_kind,
@@ -312,17 +272,16 @@ class LeicaInstrument:
     def channel_devices(self, channel: LeicaChannel) -> OptikitStateInput | None:
         return channel_optikit(channel)
 
-    # -- the light path ---------------------------------------------------------
+    # -- the instrument -------------------------------------------------------
 
-    def channel_lightpath(
+    def channel_instrument(
         self,
         channel: LeicaChannel,
         scan: LeicaScan | None,
-        sample_label: str,
         widefield: WidefieldSetting | None = None,
         dims: Mapping[str, LeicaDimension] | None = None,
-    ) -> LightpathGraphInput | None:
-        return channel_lightpath(channel, scan, sample_label)
+    ) -> OptikitStateInput | None:
+        return channel_instrument(channel, scan)
 
 
 @dataclass(frozen=True)
@@ -346,26 +305,29 @@ class ConfocalInstrument(LeicaInstrument):
         base = re.sub(r"\s*\d+$", "", detector.name or "").strip()
         return base or detector.type
 
-    def channel_lightpath(
+    def channel_instrument(
         self,
         channel: LeicaChannel,
         scan: LeicaScan | None,
-        sample_label: str,
         widefield: WidefieldSetting | None = None,
         dims: Mapping[str, LeicaDimension] | None = None,
-    ) -> LightpathGraphInput | None:
-        path = _Path(self.key)
+    ) -> OptikitStateInput | None:
+        path = InstrumentPath(self.key)
         detector = channel.detector
         placement = detector.placement if detector else "descanned"
         band = _band(detector)
         medium = _medium(scan)
-        excitation = BeamStateInput(
-            wavelength=nm(channel.lines[0].wavelength_nm) if len(channel.lines) == 1 else None
-        )
-        emission = BeamStateInput(
-            wavelength=nm(sum(detector.band_nm) / 2) if detector and detector.band_nm else None,
-            mode_hint=detector.mode if detector else None,
-        )
+        excitation = {
+            "wavelength": nm(channel.lines[0].wavelength_nm)
+            if len(channel.lines) == 1
+            else None
+        }
+        emission = {
+            "wavelength": nm(sum(detector.band_nm) / 2)
+            if detector and detector.band_nm
+            else None,
+            "mode_hint": detector.mode if detector else None,
+        }
         if placement == "transmitted":
             emission = excitation
 
@@ -379,7 +341,10 @@ class ConfocalInstrument(LeicaInstrument):
                     nominal_wavelength=nm(line.wavelength_nm),
                     channel=ChannelKind.FREE_SPACE,
                     ports=[_port("out", "output", PortRole.OUTPUT)],
-                )
+                ),
+                setting("aotf-intensity-percent", number=line.intensity_percent),
+                setting("aobs-intensity-percent", number=line.aobs_intensity),
+                on=True,
             )
         for j, line in enumerate(channel.sted_lines):
             path.add(
@@ -389,7 +354,9 @@ class ConfocalInstrument(LeicaInstrument):
                     nominal_wavelength=nm(line.wavelength_nm),
                     channel=ChannelKind.FREE_SPACE,
                     ports=[_port("out", "output", PortRole.OUTPUT)],
-                )
+                ),
+                setting("pulsed", flag=line.pulsed),
+                on=True,
             )
 
         # The main splitter, and which lines pass it.
@@ -407,9 +374,12 @@ class ConfocalInstrument(LeicaInstrument):
         else:
             through += sted
 
-        tail = self.combine(path, through, excitation)
+        tail = self.combine(path, through)
         if splitter is not None:
-            path.add(splitter)
+            notches = ", ".join(
+                f"{channel.lines[i].wavelength_nm:g}" for i in aobs_lines
+            )
+            path.add(splitter, setting("notches-nm", string=notches or None))
             path.hop(tail, (splitter.id, "ex-in"), excitation)
             tail = (splitter.id, "ex-out")
 
@@ -434,7 +404,7 @@ class ConfocalInstrument(LeicaInstrument):
                 )
             )
             for k, source in enumerate(bypass):
-                path.hop((source, "out"), ("coupling", f"in-{k}"), None)
+                path.hop((source, "out"), ("coupling", f"in-{k}"))
             path.hop(tail, ("coupling", "ex-in"), excitation)
             tail = ("coupling", "ex-out")
 
@@ -460,16 +430,9 @@ class ConfocalInstrument(LeicaInstrument):
         sample_ports.append(
             _port("trans-out", "transmitted light", PortRole.OUTPUT)
             if placement == "transmitted"
-            else _port("em-out", "fluorescence", PortRole.OUTPUT, band)
+            else _port("em-out", "fluorescence", PortRole.OUTPUT)
         )
-        path.add(
-            SampleElementInput(
-                id="sample",
-                label=sample_label,
-                description=f"stained for {channel.label}" if channel.label else None,
-                ports=sample_ports,
-            )
-        )
+        path.add(SampleElementInput(id="sample", label="Sample", ports=sample_ports))
         path.hop(tail, ("sample", "illum-in"), excitation, medium)
 
         if placement == "transmitted":
@@ -487,16 +450,10 @@ class ConfocalInstrument(LeicaInstrument):
                 if channel.pinhole_m is not None:
                     path.add(
                         PinholeElementInput(
-                            id="pinhole",
-                            label="Confocal pinhole"
-                            + (
-                                f" ({channel.pinhole_airy:.2f} AU)"
-                                if channel.pinhole_airy is not None
-                                else ""
-                            ),
-                            diameter=um(channel.pinhole_m),
-                            ports=_in_out(),
-                        )
+                            id="pinhole", label="Confocal pinhole", ports=_in_out()
+                        ),
+                        setting("airy-units", number=channel.pinhole_airy),
+                        diameter=um(channel.pinhole_m),
                     )
                     path.hop(tail, ("pinhole", "in"), emission)
                     tail = ("pinhole", "out")
@@ -507,8 +464,10 @@ class ConfocalInstrument(LeicaInstrument):
                             label=path.implied(self.spectral_label),
                             description=path.implied_note,
                             filter_kind=FilterKind.TUNEABLE,
-                            ports=_in_out(band),
-                        )
+                            ports=_in_out(),
+                        ),
+                        # Tuned per channel, so the band is state, not hardware.
+                        band=band,
                     )
                     path.hop(tail, ("spectral", "in"), emission)
                     tail = ("spectral", "out")
@@ -521,31 +480,40 @@ class ConfocalInstrument(LeicaInstrument):
                     manufacturer="Leica",
                     model=self.detector_model(detector),
                     serial_number=detector.vendor_serial,
-                    gain=detector.gain,
-                    ports=[_port("in", "sensor", PortRole.INPUT, band)],
-                )
+                    ports=[_port("in", "sensor", PortRole.INPUT)],
+                ),
+                gain=detector.gain,
+                offset=detector.offset,
             )
             path.hop(tail, ("detector", "in"), emission)
 
-        return path.graph()
+        return path.state(channel=channel_spectrum(channel))
 
     def combine(
-        self, path: _Path, sources: Sequence[str], beam: BeamStateInput | None
+        self, path: InstrumentPath, sources: Sequence[str]
     ) -> tuple[str, str] | None:
         """The lines into one beam: through the AOTF where there is more than one."""
         if not sources:
             return None
         if len(sources) == 1:
             return (sources[0], "out")
-        ports = [_port(f"in-{i}", source, PortRole.INPUT) for i, source in enumerate(sources)]
+        # An input per line, named by the line: channels with other lines share the AOTF.
+        labels = {e.id: e.label for e in path.elements}
+        inputs = {
+            source: f"in-{slug(labels.get(source) or source)}" for source in sources
+        }
+        ports = [
+            _port(inputs[source], labels.get(source) or source, PortRole.INPUT)
+            for source in sources
+        ]
         ports.append(_port("out", "combined", PortRole.OUTPUT))
         path.add(BeamSplitterElementInput(id="aotf", label="AOTF", ports=ports))
-        for i, source in enumerate(sources):
-            path.hop((source, "out"), ("aotf", f"in-{i}"), None)
+        for source in sources:
+            path.hop((source, "out"), ("aotf", inputs[source]))
         return ("aotf", "out")
 
     def main_splitter(
-        self, path: _Path, channel: LeicaChannel, aobs_lines: Sequence[int]
+        self, path: InstrumentPath, channel: LeicaChannel, aobs_lines: Sequence[int]
     ) -> OpticalElementInput | None:
         """The AOBS the file set, else the dichroic its wheel names, else nothing —
         except on an instrument that is never without its AOBS.
@@ -553,15 +521,12 @@ class ConfocalInstrument(LeicaInstrument):
         Not yet added to `path`: it goes in after the lines are combined in front of it.
         """
         if aobs_lines:
-            notches = ", ".join(f"{channel.lines[i].wavelength_nm:g}" for i in aobs_lines)
-            return (
-                BeamSplitterElementInput(
-                    id="aobs",
-                    label=f"AOBS ({notches} nm)",
-                    manufacturer="Leica",
-                    model="AOBS",
-                    ports=_four_ports(),
-                )
+            return BeamSplitterElementInput(
+                id="aobs",
+                label="AOBS",
+                manufacturer="Leica",
+                model="AOBS",
+                ports=_four_ports(),
             )
         if channel.beam_splitter:
             return (
@@ -677,23 +642,20 @@ class Widefield(LeicaInstrument):
         found = devices(*kept, extra)
         return OptikitStateInput(devices=found) if found else None
 
-    def channel_lightpath(
+    def channel_instrument(
         self,
         channel: LeicaChannel,
         scan: LeicaScan | None,
-        sample_label: str,
         widefield: WidefieldSetting | None = None,
         dims: Mapping[str, LeicaDimension] | None = None,
-    ) -> LightpathGraphInput | None:
-        path = _Path(self.key)
+    ) -> OptikitStateInput | None:
+        path = InstrumentPath(self.key)
         camera: WidefieldChannel | None = channel.widefield  # type: ignore[assignment]
         medium = _medium(scan)
-        excitation = BeamStateInput(
-            wavelength=nm(camera.excitation_nm) if camera and camera.excitation_nm else None
-        )
-        emission = BeamStateInput(
-            wavelength=nm(camera.emission_nm) if camera and camera.emission_nm else None
-        )
+        excitation_nm = camera.excitation_nm if camera else None
+        emission_nm = camera.emission_nm if camera else None
+        excitation = {"wavelength": nm(excitation_nm) if excitation_nm else None}
+        emission = {"wavelength": nm(emission_nm) if emission_nm else None}
 
         path.add(
             LampElementInput(
@@ -728,8 +690,7 @@ class Widefield(LeicaInstrument):
         path.add(
             SampleElementInput(
                 id="sample",
-                label=sample_label,
-                description=f"stained for {channel.label}" if channel.label else None,
+                label="Sample",
                 ports=[
                     _port("illum-in", "illuminated field", PortRole.INPUT),
                     _port("em-out", "emitted light", PortRole.OUTPUT),
@@ -755,10 +716,18 @@ class Widefield(LeicaInstrument):
                 model=name,
                 resolution=[x.count, y.count] if x is not None and y is not None else None,
                 ports=[_port("in", "sensor", PortRole.INPUT)],
-            )
+            ),
+            gain=camera.gain if camera else None,
         )
         path.hop(tail, ("camera", "in"), emission)
-        return path.graph()
+        spectrum = (
+            ChannelSpectrumInput(
+                excitation=excitation["wavelength"], emission=emission["wavelength"]
+            )
+            if excitation_nm or emission_nm
+            else None
+        )
+        return path.state(channel=spectrum)
 
 
 GENERIC = LeicaInstrument()
@@ -800,15 +769,89 @@ class LeicaAcquisition:
     def channel_devices(self, channel: LeicaChannel) -> OptikitStateInput | None:
         return self.instrument.channel_devices(channel)
 
-    def channel_lightpath(
+    def channel_instrument(
         self,
         channel: LeicaChannel,
-        sample_label: str,
         dims: Mapping[str, LeicaDimension] | None = None,
-    ) -> LightpathGraphInput | None:
-        return self.instrument.channel_lightpath(
-            channel, self.scan, sample_label, self.widefield, dims
+    ) -> OptikitStateInput | None:
+        return self.instrument.channel_instrument(channel, self.scan, self.widefield, dims)
+
+    def channel_microscope(
+        self,
+        channel: LeicaChannel,
+        dims: Mapping[str, LeicaDimension] | None = None,
+    ) -> OptikitStateInput | None:
+        """The channel anchor's whole microscope state: devices, instrument and settings."""
+        return merge_states(self.channel_devices(channel), self.channel_instrument(channel, dims))
+
+    def channel_microscopes(
+        self,
+        channels: Sequence[LeicaChannel | None],
+        dims: Mapping[str, LeicaDimension] | None = None,
+    ) -> list[OptikitStateInput | None]:
+        """Every channel's state, naming one instrument whose elements are keyed as parts."""
+        shared = share_instrument(
+            [self.channel_microscope(c, dims) if c is not None else None for c in channels]
         )
+        return [key_parts(state, self.system, self.scan) for state in shared]
+
+
+#: Keys for identifiers no vendor issued: stable for this converter only.
+NAMESPACE = "lif-converter"
+
+
+def part_key(
+    element: Any, system_serial: str | None, scan: LeicaScan | None
+) -> str | None:
+    """The part an element is, keyed by who issued the identifier; None when nothing names it.
+
+    Leica issues objective article numbers and detector serials, so those keys meet across
+    converters. Lines, cameras and cubes have only a name, which means something only on
+    one system: those are keyed by this converter, with the system's serial.
+    """
+    role = element.id.split("-")[0]  # `detector-hyd-s-1`, `line-0`: the role comes first
+    if role == "objective":
+        if scan is not None and scan.objective_number:
+            return f"leica:article:{scan.objective_number.strip()}"
+        name = slug(element.model or "")
+        return f"{NAMESPACE}:objective:{name}" if name else None
+    if role == "detector" and element.serial_number:
+        return f"leica:serial:{element.serial_number.strip()}"
+    if role in ("detector", "line", "sted", "camera", "cube") and system_serial:
+        # A detector's label is its position on this system ("HyD S 1"); its model is not.
+        name = slug(element.label if role == "detector" else element.model or element.label or "")
+        kind = "laser" if role in ("line", "sted") else role
+        return f"{NAMESPACE}:{kind}:{system_serial}:{name}" if name else None
+    return None
+
+
+def key_parts(
+    state: OptikitStateInput | None, system: LeicaSystem | None, scan: LeicaScan | None
+) -> OptikitStateInput | None:
+    """Each element keyed as its part, and the stand added as one: what ties every
+    acquisition of this microscope together, whatever its light path."""
+    if state is None or state.instrument_graph is None:
+        return state
+    serial = (scan.system_serial_number or "").strip() if scan else ""
+    elements = [
+        element.model_copy(update={"part_key": part_key(element, serial or None, scan)})
+        for element in state.instrument_graph.elements
+    ]
+    if serial:
+        elements.append(
+            OtherElementInput(
+                id="stand",
+                label=(system.name if system and system.name else None)
+                or "Leica microscope",
+                manufacturer="Leica Microsystems",
+                model=(system.name if system else None)
+                or (scan.microscope_model if scan else None),
+                serial_number=serial,
+                part_key=f"leica:system:{serial}",
+            )
+        )
+    graph = state.instrument_graph.model_copy(update={"elements": tuple(elements)})
+    return state.model_copy(update={"instrument_graph": graph})
 
 
 def read_acquisition(image_el: ET.Element) -> LeicaAcquisition:

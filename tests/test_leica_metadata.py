@@ -287,14 +287,14 @@ def test_a_snapshot_in_pixels_has_no_spacing():
     assert dims["X"].spacing_um is None
 
 
-def test_channel_optikit_and_lightpath(dp):
+def test_channel_optikit_and_instrument(dp):
     scan = L.leica_scan(dp)
     _, _, third, _ = L.leica_channels(dp)
     state = L.channel_optikit(third)
     labels = [d.label for d in state.devices]
     assert labels == ["channel-2", "detector-2", "laser-2-0", "laser-2-1", "pinhole-2"]
 
-    graph = L.channel_lightpath(third, scan, "DP_5_1")
+    graph = L.channel_instrument(third, scan).instrument_graph
     kinds = [type(e).__name__ for e in graph.elements]
     assert kinds == [
         "LaserElementInput",
@@ -315,9 +315,9 @@ def test_channel_optikit_and_lightpath(dp):
     assert {edge.medium for edge in graph.edges if "sample" in edge.id} == {"GLYCEROL"}
 
 
-def test_a_channel_with_nothing_attached_has_no_lightpath():
+def test_a_channel_with_nothing_attached_has_no_instrument():
     bare = L.LeicaChannel(0, "Gray", 8, None, None, None, (), None, None, None)
-    assert L.channel_lightpath(bare, None, "x") is None
+    assert L.channel_instrument(bare, None) is None
 
 
 def test_the_record_is_leica_xml_not_ome(dp):
