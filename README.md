@@ -86,6 +86,19 @@ datasets it made. If one image or tile fails, it is logged and the rest still co
 FLIM images, and XLEF/XLIF experiments (whose sidecar files are not uploaded), are
 refused.
 
+## Checked against
+
+`tests/golden` holds two readings of each real sample file: Bio-Formats', which this converter does
+not use, and what the converter sent when it was last reviewed. The tests run the whole action and
+compare every image: size, type, pixels, pixel size, objective, stage, time, and per channel its
+name, wavelengths, exposure and pinhole. Where the two readers differ on purpose,
+`tests/known.py` says why.
+
+- `uv run pytest` checks nine public files packed in `tests/data` (SP8, STELLARIS 8, STED, FLIM,
+  two-photon, Raman, spectral scans), most with their pixels zeroed.
+- `LIF_SAMPLES=/folder uv run pytest` checks every file there that has a golden file.
+- `uv run --with bffile python tests/make_golden.py FILE...` writes a golden file (needs Java).
+
 ## Developing
 
 ```sh

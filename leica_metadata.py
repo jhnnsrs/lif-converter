@@ -62,9 +62,9 @@ from converter_metadata import InstrumentPath, device, devices, setting, slug, t
 
 logger = logging.getLogger(__name__)
 
-# Leica's dimension ids, as far as this converter places them. Anything else (lambda,
-# rotation, …) still reaches the array as an INDEX axis; it just has no place in space.
-DIMENSION_LABEL = {1: "X", 2: "Y", 3: "Z", 4: "T", 10: "M"}
+# Leica's dimension ids, as far as this converter reads them; λ is the emission scanned, Λ the
+# excitation. Anything else (rotation, …) still reaches the array as an INDEX axis.
+DIMENSION_LABEL = {1: "X", 2: "Y", 3: "Z", 4: "T", 5: "λ", 9: "Λ", 10: "M"}
 
 # The LUT names LAS X ships, as the colour each draws a channel in. A user-defined LUT
 # carries any other name, and has no colour this converter can claim — it falls through
@@ -129,19 +129,23 @@ def um(meters: float | None) -> str | None:
     """A length Leica wrote in metres, as a Length scalar string in micrometers."""
     if meters is None:
         return None
-    return f"{meters * 1e6:g} um"
+    # `:g` alone keeps six digits: a stage at 70668.645 um would lose its nanometres.
+    return f"{meters * 1e6:.12g} um"
 
 
 def nm(nanometers: float | None) -> str | None:
     """A wavelength Leica wrote in plain nanometres, as a Length scalar string."""
     if nanometers is None:
         return None
-    return f"{nanometers:g} nm"
+    return f"{nanometers:.10g} nm"
 
 
 # ---------------------------------------------------------------------------
 # Dimensions
 # ---------------------------------------------------------------------------
+
+
+IMPLAUSIBLE_SPACING_UM = 1e4
 
 
 @dataclass(frozen=True)
@@ -160,10 +164,14 @@ class LeicaDimension:
         next one), and for a zero length — which is what Leica writes for an axis it did
         not calibrate rather than a claim that the elements coincide. The magnitude
         only: a z-stack recorded top-down has a negative ``Length``.
+
+        Nor is it one at a centimetre and more: a phasor plot, and anything else that is no
+        picture of the sample, says its pixels are 1 ``m`` apart.
         """
         if self.unit != "m" or self.count < 2 or self.length == 0:
             return None
-        return abs(self.length) / (self.count - 1) * 1e6
+        spacing = abs(self.length) / (self.count - 1) * 1e6
+        return spacing if spacing < IMPLAUSIBLE_SPACING_UM else None
 
 
 def dimensions(image_el: ET.Element) -> dict[str, LeicaDimension]:
@@ -477,6 +485,7 @@ def _active_detectors(setting_el: ET.Element) -> list[ET.Element]:
 
 def _detector(setting_el: ET.Element, detector_el: ET.Element) -> LeicaDetector:
     band = None
+    dye = attr_text(detector_el, "DyeName")
     # The spectral band is not on the detector but on the Spectro block, keyed by the
     # detector's `Channel` number — DetectionRangeBegin/End are something else (320/1
     # on every HyD checked).
@@ -486,6 +495,8 @@ def _detector(setting_el: ET.Element, detector_el: ET.Element) -> LeicaDetector:
             right = attr_float(multiband, "RightWorld")
             if left is not None and right is not None and right > left:
                 band = (left, right)
+            # An SP8 names the dye with its band, not on the detector.
+            dye = dye or attr_text(multiband, "DyeName")
             break
     channel = attr_float(detector_el, "Channel")
     return LeicaDetector(
@@ -494,7 +505,7 @@ def _detector(setting_el: ET.Element, detector_el: ET.Element) -> LeicaDetector:
         gain=attr_float(detector_el, "Gain"),
         offset=attr_float(detector_el, "Offset"),
         mode=attr_text(detector_el, "AcquisitionModeName"),
-        dye=_strip_vendor(attr_text(detector_el, "DyeName")),
+        dye=_strip_vendor(dye),
         band_nm=band,
         scan_type=attr_text(detector_el, "ScanType"),
         channel_number=int(channel) if channel is not None and channel.is_integer() else None,
@@ -571,6 +582,17 @@ def _beam_splitter(setting_el: ET.Element) -> str | None:
         ):
             return filter_name
     return None
+
+
+def _pinhole(
+    step: ET.Element | None, scan: ET.Element | None, detector: LeicaDetector | None, name: str
+) -> float | None:
+    """The pinhole a channel was read through: its step's, else the scan's, for LAS X writes a
+    step's out only where it differs. Light that never went back to the scanner passed none."""
+    own = attr_float(step, name)
+    if own is not None or detector is None or detector.placement != "descanned":
+        return own
+    return attr_float(scan, name)
 
 
 def leica_channels(image_el: ET.Element) -> list[LeicaChannel]:
@@ -663,8 +685,8 @@ def leica_channels(image_el: ET.Element) -> list[LeicaChannel]:
                 setting_name=attr_text(step, "UserSettingName"),
                 detector=detector,
                 lines=_lines(step) if step is not None else (),
-                pinhole_m=attr_float(step, "Pinhole"),
-                pinhole_airy=attr_float(step, "PinholeAiry"),
+                pinhole_m=_pinhole(step, scan, detector, "Pinhole"),
+                pinhole_airy=_pinhole(step, scan, detector, "PinholeAiry"),
                 window=window,
                 sted_lines=_sted_lines(step) if step is not None else (),
                 beam_splitter=_beam_splitter(step) if step is not None else None,
@@ -724,7 +746,7 @@ def optics_devices(scan: LeicaScan | None) -> list:
             setting("scan-direction", string=scan.scan_direction),
             setting(
                 "pixel-dwell-time",
-                quantity=f"{scan.pixel_dwell_time_s:g} s"
+                quantity=f"{scan.pixel_dwell_time_s:.12g} s"
                 if scan.pixel_dwell_time_s is not None
                 else None,
             ),

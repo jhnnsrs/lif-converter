@@ -1,0 +1,1033 @@
+{
+ "bioformats": {
+  "version": "8.5.0",
+  "images": [
+   {
+    "name": "T8_63x_DMSO_1",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint16",
+    "planes": [
+     "6838b5c953546626",
+     "1c9c96b13dadae9d"
+    ],
+    "pixel_um": {
+     "y": 0.04294653958944281,
+     "x": 0.04294653958944281
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 37426.71911876,
+     "y": -77112.69001047
+    },
+    "start": "2026-03-03T12:54:21",
+    "channels": [
+     {
+      "name": "SiR",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 499.0,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     },
+     {
+      "name": "DAPI",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 474.00000000000006,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     },
+     {
+      "name": "ALEXA 488",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 662.0,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     },
+     {
+      "name": "ALEXA 568",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     }
+    ]
+   },
+   {
+    "name": "T8_63x_3h_DFX_1",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint16",
+    "planes": [
+     "8cd93f5b57b39544",
+     "8cf6a49d68ee2bad"
+    ],
+    "pixel_um": {
+     "y": 0.04294653958944281,
+     "x": 0.04294653958944281
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 36651.104281500004,
+     "y": -67689.64307726
+    },
+    "start": "2026-03-03T12:58:21",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 499.0,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     },
+     {
+      "name": "DAPI",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 474.00000000000006,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     },
+     {
+      "name": "ALEXA 488",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 662.0,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     },
+     {
+      "name": "ALEXA 568",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     }
+    ]
+   },
+   {
+    "name": "T8_63x_3h_DFX_2",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint16",
+    "planes": [
+     "ef194759217544e4",
+     "3c72f5d6a130f678"
+    ],
+    "pixel_um": {
+     "y": 0.04294653958944281,
+     "x": 0.04294653958944281
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 36651.104281500004,
+     "y": -67689.64307726
+    },
+    "start": "2026-03-03T13:01:26",
+    "channels": [
+     {
+      "name": "SiR",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 499.0,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     },
+     {
+      "name": "DAPI",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 474.00000000000006,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     },
+     {
+      "name": "ALEXA 488",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 662.0,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     },
+     {
+      "name": "ALEXA 568",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     }
+    ]
+   },
+   {
+    "name": "T8_63x_5h_DFX_1",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint16",
+    "planes": [
+     "92571dfdf9b3754e",
+     "768002668f4c3f9b"
+    ],
+    "pixel_um": {
+     "y": 0.04294653958944281,
+     "x": 0.04294653958944281
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 36651.104281500004,
+     "y": -67689.64307726
+    },
+    "start": "2026-03-03T13:09:12",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 499.0,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     },
+     {
+      "name": "DAPI",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 474.00000000000006,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     },
+     {
+      "name": "ALEXA 488",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 662.0,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     },
+     {
+      "name": "ALEXA 568",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     }
+    ]
+   },
+   {
+    "name": "T8_63x_No_treatment_overview",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint16",
+    "planes": [
+     "e726d490ce400ac7",
+     "c66e45ba5ba92414"
+    ],
+    "pixel_um": {
+     "y": 0.18037517106549364,
+     "x": 0.18037517106549364
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 37178.7895582,
+     "y": -50390.64314529
+    },
+    "start": "2026-03-03T13:19:48",
+    "channels": [
+     {
+      "name": "SiR",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 499.0,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     },
+     {
+      "name": "DAPI",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 474.00000000000006,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     },
+     {
+      "name": "ALEXA 488",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 662.0,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     },
+     {
+      "name": "ALEXA 568",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     }
+    ]
+   },
+   {
+    "name": "T8_63x_No_treatment",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint16",
+    "planes": [
+     "b01e776fcda8619e",
+     "1f8a314e75925d9d"
+    ],
+    "pixel_um": {
+     "y": 0.04294653958944281,
+     "x": 0.04294653958944281
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 37178.7895582,
+     "y": -50390.64314529
+    },
+    "start": "2026-03-03T13:29:20",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 499.0,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     },
+     {
+      "name": "DAPI",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 474.00000000000006,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     },
+     {
+      "name": "ALEXA 488",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 662.0,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     },
+     {
+      "name": "ALEXA 568",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     }
+    ]
+   },
+   {
+    "name": "T8_63x_DMSO_overview",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint16",
+    "planes": [
+     "6b75c4e45f2e752f",
+     "d8927761e21f1539"
+    ],
+    "pixel_um": {
+     "y": 0.18037517106549364,
+     "x": 0.18037517106549364
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 36908.73110272,
+     "y": -86100.97154128
+    },
+    "start": "2026-03-03T13:32:57",
+    "channels": [
+     {
+      "name": "SiR",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 499.0,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     },
+     {
+      "name": "DAPI",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 474.00000000000006,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     },
+     {
+      "name": "ALEXA 488",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 662.0,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     },
+     {
+      "name": "ALEXA 568",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     }
+    ]
+   },
+   {
+    "name": "T8_63x_DMSO_2",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint16",
+    "planes": [
+     "20141a9c9f77cc14",
+     "76b2510508f21608"
+    ],
+    "pixel_um": {
+     "y": 0.04294653958944281,
+     "x": 0.04294653958944281
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 43505.15838941,
+     "y": -86614.95565311999
+    },
+    "start": "2026-03-03T13:34:38",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 499.0,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     },
+     {
+      "name": "DAPI",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 474.00000000000006,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     },
+     {
+      "name": "ALEXA 488",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 662.0,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     },
+     {
+      "name": "ALEXA 568",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 95.4613304488913
+     }
+    ]
+   }
+  ]
+ },
+ "ours": [
+  {
+   "name": "18851060_BIO407_260303_Group3_SP8_65536.lif - T8_63x_DMSO_1",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint16",
+   "planes": [
+    "6838b5c953546626",
+    "1c9c96b13dadae9d"
+   ],
+   "pixel_um": {
+    "y": 0.04294653958944281,
+    "x": 0.04294653958944281
+   },
+   "objective": {
+    "magnification": 63.0,
+    "na": 1.4,
+    "immersion": "OIL"
+   },
+   "stage_um": {
+    "x": 77112.6900105,
+    "y": 37426.7191188
+   },
+   "start": "2026-03-03T12:54:21.184000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "DAPI",
+     "emission_nm": 506.0,
+     "excitation_nm": 405.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    },
+    {
+     "name": "ALEXA 488",
+     "emission_nm": 591.0,
+     "excitation_nm": 499.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    },
+    {
+     "name": "ALEXA 568",
+     "emission_nm": 679.5,
+     "excitation_nm": 577.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    },
+    {
+     "name": "SiR",
+     "emission_nm": 719.0,
+     "excitation_nm": 652.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    }
+   ]
+  },
+  {
+   "name": "18851060_BIO407_260303_Group3_SP8_65536.lif - T8_63x_3h_DFX_1",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint16",
+   "planes": [
+    "8cd93f5b57b39544",
+    "8cf6a49d68ee2bad"
+   ],
+   "pixel_um": {
+    "y": 0.04294653958944281,
+    "x": 0.04294653958944281
+   },
+   "objective": {
+    "magnification": 63.0,
+    "na": 1.4,
+    "immersion": "OIL"
+   },
+   "stage_um": {
+    "x": 67689.6430773,
+    "y": 36651.1042815
+   },
+   "start": "2026-03-03T12:58:21.465000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "DAPI",
+     "emission_nm": 506.0,
+     "excitation_nm": 405.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    },
+    {
+     "name": "ALEXA 488",
+     "emission_nm": 591.0,
+     "excitation_nm": 499.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    },
+    {
+     "name": "ALEXA 568",
+     "emission_nm": 679.5,
+     "excitation_nm": 577.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    },
+    {
+     "name": "SiR",
+     "emission_nm": 719.0,
+     "excitation_nm": 652.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    }
+   ]
+  },
+  {
+   "name": "18851060_BIO407_260303_Group3_SP8_65536.lif - T8_63x_3h_DFX_2",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint16",
+   "planes": [
+    "ef194759217544e4",
+    "3c72f5d6a130f678"
+   ],
+   "pixel_um": {
+    "y": 0.04294653958944281,
+    "x": 0.04294653958944281
+   },
+   "objective": {
+    "magnification": 63.0,
+    "na": 1.4,
+    "immersion": "OIL"
+   },
+   "stage_um": {
+    "x": 67689.6430773,
+    "y": 36651.1042815
+   },
+   "start": "2026-03-03T13:01:26.318000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "DAPI",
+     "emission_nm": 506.0,
+     "excitation_nm": 405.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    },
+    {
+     "name": "ALEXA 488",
+     "emission_nm": 591.0,
+     "excitation_nm": 499.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    },
+    {
+     "name": "ALEXA 568",
+     "emission_nm": 679.5,
+     "excitation_nm": 577.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    },
+    {
+     "name": "SiR",
+     "emission_nm": 719.0,
+     "excitation_nm": 652.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    }
+   ]
+  },
+  {
+   "name": "18851060_BIO407_260303_Group3_SP8_65536.lif - T8_63x_5h_DFX_1",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint16",
+   "planes": [
+    "92571dfdf9b3754e",
+    "768002668f4c3f9b"
+   ],
+   "pixel_um": {
+    "y": 0.04294653958944281,
+    "x": 0.04294653958944281
+   },
+   "objective": {
+    "magnification": 63.0,
+    "na": 1.4,
+    "immersion": "OIL"
+   },
+   "stage_um": {
+    "x": 50390.6431453,
+    "y": 37178.7895582
+   },
+   "start": "2026-03-03T13:09:12.723000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "DAPI",
+     "emission_nm": 506.0,
+     "excitation_nm": 405.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    },
+    {
+     "name": "ALEXA 488",
+     "emission_nm": 591.0,
+     "excitation_nm": 499.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    },
+    {
+     "name": "ALEXA 568",
+     "emission_nm": 679.5,
+     "excitation_nm": 577.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    },
+    {
+     "name": "SiR",
+     "emission_nm": 719.0,
+     "excitation_nm": 652.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    }
+   ]
+  },
+  {
+   "name": "18851060_BIO407_260303_Group3_SP8_65536.lif - T8_63x_No_treatment_overview",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint16",
+   "planes": [
+    "e726d490ce400ac7",
+    "c66e45ba5ba92414"
+   ],
+   "pixel_um": {
+    "y": 0.18037517106549364,
+    "x": 0.18037517106549364
+   },
+   "objective": {
+    "magnification": 63.0,
+    "na": 1.4,
+    "immersion": "OIL"
+   },
+   "stage_um": {
+    "x": 86100.9715413,
+    "y": 36908.7311027
+   },
+   "start": "2026-03-03T13:19:48.842000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "DAPI",
+     "emission_nm": 506.0,
+     "excitation_nm": 405.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    },
+    {
+     "name": "ALEXA 488",
+     "emission_nm": 591.0,
+     "excitation_nm": 499.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    },
+    {
+     "name": "ALEXA 568",
+     "emission_nm": 679.5,
+     "excitation_nm": 577.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    },
+    {
+     "name": "SiR",
+     "emission_nm": 719.0,
+     "excitation_nm": 652.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    }
+   ]
+  },
+  {
+   "name": "18851060_BIO407_260303_Group3_SP8_65536.lif - T8_63x_No_treatment",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint16",
+   "planes": [
+    "b01e776fcda8619e",
+    "1f8a314e75925d9d"
+   ],
+   "pixel_um": {
+    "y": 0.04294653958944281,
+    "x": 0.04294653958944281
+   },
+   "objective": {
+    "magnification": 63.0,
+    "na": 1.4,
+    "immersion": "OIL"
+   },
+   "stage_um": {
+    "x": 86614.9556531,
+    "y": 43505.1583894
+   },
+   "start": "2026-03-03T13:29:20.994000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "DAPI",
+     "emission_nm": 506.0,
+     "excitation_nm": 405.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    },
+    {
+     "name": "ALEXA 488",
+     "emission_nm": 591.0,
+     "excitation_nm": 499.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    },
+    {
+     "name": "ALEXA 568",
+     "emission_nm": 679.5,
+     "excitation_nm": 577.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    },
+    {
+     "name": "SiR",
+     "emission_nm": 719.0,
+     "excitation_nm": 652.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    }
+   ]
+  },
+  {
+   "name": "18851060_BIO407_260303_Group3_SP8_65536.lif - T8_63x_DMSO_overview",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint16",
+   "planes": [
+    "6b75c4e45f2e752f",
+    "d8927761e21f1539"
+   ],
+   "pixel_um": {
+    "y": 0.18037517106549364,
+    "x": 0.18037517106549364
+   },
+   "objective": {
+    "magnification": 63.0,
+    "na": 1.4,
+    "immersion": "OIL"
+   },
+   "stage_um": {
+    "x": 76764.1794467,
+    "y": 38523.5105494
+   },
+   "start": "2026-03-03T13:32:57.317000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "DAPI",
+     "emission_nm": 506.0,
+     "excitation_nm": 405.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    },
+    {
+     "name": "ALEXA 488",
+     "emission_nm": 591.0,
+     "excitation_nm": 499.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    },
+    {
+     "name": "ALEXA 568",
+     "emission_nm": 679.5,
+     "excitation_nm": 577.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    },
+    {
+     "name": "SiR",
+     "emission_nm": 719.0,
+     "excitation_nm": 652.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    }
+   ]
+  },
+  {
+   "name": "18851060_BIO407_260303_Group3_SP8_65536.lif - T8_63x_DMSO_2",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint16",
+   "planes": [
+    "20141a9c9f77cc14",
+    "76b2510508f21608"
+   ],
+   "pixel_um": {
+    "y": 0.04294653958944281,
+    "x": 0.04294653958944281
+   },
+   "objective": {
+    "magnification": 63.0,
+    "na": 1.4,
+    "immersion": "OIL"
+   },
+   "stage_um": {
+    "x": 76764.1794467,
+    "y": 38523.5105494
+   },
+   "start": "2026-03-03T13:34:38.065000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "DAPI",
+     "emission_nm": 506.0,
+     "excitation_nm": 405.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    },
+    {
+     "name": "ALEXA 488",
+     "emission_nm": 591.0,
+     "excitation_nm": 499.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    },
+    {
+     "name": "ALEXA 568",
+     "emission_nm": 679.5,
+     "excitation_nm": 577.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    },
+    {
+     "name": "SiR",
+     "emission_nm": 719.0,
+     "excitation_nm": 652.0,
+     "exposure_ms": null,
+     "pinhole_um": 95.4613304489
+    }
+   ]
+  }
+ ]
+}

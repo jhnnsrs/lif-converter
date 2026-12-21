@@ -1,0 +1,507 @@
+{
+ "bioformats": {
+  "version": "8.5.0",
+  "images": [
+   {
+    "name": "CathB6-GFP_Frap14/FRAP Pre Series10",
+    "size": {
+     "t": 5,
+     "c": 1,
+     "z": 1,
+     "y": 512,
+     "x": 512
+    },
+    "dtype": "uint8",
+    "planes": [
+     "7c29381624ec90cf",
+     "6de45eadcdd0030f"
+    ],
+    "pixel_um": {
+     "y": 0.36110332681017615,
+     "x": 0.36110332681017615
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 654.61392265,
+     "y": 16554.55207094
+    },
+    "start": "2024-05-11T13:13:21",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 441.0,
+      "exposure_ms": null,
+      "pinhole_um": 588.027976799727
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP_Frap14/FRAP Pb1 Series11",
+    "size": {
+     "t": 60,
+     "c": 1,
+     "z": 1,
+     "y": 512,
+     "x": 512
+    },
+    "dtype": "uint8",
+    "planes": [
+     "eddfd943c7e08b8c",
+     "ee572ca8f280f05f"
+    ],
+    "pixel_um": {
+     "y": 0.36110332681017615,
+     "x": 0.36110332681017615
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 654.61392265,
+     "y": 16554.55207094
+    },
+    "start": "2024-05-11T13:13:32",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 441.0,
+      "exposure_ms": null,
+      "pinhole_um": 588.027976799727
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP_Frap16/FRAP Pre Series31",
+    "size": {
+     "t": 5,
+     "c": 1,
+     "z": 1,
+     "y": 512,
+     "x": 512
+    },
+    "dtype": "uint8",
+    "planes": [
+     "99ecd3618166a450",
+     "0d22a96796053cd5"
+    ],
+    "pixel_um": {
+     "y": 0.36110332681017615,
+     "x": 0.36110332681017615
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 654.61392265,
+     "y": 16554.55207094
+    },
+    "start": "2024-05-11T13:54:57",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 441.0,
+      "exposure_ms": null,
+      "pinhole_um": 588.324803821221
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP_Frap16/FRAP Pb1 Series32",
+    "size": {
+     "t": 60,
+     "c": 1,
+     "z": 1,
+     "y": 512,
+     "x": 512
+    },
+    "dtype": "uint8",
+    "planes": [
+     "89624b372dec67c0",
+     "687568f25429a3f7"
+    ],
+    "pixel_um": {
+     "y": 0.36110332681017615,
+     "x": 0.36110332681017615
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 654.61392265,
+     "y": 16554.55207094
+    },
+    "start": "2024-05-11T13:55:07",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 441.0,
+      "exposure_ms": null,
+      "pinhole_um": 588.324803821221
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP_Frap32/FRAP Pre Series124",
+    "size": {
+     "t": 5,
+     "c": 1,
+     "z": 1,
+     "y": 512,
+     "x": 512
+    },
+    "dtype": "uint8",
+    "planes": [
+     "d50a44215af1061c",
+     "1e1555a0ca7399e4"
+    ],
+    "pixel_um": {
+     "y": 0.2477448140900196,
+     "x": 0.2477448140900196
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 1875.91700828,
+     "y": 19748.38344351
+    },
+    "start": "2024-05-11T15:56:33",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 441.0,
+      "exposure_ms": null,
+      "pinhole_um": 588.324803821221
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP_Frap32/FRAP Pb1 Series125",
+    "size": {
+     "t": 60,
+     "c": 1,
+     "z": 1,
+     "y": 512,
+     "x": 512
+    },
+    "dtype": "uint8",
+    "planes": [
+     "1bb82be828ed31fa",
+     "dec39ccbfcea5506"
+    ],
+    "pixel_um": {
+     "y": 0.2477448140900196,
+     "x": 0.2477448140900196
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 1875.91700828,
+     "y": 19748.38344351
+    },
+    "start": "2024-05-11T15:56:44",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 441.0,
+      "exposure_ms": null,
+      "pinhole_um": 588.324803821221
+     }
+    ]
+   }
+  ]
+ },
+ "ours": [
+  {
+   "name": "15105505_FigureS5D.lif - CathB6-GFP_Frap14/FRAP Pre Series10",
+   "size": {
+    "t": 5,
+    "c": 1,
+    "z": 1,
+    "y": 512,
+    "x": 512
+   },
+   "dtype": "uint8",
+   "planes": [
+    "7c29381624ec90cf",
+    "6de45eadcdd0030f"
+   ],
+   "pixel_um": {
+    "y": 0.36110332681017615,
+    "x": 0.36110332681017615
+   },
+   "objective": {
+    "magnification": 63.0,
+    "na": 1.2,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 16554.5520709,
+    "y": 654.61392265
+   },
+   "start": "2024-05-11T13:13:21.712000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EGFP",
+     "emission_nm": null,
+     "excitation_nm": 488.0,
+     "exposure_ms": null,
+     "pinhole_um": 588.0279768
+    }
+   ]
+  },
+  {
+   "name": "15105505_FigureS5D.lif - CathB6-GFP_Frap14/FRAP Pb1 Series11",
+   "size": {
+    "t": 60,
+    "c": 1,
+    "z": 1,
+    "y": 512,
+    "x": 512
+   },
+   "dtype": "uint8",
+   "planes": [
+    "eddfd943c7e08b8c",
+    "ee572ca8f280f05f"
+   ],
+   "pixel_um": {
+    "y": 0.36110332681017615,
+    "x": 0.36110332681017615
+   },
+   "objective": {
+    "magnification": 63.0,
+    "na": 1.2,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 16554.5520709,
+    "y": 654.61392265
+   },
+   "start": "2024-05-11T13:13:32.174000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EGFP",
+     "emission_nm": null,
+     "excitation_nm": 488.0,
+     "exposure_ms": null,
+     "pinhole_um": 588.0279768
+    }
+   ]
+  },
+  {
+   "name": "15105505_FigureS5D.lif - CathB6-GFP_Frap16/FRAP Pre Series31",
+   "size": {
+    "t": 5,
+    "c": 1,
+    "z": 1,
+    "y": 512,
+    "x": 512
+   },
+   "dtype": "uint8",
+   "planes": [
+    "99ecd3618166a450",
+    "0d22a96796053cd5"
+   ],
+   "pixel_um": {
+    "y": 0.36110332681017615,
+    "x": 0.36110332681017615
+   },
+   "objective": {
+    "magnification": 63.0,
+    "na": 1.2,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 19748.3834435,
+    "y": 1875.91700828
+   },
+   "start": "2024-05-11T13:54:57.162000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EGFP",
+     "emission_nm": null,
+     "excitation_nm": 488.0,
+     "exposure_ms": null,
+     "pinhole_um": 588.324803821
+    }
+   ]
+  },
+  {
+   "name": "15105505_FigureS5D.lif - CathB6-GFP_Frap16/FRAP Pb1 Series32",
+   "size": {
+    "t": 60,
+    "c": 1,
+    "z": 1,
+    "y": 512,
+    "x": 512
+   },
+   "dtype": "uint8",
+   "planes": [
+    "89624b372dec67c0",
+    "687568f25429a3f7"
+   ],
+   "pixel_um": {
+    "y": 0.36110332681017615,
+    "x": 0.36110332681017615
+   },
+   "objective": {
+    "magnification": 63.0,
+    "na": 1.2,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 19748.3834435,
+    "y": 1875.91700828
+   },
+   "start": "2024-05-11T13:55:07.619000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EGFP",
+     "emission_nm": null,
+     "excitation_nm": 488.0,
+     "exposure_ms": null,
+     "pinhole_um": 588.324803821
+    }
+   ]
+  },
+  {
+   "name": "15105505_FigureS5D.lif - CathB6-GFP_Frap32/FRAP Pre Series124",
+   "size": {
+    "t": 5,
+    "c": 1,
+    "z": 1,
+    "y": 512,
+    "x": 512
+   },
+   "dtype": "uint8",
+   "planes": [
+    "d50a44215af1061c",
+    "1e1555a0ca7399e4"
+   ],
+   "pixel_um": {
+    "y": 0.2477448140900196,
+    "x": 0.2477448140900196
+   },
+   "objective": {
+    "magnification": 63.0,
+    "na": 1.2,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 13807.0534777,
+    "y": 329.46272194
+   },
+   "start": "2024-05-11T15:56:33.558000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EGFP",
+     "emission_nm": null,
+     "excitation_nm": 488.0,
+     "exposure_ms": null,
+     "pinhole_um": 588.324803821
+    }
+   ]
+  },
+  {
+   "name": "15105505_FigureS5D.lif - CathB6-GFP_Frap32/FRAP Pb1 Series125",
+   "size": {
+    "t": 60,
+    "c": 1,
+    "z": 1,
+    "y": 512,
+    "x": 512
+   },
+   "dtype": "uint8",
+   "planes": [
+    "1bb82be828ed31fa",
+    "dec39ccbfcea5506"
+   ],
+   "pixel_um": {
+    "y": 0.2477448140900196,
+    "x": 0.2477448140900196
+   },
+   "objective": {
+    "magnification": 63.0,
+    "na": 1.2,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 13807.0534777,
+    "y": 329.46272194
+   },
+   "start": "2024-05-11T15:56:44.012000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EGFP",
+     "emission_nm": null,
+     "excitation_nm": 488.0,
+     "exposure_ms": null,
+     "pinhole_um": 588.324803821
+    }
+   ]
+  }
+ ]
+}

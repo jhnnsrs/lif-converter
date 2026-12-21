@@ -1,0 +1,107 @@
+{
+ "bioformats": {
+  "version": "8.5.0",
+  "images": [
+   {
+    "name": "particle-crack -110.89",
+    "size": {
+     "t": 1,
+     "c": 2,
+     "z": 1,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint8",
+    "planes": [
+     "0c0482e85be237c0",
+     "72bab456b89499c5"
+    ],
+    "pixel_um": {
+     "y": 0.039321270772238515,
+     "x": 0.039321270772238515
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 40420.02813306,
+     "y": -79773.92888229
+    },
+    "start": "2021-08-05T08:04:25",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 151.88290840415502
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 151.88290840415502
+     }
+    ]
+   }
+  ]
+ },
+ "ours": [
+  {
+   "name": "5702329_fig4j.lif - particle-crack -110.89",
+   "size": {
+    "t": 1,
+    "c": 2,
+    "z": 1,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint8",
+   "planes": [
+    "0c0482e85be237c0",
+    "72bab456b89499c5"
+   ],
+   "pixel_um": {
+    "y": 0.039321270772238515,
+    "x": 0.039321270772238515
+   },
+   "objective": {
+    "magnification": 93.0,
+    "na": 1.3,
+    "immersion": "GLYCEROL"
+   },
+   "stage_um": {
+    "x": 79773.9288823,
+    "y": 40420.0281331
+   },
+   "start": "2021-08-05T08:04:25.586000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": 458.8152327,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 151.882908404
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  }
+ ]
+}

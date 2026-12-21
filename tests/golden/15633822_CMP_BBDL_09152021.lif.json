@@ -1,0 +1,689 @@
+{
+ "bioformats": {
+  "version": "8.5.0",
+  "images": [
+   {
+    "name": "CMP-nc-S1-2-MP-R1",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 143,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint8",
+    "planes": [
+     "30e14955ebf13522",
+     "30e14955ebf13522"
+    ],
+    "pixel_um": {
+     "z": 1.9998570422535211,
+     "y": 0.28409090909090906,
+     "x": 0.28409090909090906
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 30925.627863600002,
+     "y": 26642.2126308
+    },
+    "start": "2021-09-15T20:10:46",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 488.0,
+      "exposure_ms": null,
+      "pinhole_um": 480.010917030568
+     }
+    ]
+   },
+   {
+    "name": "CMP-nc-S1-2-SHG-R1",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 143,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint8",
+    "planes": [
+     "30e14955ebf13522",
+     "30e14955ebf13522"
+    ],
+    "pixel_um": {
+     "z": 1.9998570422535211,
+     "y": 0.28409090909090906,
+     "x": 0.28409090909090906
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 30925.627863600002,
+     "y": 26642.2126308
+    },
+    "start": "2021-09-15T20:22:45",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 488.0,
+      "exposure_ms": null,
+      "pinhole_um": 600.0
+     }
+    ]
+   },
+   {
+    "name": "CMP-nc-S1-3-MP-R1",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 158,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint8",
+    "planes": [
+     "30e14955ebf13522",
+     "30e14955ebf13522"
+    ],
+    "pixel_um": {
+     "z": 1.9998566878980895,
+     "y": 0.28409090909090906,
+     "x": 0.28409090909090906
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 30925.627863600002,
+     "y": 26642.2126308
+    },
+    "start": "2021-09-15T20:45:17",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 488.0,
+      "exposure_ms": null,
+      "pinhole_um": 480.010917030568
+     }
+    ]
+   },
+   {
+    "name": "CMP-nc-S1-3-SHG-R1",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 158,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint8",
+    "planes": [
+     "30e14955ebf13522",
+     "30e14955ebf13522"
+    ],
+    "pixel_um": {
+     "z": 1.9998566878980895,
+     "y": 0.28409090909090906,
+     "x": 0.28409090909090906
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 30175.4290992,
+     "y": 21807.375742199998
+    },
+    "start": "2021-09-15T20:54:53",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 488.0,
+      "exposure_ms": null,
+      "pinhole_um": 600.0
+     }
+    ]
+   },
+   {
+    "name": "CMP-F-nc-S1-1-MP-R1",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 143,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint8",
+    "planes": [
+     "30e14955ebf13522",
+     "30e14955ebf13522"
+    ],
+    "pixel_um": {
+     "z": 1.9998570422535211,
+     "y": 0.28409090909090906,
+     "x": 0.28409090909090906
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 30175.4290992,
+     "y": 21807.375742199998
+    },
+    "start": "2021-09-15T21:09:33",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 488.0,
+      "exposure_ms": null,
+      "pinhole_um": 480.010917030568
+     }
+    ]
+   },
+   {
+    "name": "CMP-F-nc-S1-1-SHG-R1",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 143,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint8",
+    "planes": [
+     "30e14955ebf13522",
+     "30e14955ebf13522"
+    ],
+    "pixel_um": {
+     "z": 1.9998570422535211,
+     "y": 0.28409090909090906,
+     "x": 0.28409090909090906
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 30175.4290992,
+     "y": 21807.375742199998
+    },
+    "start": "2021-09-15T21:18:31",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 488.0,
+      "exposure_ms": null,
+      "pinhole_um": 600.0
+     }
+    ]
+   },
+   {
+    "name": "CMP-F-nc-S1-2-MP-R1",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 144,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint8",
+    "planes": [
+     "30e14955ebf13522",
+     "30e14955ebf13522"
+    ],
+    "pixel_um": {
+     "z": 1.9998566433566434,
+     "y": 0.28409090909090906,
+     "x": 0.28409090909090906
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 30334.271147400003,
+     "y": 22008.501972000002
+    },
+    "start": "2021-09-15T21:32:02",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 488.0,
+      "exposure_ms": null,
+      "pinhole_um": 480.010917030568
+     }
+    ]
+   },
+   {
+    "name": "CMP-F-nc-S1-2-SHG-R1",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 144,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint8",
+    "planes": [
+     "30e14955ebf13522",
+     "30e14955ebf13522"
+    ],
+    "pixel_um": {
+     "z": 1.9998566433566434,
+     "y": 0.28409090909090906,
+     "x": 0.28409090909090906
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 30334.271147400003,
+     "y": 22008.501972000002
+    },
+    "start": "2021-09-15T21:41:07",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 488.0,
+      "exposure_ms": null,
+      "pinhole_um": 600.0
+     }
+    ]
+   }
+  ]
+ },
+ "ours": [
+  {
+   "name": "15633822_CMP_BBDL_09152021.lif - CMP-nc-S1-2-MP-R1",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 143,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint8",
+   "planes": [
+    "30e14955ebf13522",
+    "30e14955ebf13522"
+   ],
+   "pixel_um": {
+    "z": 1.9998570422535211,
+    "y": 0.28409090909090906,
+    "x": 0.28409090909090906
+   },
+   "objective": {
+    "magnification": 20.0,
+    "na": 0.75,
+    "immersion": "MULTI"
+   },
+   "stage_um": {
+    "x": 26642.2126308,
+    "y": 30925.6278636
+   },
+   "start": "2021-09-15T20:10:46.929000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": 830.0000000000001,
+     "exposure_ms": null,
+     "pinhole_um": 480.010917031
+    }
+   ]
+  },
+  {
+   "name": "15633822_CMP_BBDL_09152021.lif - CMP-nc-S1-2-SHG-R1",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 143,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint8",
+   "planes": [
+    "30e14955ebf13522",
+    "30e14955ebf13522"
+   ],
+   "pixel_um": {
+    "z": 1.9998570422535211,
+    "y": 0.28409090909090906,
+    "x": 0.28409090909090906
+   },
+   "objective": {
+    "magnification": 20.0,
+    "na": 0.75,
+    "immersion": "MULTI"
+   },
+   "stage_um": {
+    "x": 26642.2126308,
+    "y": 30925.6278636
+   },
+   "start": "2021-09-15T20:22:45.284000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": 830.0000000000001,
+     "exposure_ms": null,
+     "pinhole_um": 600.0
+    }
+   ]
+  },
+  {
+   "name": "15633822_CMP_BBDL_09152021.lif - CMP-nc-S1-3-MP-R1",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 158,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint8",
+   "planes": [
+    "30e14955ebf13522",
+    "30e14955ebf13522"
+   ],
+   "pixel_um": {
+    "z": 1.9998566878980895,
+    "y": 0.28409090909090906,
+    "x": 0.28409090909090906
+   },
+   "objective": {
+    "magnification": 20.0,
+    "na": 0.75,
+    "immersion": "MULTI"
+   },
+   "stage_um": {
+    "x": 21807.3757422,
+    "y": 30175.4290992
+   },
+   "start": "2021-09-15T20:45:17.561000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": 830.0000000000001,
+     "exposure_ms": null,
+     "pinhole_um": 480.010917031
+    }
+   ]
+  },
+  {
+   "name": "15633822_CMP_BBDL_09152021.lif - CMP-nc-S1-3-SHG-R1",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 158,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint8",
+   "planes": [
+    "30e14955ebf13522",
+    "30e14955ebf13522"
+   ],
+   "pixel_um": {
+    "z": 1.9998566878980895,
+    "y": 0.28409090909090906,
+    "x": 0.28409090909090906
+   },
+   "objective": {
+    "magnification": 20.0,
+    "na": 0.75,
+    "immersion": "MULTI"
+   },
+   "stage_um": {
+    "x": 21807.3757422,
+    "y": 30175.4290992
+   },
+   "start": "2021-09-15T20:54:53.107000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": 830.0000000000001,
+     "exposure_ms": null,
+     "pinhole_um": 600.0
+    }
+   ]
+  },
+  {
+   "name": "15633822_CMP_BBDL_09152021.lif - CMP-F-nc-S1-1-MP-R1",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 143,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint8",
+   "planes": [
+    "30e14955ebf13522",
+    "30e14955ebf13522"
+   ],
+   "pixel_um": {
+    "z": 1.9998570422535211,
+    "y": 0.28409090909090906,
+    "x": 0.28409090909090906
+   },
+   "objective": {
+    "magnification": 20.0,
+    "na": 0.75,
+    "immersion": "MULTI"
+   },
+   "stage_um": {
+    "x": 22008.501972,
+    "y": 30334.2711474
+   },
+   "start": "2021-09-15T21:09:33.532000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": 830.0000000000001,
+     "exposure_ms": null,
+     "pinhole_um": 480.010917031
+    }
+   ]
+  },
+  {
+   "name": "15633822_CMP_BBDL_09152021.lif - CMP-F-nc-S1-1-SHG-R1",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 143,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint8",
+   "planes": [
+    "30e14955ebf13522",
+    "30e14955ebf13522"
+   ],
+   "pixel_um": {
+    "z": 1.9998570422535211,
+    "y": 0.28409090909090906,
+    "x": 0.28409090909090906
+   },
+   "objective": {
+    "magnification": 20.0,
+    "na": 0.75,
+    "immersion": "MULTI"
+   },
+   "stage_um": {
+    "x": 22008.501972,
+    "y": 30334.2711474
+   },
+   "start": "2021-09-15T21:18:31.938000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": 830.0000000000001,
+     "exposure_ms": null,
+     "pinhole_um": 600.0
+    }
+   ]
+  },
+  {
+   "name": "15633822_CMP_BBDL_09152021.lif - CMP-F-nc-S1-2-MP-R1",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 144,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint8",
+   "planes": [
+    "30e14955ebf13522",
+    "30e14955ebf13522"
+   ],
+   "pixel_um": {
+    "z": 1.9998566433566434,
+    "y": 0.28409090909090906,
+    "x": 0.28409090909090906
+   },
+   "objective": {
+    "magnification": 20.0,
+    "na": 0.75,
+    "immersion": "MULTI"
+   },
+   "stage_um": {
+    "x": 23584.3477464,
+    "y": 29862.3741534
+   },
+   "start": "2021-09-15T21:32:02.318000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": 830.0000000000001,
+     "exposure_ms": null,
+     "pinhole_um": 480.010917031
+    }
+   ]
+  },
+  {
+   "name": "15633822_CMP_BBDL_09152021.lif - CMP-F-nc-S1-2-SHG-R1",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 144,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint8",
+   "planes": [
+    "30e14955ebf13522",
+    "30e14955ebf13522"
+   ],
+   "pixel_um": {
+    "z": 1.9998566433566434,
+    "y": 0.28409090909090906,
+    "x": 0.28409090909090906
+   },
+   "objective": {
+    "magnification": 20.0,
+    "na": 0.75,
+    "immersion": "MULTI"
+   },
+   "stage_um": {
+    "x": 23584.3477464,
+    "y": 29862.3741534
+   },
+   "start": "2021-09-15T21:41:07.305000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": 830.0000000000001,
+     "exposure_ms": null,
+     "pinhole_um": 600.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1599 @@
+{
+ "bioformats": {
+  "version": "8.5.0",
+  "images": [
+   {
+    "name": "zoom 1/Series001",
+    "size": {
+     "t": 1,
+     "c": 3,
+     "z": 1,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint16",
+    "planes": [
+     "3d4e0fd9edb27e1e",
+     "7444dfa3ce707758"
+    ],
+    "pixel_um": {
+     "y": 0.007651302052785923,
+     "x": 0.007651302052785923
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": -38736.24481547,
+     "y": -67412.32388331
+    },
+    "start": "2021-05-07T14:10:29",
+    "channels": [
+     {
+      "name": "STAR RED (KK114)",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "EYFP",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "STAR 580",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     }
+    ]
+   },
+   {
+    "name": "zoom 1/Series001_Lng",
+    "size": {
+     "t": 1,
+     "c": 3,
+     "z": 1,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint16",
+    "planes": [
+     "fd67c0bc588907b6",
+     "62306a4ca7fc56de"
+    ],
+    "pixel_um": {
+     "y": 0.007651302052785923,
+     "x": 0.007651302052785923
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": -38736.24481547,
+     "y": -67412.32388331
+    },
+    "start": "2021-05-07T14:10:29",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "EYFP",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "STAR 580",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     }
+    ]
+   },
+   {
+    "name": "zoom 2/Series002",
+    "size": {
+     "t": 1,
+     "c": 3,
+     "z": 1,
+     "y": 1064,
+     "x": 1064
+    },
+    "dtype": "uint16",
+    "planes": [
+     "fc56f92d8e1fb82c",
+     "7a58e089b716d6ac"
+    ],
+    "pixel_um": {
+     "y": 0.008949555973659455,
+     "x": 0.008949555973659455
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": -38736.24481547,
+     "y": -67412.32388331
+    },
+    "start": "2021-05-07T14:14:45",
+    "channels": [
+     {
+      "name": "STAR RED (KK114)",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "EYFP",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "STAR 580",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     }
+    ]
+   },
+   {
+    "name": "zoom 2/Series002_Lng",
+    "size": {
+     "t": 1,
+     "c": 3,
+     "z": 1,
+     "y": 1064,
+     "x": 1064
+    },
+    "dtype": "uint16",
+    "planes": [
+     "a7829ae04a3170c6",
+     "ecd187a699a2363a"
+    ],
+    "pixel_um": {
+     "y": 0.008949555973659455,
+     "x": 0.008949555973659455
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": -38741.63543771,
+     "y": -67412.32388331
+    },
+    "start": "2021-05-07T14:14:45",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "EYFP",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "STAR 580",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     }
+    ]
+   },
+   {
+    "name": "stack 1/Series003",
+    "size": {
+     "t": 1,
+     "c": 3,
+     "z": 9,
+     "y": 1008,
+     "x": 1008
+    },
+    "dtype": "uint16",
+    "planes": [
+     "821a517ce0927935",
+     "279c8eb65e3baa7b"
+    ],
+    "pixel_um": {
+     "z": 0.19931812499999998,
+     "y": 0.008915481628599802,
+     "x": 0.008915481628599802
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": -38741.63543771,
+     "y": -67412.32388331
+    },
+    "start": "2021-05-07T14:21:00",
+    "channels": [
+     {
+      "name": "STAR RED (KK114)",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "EYFP",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "STAR 580",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     }
+    ]
+   },
+   {
+    "name": "stack 1/Series003_Lng",
+    "size": {
+     "t": 1,
+     "c": 3,
+     "z": 9,
+     "y": 1008,
+     "x": 1008
+    },
+    "dtype": "uint16",
+    "planes": [
+     "0439f334a1cb7343",
+     "497cae02aa3b33f2"
+    ],
+    "pixel_um": {
+     "z": 0.19931812499999998,
+     "y": 0.008915481628599802,
+     "x": 0.008915481628599802
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": -38741.63543771,
+     "y": -67412.32388331
+    },
+    "start": "2021-05-07T14:21:00",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "EYFP",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "STAR 580",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     }
+    ]
+   },
+   {
+    "name": "zoom 3/Series004",
+    "size": {
+     "t": 1,
+     "c": 3,
+     "z": 1,
+     "y": 1064,
+     "x": 1064
+    },
+    "dtype": "uint16",
+    "planes": [
+     "483faedc115bc278",
+     "fee189692abd494c"
+    ],
+    "pixel_um": {
+     "y": 0.008681605832549387,
+     "x": 0.008681605832549387
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": -38741.01043803,
+     "y": -67414.68716335
+    },
+    "start": "2021-05-07T14:30:14",
+    "channels": [
+     {
+      "name": "STAR RED (KK114)",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "EYFP",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "STAR 580",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     }
+    ]
+   },
+   {
+    "name": "zoom 3/Series004_Lng",
+    "size": {
+     "t": 1,
+     "c": 3,
+     "z": 1,
+     "y": 1064,
+     "x": 1064
+    },
+    "dtype": "uint16",
+    "planes": [
+     "fed6d39644a2d69d",
+     "6192d80dadf70ebb"
+    ],
+    "pixel_um": {
+     "y": 0.008681605832549387,
+     "x": 0.008681605832549387
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": -38741.01043803,
+     "y": -67414.68716335
+    },
+    "start": "2021-05-07T14:30:14",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "EYFP",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "STAR 580",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     }
+    ]
+   },
+   {
+    "name": "stack 2/Series006",
+    "size": {
+     "t": 1,
+     "c": 3,
+     "z": 7,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint16",
+    "planes": [
+     "292ba6f2e6c0f6d4",
+     "a8d22cb9872f47ea"
+    ],
+    "pixel_um": {
+     "z": 0.19931816666666669,
+     "y": 0.006738024437927664,
+     "x": 0.006738024437927664
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": -38741.01043803,
+     "y": -67414.68716335
+    },
+    "start": "2021-05-07T14:34:26",
+    "channels": [
+     {
+      "name": "STAR RED (KK114)",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "EYFP",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "STAR 580",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     }
+    ]
+   },
+   {
+    "name": "stack 2/Series006_Lng",
+    "size": {
+     "t": 1,
+     "c": 3,
+     "z": 7,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint16",
+    "planes": [
+     "f82b7dbc0afdb535",
+     "a3882f8a4da7f699"
+    ],
+    "pixel_um": {
+     "z": 0.19931816666666669,
+     "y": 0.006738024437927664,
+     "x": 0.006738024437927664
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": -38598.73512025,
+     "y": -67463.09045888
+    },
+    "start": "2021-05-07T14:34:26",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "EYFP",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "STAR 580",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     }
+    ]
+   },
+   {
+    "name": "zoom 4/Series007",
+    "size": {
+     "t": 1,
+     "c": 3,
+     "z": 1,
+     "y": 1008,
+     "x": 1008
+    },
+    "dtype": "uint16",
+    "planes": [
+     "6c8a282a279f2a1d",
+     "9c1a29e1a9b3b60c"
+    ],
+    "pixel_um": {
+     "y": 0.008825038728897715,
+     "x": 0.008825038728897715
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": -38598.73512025,
+     "y": -67463.09045888
+    },
+    "start": "2021-05-07T14:41:40",
+    "channels": [
+     {
+      "name": "STAR RED (KK114)",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "EYFP",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "STAR 580",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     }
+    ]
+   },
+   {
+    "name": "zoom 4/Series007_Lng",
+    "size": {
+     "t": 1,
+     "c": 3,
+     "z": 1,
+     "y": 1008,
+     "x": 1008
+    },
+    "dtype": "uint16",
+    "planes": [
+     "4b16c8d7c6fd4db1",
+     "2cda0ded53556cbf"
+    ],
+    "pixel_um": {
+     "y": 0.008825038728897715,
+     "x": 0.008825038728897715
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": -38598.73512025,
+     "y": -67463.09045888
+    },
+    "start": "2021-05-07T14:41:40",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "EYFP",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "STAR 580",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     }
+    ]
+   },
+   {
+    "name": "zoom 5/Series008",
+    "size": {
+     "t": 1,
+     "c": 3,
+     "z": 1,
+     "y": 1064,
+     "x": 1064
+    },
+    "dtype": "uint16",
+    "planes": [
+     "30075b9876550063",
+     "91736231d43670cd"
+    ],
+    "pixel_um": {
+     "y": 0.00877954562558796,
+     "x": 0.00877954562558796
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": -38595.44410631,
+     "y": -67463.09045888
+    },
+    "start": "2021-05-07T14:44:58",
+    "channels": [
+     {
+      "name": "STAR RED (KK114)",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "EYFP",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "STAR 580",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     }
+    ]
+   },
+   {
+    "name": "zoom 5/Series008_Lng",
+    "size": {
+     "t": 1,
+     "c": 3,
+     "z": 1,
+     "y": 1064,
+     "x": 1064
+    },
+    "dtype": "uint16",
+    "planes": [
+     "f0f059a221f9eb9e",
+     "ebde04d847f5e714"
+    ],
+    "pixel_um": {
+     "y": 0.00877954562558796,
+     "x": 0.00877954562558796
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": -38595.44410631,
+     "y": -67463.09045888
+    },
+    "start": "2021-05-07T14:44:58",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "EYFP",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     },
+     {
+      "name": "STAR 580",
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 184.852523076923
+     }
+    ]
+   }
+  ]
+ },
+ "ours": [
+  {
+   "name": "6348568_U2OS_mitoEYFP_Ch1_mitoEYFP_Ch2_GRSF1_Ch3_J2_.lif - zoom 1/Series001",
+   "size": {
+    "t": 1,
+    "c": 3,
+    "z": 1,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint16",
+   "planes": [
+    "3d4e0fd9edb27e1e",
+    "7444dfa3ce707758"
+   ],
+   "pixel_um": {
+    "y": 0.007651302052785923,
+    "x": 0.007651302052785923
+   },
+   "objective": {
+    "magnification": 93.0,
+    "na": 1.3,
+    "immersion": "GLYCEROL"
+   },
+   "stage_um": {
+    "x": 67412.3238833,
+    "y": 38736.2448155
+   },
+   "start": "2021-05-07T14:10:29.798000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EYFP",
+     "emission_nm": 540.6113263,
+     "excitation_nm": 488.0,
+     "exposure_ms": null,
+     "pinhole_um": 141.650446154
+    },
+    {
+     "name": "STAR 580",
+     "emission_nm": 632.0503062,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 165.477046154
+    },
+    {
+     "name": "STAR RED (KK114)",
+     "emission_nm": 705.7972036,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 184.852523077
+    }
+   ]
+  },
+  {
+   "name": "6348568_U2OS_mitoEYFP_Ch1_mitoEYFP_Ch2_GRSF1_Ch3_J2_.lif - zoom 1/Series001_Lng",
+   "size": {
+    "t": 1,
+    "c": 3,
+    "z": 1,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint16",
+   "planes": [
+    "fd67c0bc588907b6",
+    "62306a4ca7fc56de"
+   ],
+   "pixel_um": {
+    "y": 0.007651302052785923,
+    "x": 0.007651302052785923
+   },
+   "objective": {
+    "magnification": 93.0,
+    "na": 1.3,
+    "immersion": "GLYCEROL"
+   },
+   "stage_um": {
+    "x": 67412.3238833,
+    "y": 38736.2448155
+   },
+   "start": "2021-05-07T14:10:29.798000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EYFP",
+     "emission_nm": 540.6113263,
+     "excitation_nm": 488.0,
+     "exposure_ms": null,
+     "pinhole_um": 141.650446154
+    },
+    {
+     "name": "STAR 580",
+     "emission_nm": 632.0503062,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 165.477046154
+    },
+    {
+     "name": "STAR RED (KK114)",
+     "emission_nm": 705.7972036,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 184.852523077
+    }
+   ]
+  },
+  {
+   "name": "6348568_U2OS_mitoEYFP_Ch1_mitoEYFP_Ch2_GRSF1_Ch3_J2_.lif - zoom 2/Series002",
+   "size": {
+    "t": 1,
+    "c": 3,
+    "z": 1,
+    "y": 1064,
+    "x": 1064
+   },
+   "dtype": "uint16",
+   "planes": [
+    "fc56f92d8e1fb82c",
+    "7a58e089b716d6ac"
+   ],
+   "pixel_um": {
+    "y": 0.008949555973659455,
+    "x": 0.008949555973659455
+   },
+   "objective": {
+    "magnification": 93.0,
+    "na": 1.3,
+    "immersion": "GLYCEROL"
+   },
+   "stage_um": {
+    "x": 67412.3238833,
+    "y": 38741.6354377
+   },
+   "start": "2021-05-07T14:14:45.681000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EYFP",
+     "emission_nm": 540.6113263,
+     "excitation_nm": 488.0,
+     "exposure_ms": null,
+     "pinhole_um": 141.650446154
+    },
+    {
+     "name": "STAR 580",
+     "emission_nm": 632.0503062,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 165.477046154
+    },
+    {
+     "name": "STAR RED (KK114)",
+     "emission_nm": 705.7972036,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 184.852523077
+    }
+   ]
+  },
+  {
+   "name": "6348568_U2OS_mitoEYFP_Ch1_mitoEYFP_Ch2_GRSF1_Ch3_J2_.lif - zoom 2/Series002_Lng",
+   "size": {
+    "t": 1,
+    "c": 3,
+    "z": 1,
+    "y": 1064,
+    "x": 1064
+   },
+   "dtype": "uint16",
+   "planes": [
+    "a7829ae04a3170c6",
+    "ecd187a699a2363a"
+   ],
+   "pixel_um": {
+    "y": 0.008949555973659455,
+    "x": 0.008949555973659455
+   },
+   "objective": {
+    "magnification": 93.0,
+    "na": 1.3,
+    "immersion": "GLYCEROL"
+   },
+   "stage_um": {
+    "x": 67412.3238833,
+    "y": 38741.6354377
+   },
+   "start": "2021-05-07T14:14:45.681000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EYFP",
+     "emission_nm": 540.6113263,
+     "excitation_nm": 488.0,
+     "exposure_ms": null,
+     "pinhole_um": 141.650446154
+    },
+    {
+     "name": "STAR 580",
+     "emission_nm": 632.0503062,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 165.477046154
+    },
+    {
+     "name": "STAR RED (KK114)",
+     "emission_nm": 705.7972036,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 184.852523077
+    }
+   ]
+  },
+  {
+   "name": "6348568_U2OS_mitoEYFP_Ch1_mitoEYFP_Ch2_GRSF1_Ch3_J2_.lif - stack 1/Series003",
+   "size": {
+    "t": 1,
+    "c": 3,
+    "z": 9,
+    "y": 1008,
+    "x": 1008
+   },
+   "dtype": "uint16",
+   "planes": [
+    "821a517ce0927935",
+    "279c8eb65e3baa7b"
+   ],
+   "pixel_um": {
+    "z": 0.19931812499999998,
+    "y": 0.008915481628599802,
+    "x": 0.008915481628599802
+   },
+   "objective": {
+    "magnification": 93.0,
+    "na": 1.3,
+    "immersion": "GLYCEROL"
+   },
+   "stage_um": {
+    "x": 67414.6871633,
+    "y": 38741.010438
+   },
+   "start": "2021-05-07T14:21:00.481000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EYFP",
+     "emission_nm": 540.6113263,
+     "excitation_nm": 488.0,
+     "exposure_ms": null,
+     "pinhole_um": 141.650446154
+    },
+    {
+     "name": "STAR 580",
+     "emission_nm": 632.0503062,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 165.477046154
+    },
+    {
+     "name": "STAR RED (KK114)",
+     "emission_nm": 705.7972036,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 184.852523077
+    }
+   ]
+  },
+  {
+   "name": "6348568_U2OS_mitoEYFP_Ch1_mitoEYFP_Ch2_GRSF1_Ch3_J2_.lif - stack 1/Series003_Lng",
+   "size": {
+    "t": 1,
+    "c": 3,
+    "z": 9,
+    "y": 1008,
+    "x": 1008
+   },
+   "dtype": "uint16",
+   "planes": [
+    "0439f334a1cb7343",
+    "497cae02aa3b33f2"
+   ],
+   "pixel_um": {
+    "z": 0.19931812499999998,
+    "y": 0.008915481628599802,
+    "x": 0.008915481628599802
+   },
+   "objective": {
+    "magnification": 93.0,
+    "na": 1.3,
+    "immersion": "GLYCEROL"
+   },
+   "stage_um": {
+    "x": 67414.6871633,
+    "y": 38741.010438
+   },
+   "start": "2021-05-07T14:21:00.481000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EYFP",
+     "emission_nm": 540.6113263,
+     "excitation_nm": 488.0,
+     "exposure_ms": null,
+     "pinhole_um": 141.650446154
+    },
+    {
+     "name": "STAR 580",
+     "emission_nm": 632.0503062,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 165.477046154
+    },
+    {
+     "name": "STAR RED (KK114)",
+     "emission_nm": 705.7972036,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 184.852523077
+    }
+   ]
+  },
+  {
+   "name": "6348568_U2OS_mitoEYFP_Ch1_mitoEYFP_Ch2_GRSF1_Ch3_J2_.lif - zoom 3/Series004",
+   "size": {
+    "t": 1,
+    "c": 3,
+    "z": 1,
+    "y": 1064,
+    "x": 1064
+   },
+   "dtype": "uint16",
+   "planes": [
+    "483faedc115bc278",
+    "fee189692abd494c"
+   ],
+   "pixel_um": {
+    "y": 0.008681605832549387,
+    "x": 0.008681605832549387
+   },
+   "objective": {
+    "magnification": 93.0,
+    "na": 1.3,
+    "immersion": "GLYCEROL"
+   },
+   "stage_um": {
+    "x": 67463.0904589,
+    "y": 38598.7351202
+   },
+   "start": "2021-05-07T14:30:14.513000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EYFP",
+     "emission_nm": 540.6113263,
+     "excitation_nm": 488.0,
+     "exposure_ms": null,
+     "pinhole_um": 141.650446154
+    },
+    {
+     "name": "STAR 580",
+     "emission_nm": 632.0503062,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 165.477046154
+    },
+    {
+     "name": "STAR RED (KK114)",
+     "emission_nm": 705.7972036,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 184.852523077
+    }
+   ]
+  },
+  {
+   "name": "6348568_U2OS_mitoEYFP_Ch1_mitoEYFP_Ch2_GRSF1_Ch3_J2_.lif - zoom 3/Series004_Lng",
+   "size": {
+    "t": 1,
+    "c": 3,
+    "z": 1,
+    "y": 1064,
+    "x": 1064
+   },
+   "dtype": "uint16",
+   "planes": [
+    "fed6d39644a2d69d",
+    "6192d80dadf70ebb"
+   ],
+   "pixel_um": {
+    "y": 0.008681605832549387,
+    "x": 0.008681605832549387
+   },
+   "objective": {
+    "magnification": 93.0,
+    "na": 1.3,
+    "immersion": "GLYCEROL"
+   },
+   "stage_um": {
+    "x": 67463.0904589,
+    "y": 38598.7351202
+   },
+   "start": "2021-05-07T14:30:14.513000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EYFP",
+     "emission_nm": 540.6113263,
+     "excitation_nm": 488.0,
+     "exposure_ms": null,
+     "pinhole_um": 141.650446154
+    },
+    {
+     "name": "STAR 580",
+     "emission_nm": 632.0503062,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 165.477046154
+    },
+    {
+     "name": "STAR RED (KK114)",
+     "emission_nm": 705.7972036,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 184.852523077
+    }
+   ]
+  },
+  {
+   "name": "6348568_U2OS_mitoEYFP_Ch1_mitoEYFP_Ch2_GRSF1_Ch3_J2_.lif - stack 2/Series006",
+   "size": {
+    "t": 1,
+    "c": 3,
+    "z": 7,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint16",
+   "planes": [
+    "292ba6f2e6c0f6d4",
+    "a8d22cb9872f47ea"
+   ],
+   "pixel_um": {
+    "z": 0.19931816666666669,
+    "y": 0.006738024437927664,
+    "x": 0.006738024437927664
+   },
+   "objective": {
+    "magnification": 93.0,
+    "na": 1.3,
+    "immersion": "GLYCEROL"
+   },
+   "stage_um": {
+    "x": 67463.0904589,
+    "y": 38595.4441063
+   },
+   "start": "2021-05-07T14:34:26.281000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EYFP",
+     "emission_nm": 540.6113263,
+     "excitation_nm": 488.0,
+     "exposure_ms": null,
+     "pinhole_um": 141.650446154
+    },
+    {
+     "name": "STAR 580",
+     "emission_nm": 632.0503062,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 165.477046154
+    },
+    {
+     "name": "STAR RED (KK114)",
+     "emission_nm": 705.7972036,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 184.852523077
+    }
+   ]
+  },
+  {
+   "name": "6348568_U2OS_mitoEYFP_Ch1_mitoEYFP_Ch2_GRSF1_Ch3_J2_.lif - stack 2/Series006_Lng",
+   "size": {
+    "t": 1,
+    "c": 3,
+    "z": 7,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint16",
+   "planes": [
+    "f82b7dbc0afdb535",
+    "a3882f8a4da7f699"
+   ],
+   "pixel_um": {
+    "z": 0.19931816666666669,
+    "y": 0.006738024437927664,
+    "x": 0.006738024437927664
+   },
+   "objective": {
+    "magnification": 93.0,
+    "na": 1.3,
+    "immersion": "GLYCEROL"
+   },
+   "stage_um": {
+    "x": 67463.0904589,
+    "y": 38595.4441063
+   },
+   "start": "2021-05-07T14:34:26.281000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EYFP",
+     "emission_nm": 540.6113263,
+     "excitation_nm": 488.0,
+     "exposure_ms": null,
+     "pinhole_um": 141.650446154
+    },
+    {
+     "name": "STAR 580",
+     "emission_nm": 632.0503062,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 165.477046154
+    },
+    {
+     "name": "STAR RED (KK114)",
+     "emission_nm": 705.7972036,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 184.852523077
+    }
+   ]
+  },
+  {
+   "name": "6348568_U2OS_mitoEYFP_Ch1_mitoEYFP_Ch2_GRSF1_Ch3_J2_.lif - zoom 4/Series007",
+   "size": {
+    "t": 1,
+    "c": 3,
+    "z": 1,
+    "y": 1008,
+    "x": 1008
+   },
+   "dtype": "uint16",
+   "planes": [
+    "6c8a282a279f2a1d",
+    "9c1a29e1a9b3b60c"
+   ],
+   "pixel_um": {
+    "y": 0.008825038728897715,
+    "x": 0.008825038728897715
+   },
+   "objective": {
+    "magnification": 93.0,
+    "na": 1.3,
+    "immersion": "GLYCEROL"
+   },
+   "stage_um": {
+    "x": 67436.4059022,
+    "y": 38748.3590671
+   },
+   "start": "2021-05-07T14:41:40.660000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EYFP",
+     "emission_nm": 540.6113263,
+     "excitation_nm": 488.0,
+     "exposure_ms": null,
+     "pinhole_um": 141.650446154
+    },
+    {
+     "name": "STAR 580",
+     "emission_nm": 632.0503062,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 165.477046154
+    },
+    {
+     "name": "STAR RED (KK114)",
+     "emission_nm": 705.7972036,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 184.852523077
+    }
+   ]
+  },
+  {
+   "name": "6348568_U2OS_mitoEYFP_Ch1_mitoEYFP_Ch2_GRSF1_Ch3_J2_.lif - zoom 4/Series007_Lng",
+   "size": {
+    "t": 1,
+    "c": 3,
+    "z": 1,
+    "y": 1008,
+    "x": 1008
+   },
+   "dtype": "uint16",
+   "planes": [
+    "4b16c8d7c6fd4db1",
+    "2cda0ded53556cbf"
+   ],
+   "pixel_um": {
+    "y": 0.008825038728897715,
+    "x": 0.008825038728897715
+   },
+   "objective": {
+    "magnification": 93.0,
+    "na": 1.3,
+    "immersion": "GLYCEROL"
+   },
+   "stage_um": {
+    "x": 67436.4059022,
+    "y": 38748.3590671
+   },
+   "start": "2021-05-07T14:41:40.660000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EYFP",
+     "emission_nm": 540.6113263,
+     "excitation_nm": 488.0,
+     "exposure_ms": null,
+     "pinhole_um": 141.650446154
+    },
+    {
+     "name": "STAR 580",
+     "emission_nm": 632.0503062,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 165.477046154
+    },
+    {
+     "name": "STAR RED (KK114)",
+     "emission_nm": 705.7972036,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 184.852523077
+    }
+   ]
+  },
+  {
+   "name": "6348568_U2OS_mitoEYFP_Ch1_mitoEYFP_Ch2_GRSF1_Ch3_J2_.lif - zoom 5/Series008",
+   "size": {
+    "t": 1,
+    "c": 3,
+    "z": 1,
+    "y": 1064,
+    "x": 1064
+   },
+   "dtype": "uint16",
+   "planes": [
+    "30075b9876550063",
+    "91736231d43670cd"
+   ],
+   "pixel_um": {
+    "y": 0.00877954562558796,
+    "x": 0.00877954562558796
+   },
+   "objective": {
+    "magnification": 93.0,
+    "na": 1.3,
+    "immersion": "GLYCEROL"
+   },
+   "stage_um": {
+    "x": 67435.7662541,
+    "y": 38745.9323105
+   },
+   "start": "2021-05-07T14:44:58.958000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EYFP",
+     "emission_nm": 540.6113263,
+     "excitation_nm": 488.0,
+     "exposure_ms": null,
+     "pinhole_um": 141.650446154
+    },
+    {
+     "name": "STAR 580",
+     "emission_nm": 632.0503062,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 165.477046154
+    },
+    {
+     "name": "STAR RED (KK114)",
+     "emission_nm": 705.7972036,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 184.852523077
+    }
+   ]
+  },
+  {
+   "name": "6348568_U2OS_mitoEYFP_Ch1_mitoEYFP_Ch2_GRSF1_Ch3_J2_.lif - zoom 5/Series008_Lng",
+   "size": {
+    "t": 1,
+    "c": 3,
+    "z": 1,
+    "y": 1064,
+    "x": 1064
+   },
+   "dtype": "uint16",
+   "planes": [
+    "f0f059a221f9eb9e",
+    "ebde04d847f5e714"
+   ],
+   "pixel_um": {
+    "y": 0.00877954562558796,
+    "x": 0.00877954562558796
+   },
+   "objective": {
+    "magnification": 93.0,
+    "na": 1.3,
+    "immersion": "GLYCEROL"
+   },
+   "stage_um": {
+    "x": 67435.7662541,
+    "y": 38745.9323105
+   },
+   "start": "2021-05-07T14:44:58.958000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EYFP",
+     "emission_nm": 540.6113263,
+     "excitation_nm": 488.0,
+     "exposure_ms": null,
+     "pinhole_um": 141.650446154
+    },
+    {
+     "name": "STAR 580",
+     "emission_nm": 632.0503062,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 165.477046154
+    },
+    {
+     "name": "STAR RED (KK114)",
+     "emission_nm": 705.7972036,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": 184.852523077
+    }
+   ]
+  }
+ ]
+}

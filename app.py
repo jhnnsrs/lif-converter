@@ -35,6 +35,7 @@ micrometer. Such a dataset is staged in its own pixel grid instead.
 
 from __future__ import annotations
 
+import dataclasses
 import datetime
 import logging
 import math
@@ -52,6 +53,16 @@ from typing import Annotated, Any
 import numpy as np
 import xarray as xr
 from arkitekt import App, DescriptorOperator, Requires, Task, run
+from leica_instruments import GENERIC, LeicaAcquisition, read_acquisition, read_channels
+from leica_metadata import (
+    LUT_RGB,
+    LeicaChannel,
+    LeicaDimension,
+    LeicaScan,
+    dimensions,
+    image_record,
+    nm,
+)
 from mikro import Mikro, build_pyramid, canonical, scales_from, space_3d
 from mikro.api.schema import (
     AcquisitionWindowInput,
@@ -85,15 +96,6 @@ from mikro.inputs.render import (
 from mikro.pyramid import axes_for
 
 from converter_metadata import device, devices, setting, text
-from leica_instruments import GENERIC, LeicaAcquisition, read_acquisition, read_channels
-from leica_metadata import (
-    LUT_RGB,
-    LeicaChannel,
-    LeicaDimension,
-    LeicaScan,
-    dimensions,
-    image_record,
-)
 from logos import declare_logos, logo_of
 
 logger = logging.getLogger(__name__)
@@ -383,6 +385,50 @@ class StageCentre:
     swap_xy: bool
 
 
+def scanner_flips(scan: LeicaScan) -> tuple[bool, bool, bool]:
+    return bool(scan.flip_x), bool(scan.flip_y), bool(scan.swap_xy)
+
+
+def swapped_stages(images: Sequence[Any]) -> set[tuple[bool, bool, bool]]:
+    """The scanner orientations under which this file's ``StagePosX/Y`` are the tile info's y and x.
+
+    An image without ``TileScanInfo`` is placed by the scanner's ``StagePosX/Y``, and those two
+    do not always share axes: a STELLARIS 8 with ``SwapXY`` alone writes them swapped, a
+    STELLARIS 5 with ``SwapXY`` and ``FlipY`` does not. No flag says which, so the file does:
+    an image that records both shows how its own system relates them, and so does a recording
+    whose derived images (the intensity of a FLIM scan) carry the tile info. Without either,
+    the readings are taken as they are.
+    """
+    found: set[tuple[bool, bool, bool]] = set()
+    scans: dict[str, LeicaScan] = {}
+    for image in images:
+        try:
+            info = image.tilescan
+            own = read_acquisition(image.xml_element).scan
+        except Exception:  # an image this one learns nothing from
+            logger.debug("No stage in %s", image, exc_info=True)
+            continue
+        if own is not None and own.stage_x_m is not None and own.stage_y_m is not None:
+            scans[image.path] = own
+        # Its own reading, else that of the nearest recording it was derived from.
+        path = image.path
+        while path and path not in scans:
+            path = path.rpartition("/")[0]
+        scan = scans.get(path)
+        if info is None or not len(info) or scan is None or scan.stage_x_m is None or scan.stage_y_m is None:
+            continue
+        if info.flip_x or info.flip_y or info.swap_xy:
+            continue
+        x = sum(float(row["pos_x"]) for row in info.tiles) / len(info)
+        y = sum(float(row["pos_y"]) for row in info.tiles) / len(info)
+        straight = math.hypot(x - scan.stage_x_m, y - scan.stage_y_m)
+        crossed = math.hypot(x - scan.stage_y_m, y - scan.stage_x_m)
+        # Clearly the one and not the other: 0.1 mm, and at least ten times nearer.
+        if crossed < 1e-4 and crossed * 10 < straight:
+            found.add(scanner_flips(scan))
+    return found
+
+
 def stage_centre(image: Any, tile: int | None, scan: LeicaScan | None) -> StageCentre | None:
     """The centre of `tile` of `image` (or of the image), from what LAS X recorded.
 
@@ -498,7 +544,7 @@ def footprint(image: Any, scan: LeicaScan | None) -> Footprint:
     ]
 
     centre = extent = None
-    if centres and len(centres) == (tiles if tiles > 1 else 1):
+    if centres and len(centres) == (max(1, tiles)):
         xs, ys = [c.x for c in centres], [c.y for c in centres]
         centre = (sum(xs) / len(xs), sum(ys) / len(ys))
         if spacing["X"] is not None and spacing["Y"] is not None:
@@ -659,10 +705,10 @@ def series_optikit(
     scan = acquisition.scan
     system = acquisition.system
     z = leica_dims.get("Z")
-    z_um = f"{z.origin * 1e6:g} um" if z is not None and z.unit == "m" else None
+    z_um = f"{z.origin * 1e6:.12g} um" if z is not None and z.unit == "m" else None
     stage = None
     if centre is not None:
-        stage = StageStateInput(x=f"{centre.x:g} um", y=f"{centre.y:g} um", z=z_um)
+        stage = StageStateInput(x=f"{centre.x:.12g} um", y=f"{centre.y:.12g} um", z=z_um)
     elif z_um is not None:
         # The focus position is recorded even where the stage is not (`recorded_stage_xy`):
         # state what is known, and leave x and y unstated rather than at 0.
@@ -707,15 +753,22 @@ def series_optikit(
                 for label, dim in leica_dims.items()
             ),
             *(
-                setting(f"spacing-{label.lower()}", quantity=f"{dim.spacing_um:g} um")
+                setting(f"spacing-{label.lower()}", quantity=f"{dim.spacing_um:.12g} um")
                 for label, dim in leica_dims.items()
                 if label in "XYZ" and dim.spacing_um is not None
             ),
             setting(
                 "time-increment",
-                quantity=f"{abs(t.length) / (t.count - 1):g} s"
+                quantity=f"{abs(t.length) / (t.count - 1):.12g} s"
                 if t is not None and t.unit == "s" and t.count > 1 and t.length
                 else None,
+            ),
+            # A spectral axis is an index to mikro: these say what each step was taken at.
+            *(
+                setting(f"{scan_name}-scan-{end}", quantity=nm(meters * 1e9))
+                for label, scan_name in (("λ", "emission"), ("Λ", "excitation"))
+                if (dim := leica_dims.get(label)) is not None and dim.unit == "m" and dim.count > 1
+                for end, meters in (("start", dim.origin), ("step", dim.length / (dim.count - 1)))
             ),
             # Says out loud what the registration had to assume. There is no way to
             # express "unknown" through a BY_DIMENSION edge.
@@ -1631,6 +1684,7 @@ def convert_lif_file_to_datasets(
                 mikro, world_name or f"{file.name} (micrometers)", unit="micrometer"
             )
 
+            swapped = swapped_stages(lif.images)
             acquisitions: list[LeicaAcquisition] = []
             footprints: list[Footprint | None] = []
             for image in images:
@@ -1638,6 +1692,13 @@ def convert_lif_file_to_datasets(
                 place = None
                 try:
                     acquisition = read_acquisition(image.xml_element)
+                    if (scan := acquisition.scan) and scanner_flips(scan) in swapped:
+                        acquisition = dataclasses.replace(
+                            acquisition,
+                            scan=dataclasses.replace(
+                                scan, stage_x_m=scan.stage_y_m, stage_y_m=scan.stage_x_m
+                            ),
+                        )
                     logger.info(
                         "%s was recorded on %s (model %s)",
                         image.path,

@@ -1,0 +1,4339 @@
+{
+ "bioformats": {
+  "version": "8.5.0",
+  "images": [
+   {
+    "name": "CathB6-GFP+mCherry_Image4",
+    "size": {
+     "t": 1,
+     "c": 3,
+     "z": 1,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint8",
+    "planes": [
+     "4ce7fc8cff6c3deb",
+     "b8ee4ea5de441f2a"
+    ],
+    "pixel_um": {
+     "y": 0.11073216031280547,
+     "x": 0.11073216031280547
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 1654.76477776,
+     "y": 18920.21980503
+    },
+    "start": "2024-03-01T12:03:32",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 442.0,
+      "exposure_ms": null,
+      "pinhole_um": 97.9665643125213
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 788.0,
+      "exposure_ms": null,
+      "pinhole_um": 97.9665643125213
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 97.9665643125213
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+mCherry_FLIM4",
+    "size": {
+     "t": 1,
+     "c": 2,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "uint8",
+    "planes": [
+     "2cdce7e06f1d3d7d",
+     "0f08ad7961daeaaf"
+    ],
+    "pixel_um": {
+     "y": 0.8919606299212598,
+     "x": 0.8919606299212598
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 1654.76477776,
+     "y": 18920.21980503
+    },
+    "start": "2024-03-01T12:04:23",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 442.0,
+      "exposure_ms": null,
+      "pinhole_um": 97.9965
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 97.9965
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+mCherry_FLIM4/FLIM Compressed/Intensity",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "float32",
+    "planes": [
+     "a0eeb5f00e855558",
+     "a0eeb5f00e855558"
+    ],
+    "pixel_um": {
+     "y": 0.8919606299212598,
+     "x": 0.8919606299212598
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 18920.21980503,
+     "y": 1654.76477776
+    },
+    "start": "2024-03-01T12:04:12",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+mCherry_FLIM4/FLIM Compressed/Fast Flim",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "uint16",
+    "planes": [
+     "fa2878e11ef7411b",
+     "fa2878e11ef7411b"
+    ],
+    "pixel_um": {
+     "y": 0.8919606299212598,
+     "x": 0.8919606299212598
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 18920.21980503,
+     "y": 1654.76477776
+    },
+    "start": "2024-03-01T12:04:12",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+mCherry_FLIM4/FLIM Compressed/Standard Deviation",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "uint16",
+    "planes": [
+     "e00313174ee06197",
+     "e00313174ee06197"
+    ],
+    "pixel_um": {
+     "y": 0.8919606299212598,
+     "x": 0.8919606299212598
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 18920.21980503,
+     "y": 1654.76477776
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+mCherry_FLIM4/FLIM Compressed/Phasor Real",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "uint16",
+    "planes": [
+     "6dd83a57fd95bea1",
+     "6dd83a57fd95bea1"
+    ],
+    "pixel_um": {
+     "y": 0.8919606299212598,
+     "x": 0.8919606299212598
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 18920.21980503,
+     "y": 1654.76477776
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+mCherry_FLIM4/FLIM Compressed/Phasor Imaginary",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "uint16",
+    "planes": [
+     "fb29f19b8b8da36c",
+     "fb29f19b8b8da36c"
+    ],
+    "pixel_um": {
+     "y": 0.8919606299212598,
+     "x": 0.8919606299212598
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 1654.7648,
+     "y": 18920.2198
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+mCherry_FLIM4/FLIM Compressed/Phasor Intensity",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "uint16",
+    "planes": [
+     "400a7acb056eb3e0",
+     "400a7acb056eb3e0"
+    ],
+    "pixel_um": {
+     "y": 0.8919606299212598,
+     "x": 0.8919606299212598
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 1654.7648,
+     "y": 18920.2198
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+mCherry_FLIM4/FLIM Compressed/Phasor Mask",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "float32",
+    "planes": [
+     "afac0a409ca910a8",
+     "afac0a409ca910a8"
+    ],
+    "pixel_um": {
+     "y": 10000.0,
+     "x": 10000.0
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 1654.7648,
+     "y": 18920.2198
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+mCherry_FLIM4/FLIM Compressed/Phasor Plot",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 300,
+     "x": 512
+    },
+    "dtype": "float32",
+    "planes": [
+     "3d4ac4e043e41c78",
+     "3d4ac4e043e41c78"
+    ],
+    "pixel_um": {
+     "y": 10000.0,
+     "x": 10000.0
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 1654.7648,
+     "y": 18920.2198
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+mCherry_FLIM4/FLIM Compressed/Pattern Matching Scatter Plot Channel 1",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 100,
+     "x": 100
+    },
+    "dtype": "float32",
+    "planes": [
+     "0b162d9ebb2e265d",
+     "0b162d9ebb2e265d"
+    ],
+    "pixel_um": {
+     "y": 100000.0,
+     "x": 100000.0
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 1654.7648,
+     "y": 18920.2198
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+mCherry_FLIM4/FLIM Compressed/Phasor Plot Region 1",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 300,
+     "x": 512
+    },
+    "dtype": "float32",
+    "planes": [
+     "747d4864b09c98cf",
+     "747d4864b09c98cf"
+    ],
+    "pixel_um": {
+     "y": 10000.0,
+     "x": 10000.0
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 1654.7648,
+     "y": 18920.2198
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+mCherry_FLIM4/FLIM Compressed/Phasor Plot Region 2",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 300,
+     "x": 512
+    },
+    "dtype": "float32",
+    "planes": [
+     "d05471668f79d06e",
+     "d05471668f79d06e"
+    ],
+    "pixel_um": {
+     "y": 10000.0,
+     "x": 10000.0
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": null,
+     "y": null
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+EDS1-mCherry_Image12",
+    "size": {
+     "t": 1,
+     "c": 3,
+     "z": 1,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint8",
+    "planes": [
+     "953e8782e9b4ac7b",
+     "f7c48f9ee9f915c5"
+    ],
+    "pixel_um": {
+     "y": 0.07398590420332356,
+     "x": 0.07398590420332356
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": null,
+     "y": null
+    },
+    "start": "2024-03-01T15:21:25",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 442.0,
+      "exposure_ms": null,
+      "pinhole_um": 97.9665643125213
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 788.0,
+      "exposure_ms": null,
+      "pinhole_um": 97.9665643125213
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 97.9665643125213
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+EDS1-mCherry_FLIM12",
+    "size": {
+     "t": 1,
+     "c": 2,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "uint8",
+    "planes": [
+     "dd31d603ddc14363",
+     "115ecfbdc2dea4f2"
+    ],
+    "pixel_um": {
+     "y": 0.5959651968503937,
+     "x": 0.5959651968503937
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": null,
+     "y": null
+    },
+    "start": "2024-03-01T15:22:18",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 442.0,
+      "exposure_ms": null,
+      "pinhole_um": 97.9965
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 97.9965
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+EDS1-mCherry_FLIM12/FLIM Compressed/Intensity",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "float32",
+    "planes": [
+     "09171727a8d5e177",
+     "09171727a8d5e177"
+    ],
+    "pixel_um": {
+     "y": 0.5959651968503937,
+     "x": 0.5959651968503937
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": null,
+     "y": null
+    },
+    "start": "2024-03-01T15:22:10",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+EDS1-mCherry_FLIM12/FLIM Compressed/Fast Flim",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "uint16",
+    "planes": [
+     "19bae25d38b57e46",
+     "19bae25d38b57e46"
+    ],
+    "pixel_um": {
+     "y": 0.5959651968503937,
+     "x": 0.5959651968503937
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": null,
+     "y": null
+    },
+    "start": "2024-03-01T15:22:10",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+EDS1-mCherry_FLIM12/FLIM Compressed/Standard Deviation",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "uint16",
+    "planes": [
+     "61d372a08a915892",
+     "61d372a08a915892"
+    ],
+    "pixel_um": {
+     "y": 0.5959651968503937,
+     "x": 0.5959651968503937
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 19879.062087539998,
+     "y": 10853.24639626
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+EDS1-mCherry_FLIM12/FLIM Compressed/Phasor Real",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "uint16",
+    "planes": [
+     "32e027347d7c7558",
+     "32e027347d7c7558"
+    ],
+    "pixel_um": {
+     "y": 0.5959651968503937,
+     "x": 0.5959651968503937
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 19879.062087539998,
+     "y": 10853.24639626
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+EDS1-mCherry_FLIM12/FLIM Compressed/Phasor Imaginary",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "uint16",
+    "planes": [
+     "c0de43ae24d6886a",
+     "c0de43ae24d6886a"
+    ],
+    "pixel_um": {
+     "y": 0.5959651968503937,
+     "x": 0.5959651968503937
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 19879.062087539998,
+     "y": 10853.24639626
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+EDS1-mCherry_FLIM12/FLIM Compressed/Phasor Intensity",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "uint16",
+    "planes": [
+     "363107a92855a5d9",
+     "363107a92855a5d9"
+    ],
+    "pixel_um": {
+     "y": 0.5959651968503937,
+     "x": 0.5959651968503937
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 19879.062087539998,
+     "y": 10853.24639626
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+EDS1-mCherry_FLIM12/FLIM Compressed/Phasor Mask",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "float32",
+    "planes": [
+     "e5aa1ea88e7cb4b9",
+     "e5aa1ea88e7cb4b9"
+    ],
+    "pixel_um": {
+     "y": 10000.0,
+     "x": 10000.0
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 19879.062087539998,
+     "y": 10853.24639626
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+EDS1-mCherry_FLIM12/FLIM Compressed/Phasor Plot",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 300,
+     "x": 512
+    },
+    "dtype": "float32",
+    "planes": [
+     "658e485a43d22951",
+     "658e485a43d22951"
+    ],
+    "pixel_um": {
+     "y": 10000.0,
+     "x": 10000.0
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 19879.062087539998,
+     "y": 10853.24639626
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+EDS1-mCherry_FLIM12/FLIM Compressed/Pattern Matching Scatter Plot Channel 1",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 100,
+     "x": 100
+    },
+    "dtype": "float32",
+    "planes": [
+     "33f36355fa0dd609",
+     "33f36355fa0dd609"
+    ],
+    "pixel_um": {
+     "y": 100000.0,
+     "x": 100000.0
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 10853.2464,
+     "y": 19879.0621
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+EDS1-mCherry_FLIM12/FLIM Compressed/Phasor Plot Region 1",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 300,
+     "x": 512
+    },
+    "dtype": "float32",
+    "planes": [
+     "d8767f4c088fc639",
+     "d8767f4c088fc639"
+    ],
+    "pixel_um": {
+     "y": 10000.0,
+     "x": 10000.0
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 10853.2464,
+     "y": 19879.0621
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+EDS1-mCherry_FLIM12/FLIM Compressed/Phasor Plot Region 2",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 300,
+     "x": 512
+    },
+    "dtype": "float32",
+    "planes": [
+     "82fe5332e594ce9a",
+     "82fe5332e594ce9a"
+    ],
+    "pixel_um": {
+     "y": 10000.0,
+     "x": 10000.0
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 10853.2464,
+     "y": 19879.0621
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+Acd28.9-mCherry_FLIM11",
+    "size": {
+     "t": 1,
+     "c": 2,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "uint8",
+    "planes": [
+     "01582d3f74abaf67",
+     "2a32a9cb4ac42b9d"
+    ],
+    "pixel_um": {
+     "y": 1.2598929133858268,
+     "x": 1.2598929133858268
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 19879.0621,
+     "y": 10853.2464
+    },
+    "start": "2024-03-01T17:05:15",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 442.0,
+      "exposure_ms": null,
+      "pinhole_um": 97.9665643125213
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 97.9665643125213
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+Acd28.9-mCherry_FLIM11/FLIM Compressed/Intensity",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "float32",
+    "planes": [
+     "fa81a60068ae579e",
+     "fa81a60068ae579e"
+    ],
+    "pixel_um": {
+     "y": 1.2598929133858268,
+     "x": 1.2598929133858268
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 10853.2464,
+     "y": 19879.0621
+    },
+    "start": "2024-03-01T17:05:05",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+Acd28.9-mCherry_FLIM11/FLIM Compressed/Fast Flim",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "uint16",
+    "planes": [
+     "8896ac3f80f3f5b0",
+     "8896ac3f80f3f5b0"
+    ],
+    "pixel_um": {
+     "y": 1.2598929133858268,
+     "x": 1.2598929133858268
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 10853.2464,
+     "y": 19879.0621
+    },
+    "start": "2024-03-01T17:05:05",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+Acd28.9-mCherry_FLIM11/FLIM Compressed/Standard Deviation",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "uint16",
+    "planes": [
+     "ab572835daeec18f",
+     "ab572835daeec18f"
+    ],
+    "pixel_um": {
+     "y": 1.2598929133858268,
+     "x": 1.2598929133858268
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": null,
+     "y": null
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+Acd28.9-mCherry_FLIM11/FLIM Compressed/Phasor Real",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "uint16",
+    "planes": [
+     "db3cef449aefbe84",
+     "db3cef449aefbe84"
+    ],
+    "pixel_um": {
+     "y": 1.2598929133858268,
+     "x": 1.2598929133858268
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": null,
+     "y": null
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+Acd28.9-mCherry_FLIM11/FLIM Compressed/Phasor Imaginary",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "uint16",
+    "planes": [
+     "91628e15a7146d10",
+     "91628e15a7146d10"
+    ],
+    "pixel_um": {
+     "y": 1.2598929133858268,
+     "x": 1.2598929133858268
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": null,
+     "y": null
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+Acd28.9-mCherry_FLIM11/FLIM Compressed/Phasor Intensity",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2a762fc4d4acd66a",
+     "2a762fc4d4acd66a"
+    ],
+    "pixel_um": {
+     "y": 1.2598929133858268,
+     "x": 1.2598929133858268
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": null,
+     "y": null
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+Acd28.9-mCherry_FLIM11/FLIM Compressed/Phasor Mask",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "float32",
+    "planes": [
+     "bb395509542eb94c",
+     "bb395509542eb94c"
+    ],
+    "pixel_um": {
+     "y": 10000.0,
+     "x": 10000.0
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": null,
+     "y": null
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+Acd28.9-mCherry_FLIM11/FLIM Compressed/Phasor Plot",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 300,
+     "x": 512
+    },
+    "dtype": "float32",
+    "planes": [
+     "e5054ec9f1d4ee88",
+     "e5054ec9f1d4ee88"
+    ],
+    "pixel_um": {
+     "y": 10000.0,
+     "x": 10000.0
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 19689.57487987,
+     "y": 3977.49308071
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+Acd28.9-mCherry_FLIM11/FLIM Compressed/Pattern Matching Scatter Plot Channel 1",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 100,
+     "x": 100
+    },
+    "dtype": "float32",
+    "planes": [
+     "299c37aca75c454f",
+     "299c37aca75c454f"
+    ],
+    "pixel_um": {
+     "y": 100000.0,
+     "x": 100000.0
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 19689.57487987,
+     "y": 3977.49308071
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+Acd28.9-mCherry_FLIM11/FLIM Compressed/Phasor Plot Region 1",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 300,
+     "x": 512
+    },
+    "dtype": "float32",
+    "planes": [
+     "86104dd14661dd35",
+     "86104dd14661dd35"
+    ],
+    "pixel_um": {
+     "y": 10000.0,
+     "x": 10000.0
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 3977.4931,
+     "y": 19689.5749
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+Acd28.9-mCherry_Image11",
+    "size": {
+     "t": 1,
+     "c": 3,
+     "z": 1,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint8",
+    "planes": [
+     "e827042f43f71f26",
+     "9c349bc21a62bfc2"
+    ],
+    "pixel_um": {
+     "y": 0.15640899315738027,
+     "x": 0.15640899315738027
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 19689.5749,
+     "y": 3977.4931
+    },
+    "start": "2024-03-01T17:04:27",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 442.0,
+      "exposure_ms": null,
+      "pinhole_um": 97.9965
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 788.0,
+      "exposure_ms": null,
+      "pinhole_um": 97.9965
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 97.9965
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+VCS-mCherry_Image12",
+    "size": {
+     "t": 1,
+     "c": 3,
+     "z": 1,
+     "y": 1024,
+     "x": 1024
+    },
+    "dtype": "uint8",
+    "planes": [
+     "a4f24401ccf95bca",
+     "aab08a6adcd32473"
+    ],
+    "pixel_um": {
+     "y": 0.06637004887585533,
+     "x": 0.06637004887585533
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 19689.5749,
+     "y": 3977.4931
+    },
+    "start": "2024-03-01T18:22:40",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 442.0,
+      "exposure_ms": null,
+      "pinhole_um": 97.9665643125213
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 788.0,
+      "exposure_ms": null,
+      "pinhole_um": 97.9665643125213
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 97.9665643125213
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+VCS-mCherry_FLIM12",
+    "size": {
+     "t": 1,
+     "c": 2,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "uint8",
+    "planes": [
+     "85cd492df9d4c3eb",
+     "8058cff8ff9923e2"
+    ],
+    "pixel_um": {
+     "y": 0.5346185826771653,
+     "x": 0.5346185826771653
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 19689.5749,
+     "y": 3977.4931
+    },
+    "start": "2024-03-01T18:23:44",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": 442.0,
+      "exposure_ms": null,
+      "pinhole_um": 97.9965
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 97.9965
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+VCS-mCherry_FLIM12/FLIM Compressed/Intensity",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "float32",
+    "planes": [
+     "fad0e50075079460",
+     "fad0e50075079460"
+    ],
+    "pixel_um": {
+     "y": 0.5346185826771653,
+     "x": 0.5346185826771653
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 3977.4931,
+     "y": 19689.5749
+    },
+    "start": "2024-03-01T18:23:36",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+VCS-mCherry_FLIM12/FLIM Compressed/Fast Flim",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "uint16",
+    "planes": [
+     "4800a06e900e1246",
+     "4800a06e900e1246"
+    ],
+    "pixel_um": {
+     "y": 0.5346185826771653,
+     "x": 0.5346185826771653
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 3977.4931,
+     "y": 19689.5749
+    },
+    "start": "2024-03-01T18:23:36",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+VCS-mCherry_FLIM12/FLIM Compressed/Standard Deviation",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "uint16",
+    "planes": [
+     "365d95b954e04ccf",
+     "365d95b954e04ccf"
+    ],
+    "pixel_um": {
+     "y": 0.5346185826771653,
+     "x": 0.5346185826771653
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": null,
+     "y": null
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+VCS-mCherry_FLIM12/FLIM Compressed/Phasor Real",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "uint16",
+    "planes": [
+     "886a96a711043cc5",
+     "886a96a711043cc5"
+    ],
+    "pixel_um": {
+     "y": 0.5346185826771653,
+     "x": 0.5346185826771653
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": null,
+     "y": null
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+VCS-mCherry_FLIM12/FLIM Compressed/Phasor Imaginary",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "uint16",
+    "planes": [
+     "850008e1aa741c76",
+     "850008e1aa741c76"
+    ],
+    "pixel_um": {
+     "y": 0.5346185826771653,
+     "x": 0.5346185826771653
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": null,
+     "y": null
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+VCS-mCherry_FLIM12/FLIM Compressed/Phasor Intensity",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "uint16",
+    "planes": [
+     "335f80363afe057e",
+     "335f80363afe057e"
+    ],
+    "pixel_um": {
+     "y": 0.5346185826771653,
+     "x": 0.5346185826771653
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": null,
+     "y": null
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+VCS-mCherry_FLIM12/FLIM Compressed/Phasor Mask",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 128,
+     "x": 128
+    },
+    "dtype": "float32",
+    "planes": [
+     "c4fdffe1a7972c55",
+     "c4fdffe1a7972c55"
+    ],
+    "pixel_um": {
+     "y": 10000.0,
+     "x": 10000.0
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 19689.57487987,
+     "y": 3977.49308071
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+VCS-mCherry_FLIM12/FLIM Compressed/Phasor Plot",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 300,
+     "x": 512
+    },
+    "dtype": "float32",
+    "planes": [
+     "0dacf9fdc36d0598",
+     "0dacf9fdc36d0598"
+    ],
+    "pixel_um": {
+     "y": 10000.0,
+     "x": 10000.0
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 19689.57487987,
+     "y": 3977.49308071
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+VCS-mCherry_FLIM12/FLIM Compressed/Pattern Matching Scatter Plot Channel 1",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 100,
+     "x": 100
+    },
+    "dtype": "float32",
+    "planes": [
+     "9c95819cb50c7579",
+     "9c95819cb50c7579"
+    ],
+    "pixel_um": {
+     "y": 100000.0,
+     "x": 100000.0
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 19689.57487987,
+     "y": 3977.49308071
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "CathB6-GFP+VCS-mCherry_FLIM12/FLIM Compressed/Phasor Plot Region 1",
+    "size": {
+     "t": 1,
+     "c": 1,
+     "z": 1,
+     "y": 300,
+     "x": 512
+    },
+    "dtype": "float32",
+    "planes": [
+     "ab42d8e8d1cf6927",
+     "ab42d8e8d1cf6927"
+    ],
+    "pixel_um": {
+     "y": 10000.0,
+     "x": 10000.0
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 19689.57487987,
+     "y": 3977.49308071
+    },
+    "start": null,
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   }
+  ]
+ },
+ "ours": [
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+mCherry_Image4",
+   "size": {
+    "t": 1,
+    "c": 3,
+    "z": 1,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint8",
+   "planes": [
+    "4ce7fc8cff6c3deb",
+    "b8ee4ea5de441f2a"
+   ],
+   "pixel_um": {
+    "y": 0.11073216031280547,
+    "x": 0.11073216031280547
+   },
+   "objective": {
+    "magnification": 63.0,
+    "na": 1.2,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 1654.76477776,
+    "y": 18920.219805
+   },
+   "start": "2024-03-01T12:03:32.183000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EGFP",
+     "emission_nm": null,
+     "excitation_nm": 488.0,
+     "exposure_ms": null,
+     "pinhole_um": 97.9665643125
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": 488.0,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "mCherry",
+     "emission_nm": null,
+     "excitation_nm": 587.0,
+     "exposure_ms": null,
+     "pinhole_um": 97.9665643125
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+mCherry_FLIM4",
+   "size": {
+    "t": 1,
+    "c": 2,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "uint8",
+   "planes": [
+    "2cdce7e06f1d3d7d",
+    "0f08ad7961daeaaf"
+   ],
+   "pixel_um": {
+    "y": 0.8919606299212598,
+    "x": 0.8919606299212598
+   },
+   "objective": {
+    "magnification": 63.0,
+    "na": 1.2,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 1654.76477776,
+    "y": 18920.219805
+   },
+   "start": "2024-03-01T12:04:23.095000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EGFP",
+     "emission_nm": null,
+     "excitation_nm": 488.0,
+     "exposure_ms": null,
+     "pinhole_um": 97.9665643125
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": 488.0,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+mCherry_FLIM4/FLIM Compressed/Intensity",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "float32",
+   "planes": [
+    "a0eeb5f00e855558",
+    "a0eeb5f00e855558"
+   ],
+   "pixel_um": {
+    "y": 0.8919606299212598,
+    "x": 0.8919606299212598
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 1654.7648,
+    "y": 18920.2198
+   },
+   "start": "2024-03-01T12:04:12.573000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+mCherry_FLIM4/FLIM Compressed/Fast Flim",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "float16",
+   "planes": [
+    "fa2878e11ef7411b",
+    "fa2878e11ef7411b"
+   ],
+   "pixel_um": {
+    "y": 0.8919606299212598,
+    "x": 0.8919606299212598
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 1654.7648,
+    "y": 18920.2198
+   },
+   "start": "2024-03-01T12:04:12.573000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+mCherry_FLIM4/FLIM Compressed/Standard Deviation",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "float16",
+   "planes": [
+    "e00313174ee06197",
+    "e00313174ee06197"
+   ],
+   "pixel_um": {
+    "y": 0.8919606299212598,
+    "x": 0.8919606299212598
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 1654.7648,
+    "y": 18920.2198
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+mCherry_FLIM4/FLIM Compressed/Phasor Real",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "float16",
+   "planes": [
+    "6dd83a57fd95bea1",
+    "6dd83a57fd95bea1"
+   ],
+   "pixel_um": {
+    "y": 0.8919606299212598,
+    "x": 0.8919606299212598
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 1654.7648,
+    "y": 18920.2198
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+mCherry_FLIM4/FLIM Compressed/Phasor Imaginary",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "float16",
+   "planes": [
+    "fb29f19b8b8da36c",
+    "fb29f19b8b8da36c"
+   ],
+   "pixel_um": {
+    "y": 0.8919606299212598,
+    "x": 0.8919606299212598
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 1654.7648,
+    "y": 18920.2198
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+mCherry_FLIM4/FLIM Compressed/Phasor Intensity",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "float16",
+   "planes": [
+    "400a7acb056eb3e0",
+    "400a7acb056eb3e0"
+   ],
+   "pixel_um": {
+    "y": 0.8919606299212598,
+    "x": 0.8919606299212598
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 1654.7648,
+    "y": 18920.2198
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+mCherry_FLIM4/FLIM Compressed/Phasor Mask",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "uint32",
+   "planes": [
+    "afac0a409ca910a8",
+    "afac0a409ca910a8"
+   ],
+   "pixel_um": {
+    "y": null,
+    "x": null
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": null,
+    "y": null
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+mCherry_FLIM4/FLIM Compressed/Phasor Plot",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 300,
+    "x": 512
+   },
+   "dtype": "float32",
+   "planes": [
+    "3d4ac4e043e41c78",
+    "3d4ac4e043e41c78"
+   ],
+   "pixel_um": {
+    "y": null,
+    "x": null
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": null,
+    "y": null
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+mCherry_FLIM4/FLIM Compressed/Pattern Matching Scatter Plot Channel 1",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 100,
+    "x": 100
+   },
+   "dtype": "float32",
+   "planes": [
+    "0b162d9ebb2e265d",
+    "0b162d9ebb2e265d"
+   ],
+   "pixel_um": {
+    "y": null,
+    "x": null
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": null,
+    "y": null
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+mCherry_FLIM4/FLIM Compressed/Phasor Plot Region 1",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 300,
+    "x": 512
+   },
+   "dtype": "float32",
+   "planes": [
+    "747d4864b09c98cf",
+    "747d4864b09c98cf"
+   ],
+   "pixel_um": {
+    "y": null,
+    "x": null
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": null,
+    "y": null
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+mCherry_FLIM4/FLIM Compressed/Phasor Plot Region 2",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 300,
+    "x": 512
+   },
+   "dtype": "float32",
+   "planes": [
+    "d05471668f79d06e",
+    "d05471668f79d06e"
+   ],
+   "pixel_um": {
+    "y": null,
+    "x": null
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": null,
+    "y": null
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+EDS1-mCherry_Image12",
+   "size": {
+    "t": 1,
+    "c": 3,
+    "z": 1,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint8",
+   "planes": [
+    "953e8782e9b4ac7b",
+    "f7c48f9ee9f915c5"
+   ],
+   "pixel_um": {
+    "y": 0.07398590420332356,
+    "x": 0.07398590420332356
+   },
+   "objective": {
+    "magnification": 63.0,
+    "na": 1.2,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 10853.2463963,
+    "y": 19879.0620875
+   },
+   "start": "2024-03-01T15:21:25.026000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EGFP",
+     "emission_nm": null,
+     "excitation_nm": 489.0,
+     "exposure_ms": null,
+     "pinhole_um": 97.9665643125
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": 489.0,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "mCherry",
+     "emission_nm": null,
+     "excitation_nm": 587.0,
+     "exposure_ms": null,
+     "pinhole_um": 97.9665643125
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+EDS1-mCherry_FLIM12",
+   "size": {
+    "t": 1,
+    "c": 2,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "uint8",
+   "planes": [
+    "dd31d603ddc14363",
+    "115ecfbdc2dea4f2"
+   ],
+   "pixel_um": {
+    "y": 0.5959651968503937,
+    "x": 0.5959651968503937
+   },
+   "objective": {
+    "magnification": 63.0,
+    "na": 1.2,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 10853.2463963,
+    "y": 19879.0620875
+   },
+   "start": "2024-03-01T15:22:18.414000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EGFP",
+     "emission_nm": null,
+     "excitation_nm": 489.0,
+     "exposure_ms": null,
+     "pinhole_um": 97.9665643125
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": 489.0,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+EDS1-mCherry_FLIM12/FLIM Compressed/Intensity",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "float32",
+   "planes": [
+    "09171727a8d5e177",
+    "09171727a8d5e177"
+   ],
+   "pixel_um": {
+    "y": 0.5959651968503937,
+    "x": 0.5959651968503937
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 10853.2464,
+    "y": 19879.0621
+   },
+   "start": "2024-03-01T15:22:10.446000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+EDS1-mCherry_FLIM12/FLIM Compressed/Fast Flim",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "float16",
+   "planes": [
+    "19bae25d38b57e46",
+    "19bae25d38b57e46"
+   ],
+   "pixel_um": {
+    "y": 0.5959651968503937,
+    "x": 0.5959651968503937
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 10853.2464,
+    "y": 19879.0621
+   },
+   "start": "2024-03-01T15:22:10.446000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+EDS1-mCherry_FLIM12/FLIM Compressed/Standard Deviation",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "float16",
+   "planes": [
+    "61d372a08a915892",
+    "61d372a08a915892"
+   ],
+   "pixel_um": {
+    "y": 0.5959651968503937,
+    "x": 0.5959651968503937
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 10853.2464,
+    "y": 19879.0621
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+EDS1-mCherry_FLIM12/FLIM Compressed/Phasor Real",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "float16",
+   "planes": [
+    "32e027347d7c7558",
+    "32e027347d7c7558"
+   ],
+   "pixel_um": {
+    "y": 0.5959651968503937,
+    "x": 0.5959651968503937
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 10853.2464,
+    "y": 19879.0621
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+EDS1-mCherry_FLIM12/FLIM Compressed/Phasor Imaginary",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "float16",
+   "planes": [
+    "c0de43ae24d6886a",
+    "c0de43ae24d6886a"
+   ],
+   "pixel_um": {
+    "y": 0.5959651968503937,
+    "x": 0.5959651968503937
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 10853.2464,
+    "y": 19879.0621
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+EDS1-mCherry_FLIM12/FLIM Compressed/Phasor Intensity",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "float16",
+   "planes": [
+    "363107a92855a5d9",
+    "363107a92855a5d9"
+   ],
+   "pixel_um": {
+    "y": 0.5959651968503937,
+    "x": 0.5959651968503937
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 10853.2464,
+    "y": 19879.0621
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+EDS1-mCherry_FLIM12/FLIM Compressed/Phasor Mask",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "uint32",
+   "planes": [
+    "e5aa1ea88e7cb4b9",
+    "e5aa1ea88e7cb4b9"
+   ],
+   "pixel_um": {
+    "y": null,
+    "x": null
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": null,
+    "y": null
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+EDS1-mCherry_FLIM12/FLIM Compressed/Phasor Plot",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 300,
+    "x": 512
+   },
+   "dtype": "float32",
+   "planes": [
+    "658e485a43d22951",
+    "658e485a43d22951"
+   ],
+   "pixel_um": {
+    "y": null,
+    "x": null
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": null,
+    "y": null
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+EDS1-mCherry_FLIM12/FLIM Compressed/Pattern Matching Scatter Plot Channel 1",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 100,
+    "x": 100
+   },
+   "dtype": "float32",
+   "planes": [
+    "33f36355fa0dd609",
+    "33f36355fa0dd609"
+   ],
+   "pixel_um": {
+    "y": null,
+    "x": null
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": null,
+    "y": null
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+EDS1-mCherry_FLIM12/FLIM Compressed/Phasor Plot Region 1",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 300,
+    "x": 512
+   },
+   "dtype": "float32",
+   "planes": [
+    "d8767f4c088fc639",
+    "d8767f4c088fc639"
+   ],
+   "pixel_um": {
+    "y": null,
+    "x": null
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": null,
+    "y": null
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+EDS1-mCherry_FLIM12/FLIM Compressed/Phasor Plot Region 2",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 300,
+    "x": 512
+   },
+   "dtype": "float32",
+   "planes": [
+    "82fe5332e594ce9a",
+    "82fe5332e594ce9a"
+   ],
+   "pixel_um": {
+    "y": null,
+    "x": null
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": null,
+    "y": null
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+Acd28.9-mCherry_FLIM11",
+   "size": {
+    "t": 1,
+    "c": 2,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "uint8",
+   "planes": [
+    "01582d3f74abaf67",
+    "2a32a9cb4ac42b9d"
+   ],
+   "pixel_um": {
+    "y": 1.2598929133858268,
+    "x": 1.2598929133858268
+   },
+   "objective": {
+    "magnification": 63.0,
+    "na": 1.2,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 3977.49308071,
+    "y": 19689.5748799
+   },
+   "start": "2024-03-01T17:05:15.242000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EGFP",
+     "emission_nm": null,
+     "excitation_nm": 491.0,
+     "exposure_ms": null,
+     "pinhole_um": 97.9665643125
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": 491.0,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+Acd28.9-mCherry_FLIM11/FLIM Compressed/Intensity",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "float32",
+   "planes": [
+    "fa81a60068ae579e",
+    "fa81a60068ae579e"
+   ],
+   "pixel_um": {
+    "y": 1.2598929133858268,
+    "x": 1.2598929133858268
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 3977.4931,
+    "y": 19689.5749
+   },
+   "start": "2024-03-01T17:05:05.237000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+Acd28.9-mCherry_FLIM11/FLIM Compressed/Fast Flim",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "float16",
+   "planes": [
+    "8896ac3f80f3f5b0",
+    "8896ac3f80f3f5b0"
+   ],
+   "pixel_um": {
+    "y": 1.2598929133858268,
+    "x": 1.2598929133858268
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 3977.4931,
+    "y": 19689.5749
+   },
+   "start": "2024-03-01T17:05:05.237000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+Acd28.9-mCherry_FLIM11/FLIM Compressed/Standard Deviation",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "float16",
+   "planes": [
+    "ab572835daeec18f",
+    "ab572835daeec18f"
+   ],
+   "pixel_um": {
+    "y": 1.2598929133858268,
+    "x": 1.2598929133858268
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 3977.4931,
+    "y": 19689.5749
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+Acd28.9-mCherry_FLIM11/FLIM Compressed/Phasor Real",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "float16",
+   "planes": [
+    "db3cef449aefbe84",
+    "db3cef449aefbe84"
+   ],
+   "pixel_um": {
+    "y": 1.2598929133858268,
+    "x": 1.2598929133858268
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 3977.4931,
+    "y": 19689.5749
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+Acd28.9-mCherry_FLIM11/FLIM Compressed/Phasor Imaginary",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "float16",
+   "planes": [
+    "91628e15a7146d10",
+    "91628e15a7146d10"
+   ],
+   "pixel_um": {
+    "y": 1.2598929133858268,
+    "x": 1.2598929133858268
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 3977.4931,
+    "y": 19689.5749
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+Acd28.9-mCherry_FLIM11/FLIM Compressed/Phasor Intensity",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "float16",
+   "planes": [
+    "2a762fc4d4acd66a",
+    "2a762fc4d4acd66a"
+   ],
+   "pixel_um": {
+    "y": 1.2598929133858268,
+    "x": 1.2598929133858268
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 3977.4931,
+    "y": 19689.5749
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+Acd28.9-mCherry_FLIM11/FLIM Compressed/Phasor Mask",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "uint32",
+   "planes": [
+    "bb395509542eb94c",
+    "bb395509542eb94c"
+   ],
+   "pixel_um": {
+    "y": null,
+    "x": null
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": null,
+    "y": null
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+Acd28.9-mCherry_FLIM11/FLIM Compressed/Phasor Plot",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 300,
+    "x": 512
+   },
+   "dtype": "float32",
+   "planes": [
+    "e5054ec9f1d4ee88",
+    "e5054ec9f1d4ee88"
+   ],
+   "pixel_um": {
+    "y": null,
+    "x": null
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": null,
+    "y": null
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+Acd28.9-mCherry_FLIM11/FLIM Compressed/Pattern Matching Scatter Plot Channel 1",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 100,
+    "x": 100
+   },
+   "dtype": "float32",
+   "planes": [
+    "299c37aca75c454f",
+    "299c37aca75c454f"
+   ],
+   "pixel_um": {
+    "y": null,
+    "x": null
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": null,
+    "y": null
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+Acd28.9-mCherry_FLIM11/FLIM Compressed/Phasor Plot Region 1",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 300,
+    "x": 512
+   },
+   "dtype": "float32",
+   "planes": [
+    "86104dd14661dd35",
+    "86104dd14661dd35"
+   ],
+   "pixel_um": {
+    "y": null,
+    "x": null
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": null,
+    "y": null
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+Acd28.9-mCherry_Image11",
+   "size": {
+    "t": 1,
+    "c": 3,
+    "z": 1,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint8",
+   "planes": [
+    "e827042f43f71f26",
+    "9c349bc21a62bfc2"
+   ],
+   "pixel_um": {
+    "y": 0.15640899315738027,
+    "x": 0.15640899315738027
+   },
+   "objective": {
+    "magnification": 63.0,
+    "na": 1.2,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 3977.49308071,
+    "y": 19689.5748799
+   },
+   "start": "2024-03-01T17:04:27.213000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EGFP",
+     "emission_nm": null,
+     "excitation_nm": 491.0,
+     "exposure_ms": null,
+     "pinhole_um": 97.9665643125
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": 491.0,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "mCherry",
+     "emission_nm": null,
+     "excitation_nm": 587.0,
+     "exposure_ms": null,
+     "pinhole_um": 97.9665643125
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+VCS-mCherry_Image12",
+   "size": {
+    "t": 1,
+    "c": 3,
+    "z": 1,
+    "y": 1024,
+    "x": 1024
+   },
+   "dtype": "uint8",
+   "planes": [
+    "a4f24401ccf95bca",
+    "aab08a6adcd32473"
+   ],
+   "pixel_um": {
+    "y": 0.06637004887585533,
+    "x": 0.06637004887585533
+   },
+   "objective": {
+    "magnification": 63.0,
+    "na": 1.2,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 723.89123093,
+    "y": 20149.3060898
+   },
+   "start": "2024-03-01T18:22:40.261000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EGFP",
+     "emission_nm": null,
+     "excitation_nm": 491.0,
+     "exposure_ms": null,
+     "pinhole_um": 97.9665643125
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": 491.0,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "mCherry",
+     "emission_nm": null,
+     "excitation_nm": 587.0,
+     "exposure_ms": null,
+     "pinhole_um": 97.9665643125
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+VCS-mCherry_FLIM12",
+   "size": {
+    "t": 1,
+    "c": 2,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "uint8",
+   "planes": [
+    "85cd492df9d4c3eb",
+    "8058cff8ff9923e2"
+   ],
+   "pixel_um": {
+    "y": 0.5346185826771653,
+    "x": 0.5346185826771653
+   },
+   "objective": {
+    "magnification": 63.0,
+    "na": 1.2,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 723.89123093,
+    "y": 20149.3060898
+   },
+   "start": "2024-03-01T18:23:44.828000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "EGFP",
+     "emission_nm": null,
+     "excitation_nm": 491.0,
+     "exposure_ms": null,
+     "pinhole_um": 97.9665643125
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": 491.0,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+VCS-mCherry_FLIM12/FLIM Compressed/Intensity",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "float32",
+   "planes": [
+    "fad0e50075079460",
+    "fad0e50075079460"
+   ],
+   "pixel_um": {
+    "y": 0.5346185826771653,
+    "x": 0.5346185826771653
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 723.8912,
+    "y": 20149.3061
+   },
+   "start": "2024-03-01T18:23:36.244000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+VCS-mCherry_FLIM12/FLIM Compressed/Fast Flim",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "float16",
+   "planes": [
+    "4800a06e900e1246",
+    "4800a06e900e1246"
+   ],
+   "pixel_um": {
+    "y": 0.5346185826771653,
+    "x": 0.5346185826771653
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 723.8912,
+    "y": 20149.3061
+   },
+   "start": "2024-03-01T18:23:36.244000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+VCS-mCherry_FLIM12/FLIM Compressed/Standard Deviation",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "float16",
+   "planes": [
+    "365d95b954e04ccf",
+    "365d95b954e04ccf"
+   ],
+   "pixel_um": {
+    "y": 0.5346185826771653,
+    "x": 0.5346185826771653
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 723.8912,
+    "y": 20149.3061
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+VCS-mCherry_FLIM12/FLIM Compressed/Phasor Real",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "float16",
+   "planes": [
+    "886a96a711043cc5",
+    "886a96a711043cc5"
+   ],
+   "pixel_um": {
+    "y": 0.5346185826771653,
+    "x": 0.5346185826771653
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 723.8912,
+    "y": 20149.3061
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+VCS-mCherry_FLIM12/FLIM Compressed/Phasor Imaginary",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "float16",
+   "planes": [
+    "850008e1aa741c76",
+    "850008e1aa741c76"
+   ],
+   "pixel_um": {
+    "y": 0.5346185826771653,
+    "x": 0.5346185826771653
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 723.8912,
+    "y": 20149.3061
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+VCS-mCherry_FLIM12/FLIM Compressed/Phasor Intensity",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "float16",
+   "planes": [
+    "335f80363afe057e",
+    "335f80363afe057e"
+   ],
+   "pixel_um": {
+    "y": 0.5346185826771653,
+    "x": 0.5346185826771653
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 723.8912,
+    "y": 20149.3061
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+VCS-mCherry_FLIM12/FLIM Compressed/Phasor Mask",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 128,
+    "x": 128
+   },
+   "dtype": "uint32",
+   "planes": [
+    "c4fdffe1a7972c55",
+    "c4fdffe1a7972c55"
+   ],
+   "pixel_um": {
+    "y": null,
+    "x": null
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": null,
+    "y": null
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+VCS-mCherry_FLIM12/FLIM Compressed/Phasor Plot",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 300,
+    "x": 512
+   },
+   "dtype": "float32",
+   "planes": [
+    "0dacf9fdc36d0598",
+    "0dacf9fdc36d0598"
+   ],
+   "pixel_um": {
+    "y": null,
+    "x": null
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": null,
+    "y": null
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+VCS-mCherry_FLIM12/FLIM Compressed/Pattern Matching Scatter Plot Channel 1",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 100,
+    "x": 100
+   },
+   "dtype": "float32",
+   "planes": [
+    "9c95819cb50c7579",
+    "9c95819cb50c7579"
+   ],
+   "pixel_um": {
+    "y": null,
+    "x": null
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": null,
+    "y": null
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "15105505_Figure5D.lif - CathB6-GFP+VCS-mCherry_FLIM12/FLIM Compressed/Phasor Plot Region 1",
+   "size": {
+    "t": 1,
+    "c": 1,
+    "z": 1,
+    "y": 300,
+    "x": 512
+   },
+   "dtype": "float32",
+   "planes": [
+    "ab42d8e8d1cf6927",
+    "ab42d8e8d1cf6927"
+   ],
+   "pixel_um": {
+    "y": null,
+    "x": null
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": null,
+    "y": null
+   },
+   "start": null,
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  }
+ ]
+}

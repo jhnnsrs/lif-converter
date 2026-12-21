@@ -1,0 +1,1185 @@
+{
+ "bioformats": {
+  "version": "8.5.0",
+  "images": [
+   {
+    "name": "Image004",
+    "size": {
+     "t": 1,
+     "c": 2,
+     "z": 1,
+     "y": 512,
+     "x": 512
+    },
+    "dtype": "uint16",
+    "planes": [
+     "c9f8282a18dfc049",
+     "291a7e7864a83eea"
+    ],
+    "pixel_um": {
+     "y": 0.11840604696673189,
+     "x": 0.11840604696673189
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 39940.755917509996,
+     "y": -47590.400438389996
+    },
+    "start": "2026-01-16T20:07:34",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 76.73676956072582
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 76.73676956072582
+     }
+    ]
+   },
+   {
+    "name": "Image005",
+    "size": {
+     "t": 1,
+     "c": 2,
+     "z": 1,
+     "y": 512,
+     "x": 512
+    },
+    "dtype": "uint16",
+    "planes": [
+     "ae6b79326f010652",
+     "f30cf23a8c37a0c6"
+    ],
+    "pixel_um": {
+     "y": 0.11840604696673189,
+     "x": 0.11840604696673189
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 39940.755917509996,
+     "y": -47590.400438389996
+    },
+    "start": "2026-01-16T20:07:54",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 76.73676956072582
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 76.73676956072582
+     }
+    ]
+   },
+   {
+    "name": "Image006",
+    "size": {
+     "t": 1,
+     "c": 2,
+     "z": 1,
+     "y": 512,
+     "x": 512
+    },
+    "dtype": "uint16",
+    "planes": [
+     "ce2507ed27176ce0",
+     "8e26bac378ff6b0c"
+    ],
+    "pixel_um": {
+     "y": 0.07926929549902152,
+     "x": 0.07926929549902152
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 39956.00493313999,
+     "y": -47580.20513110999
+    },
+    "start": "2026-01-16T20:08:28",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 76.73676956072582
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 76.73676956072582
+     }
+    ]
+   },
+   {
+    "name": "Image007",
+    "size": {
+     "t": 1,
+     "c": 2,
+     "z": 1,
+     "y": 512,
+     "x": 512
+    },
+    "dtype": "uint16",
+    "planes": [
+     "a7dbb03217432e3a",
+     "d74e42cb5b770e9e"
+    ],
+    "pixel_um": {
+     "y": 0.1294729745596869,
+     "x": 0.1294729745596869
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 39956.00493313999,
+     "y": -47580.20513110999
+    },
+    "start": "2026-01-16T20:10:17",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 76.73676956072582
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 76.73676956072582
+     }
+    ]
+   },
+   {
+    "name": "Image008",
+    "size": {
+     "t": 1,
+     "c": 2,
+     "z": 1,
+     "y": 512,
+     "x": 512
+    },
+    "dtype": "uint16",
+    "planes": [
+     "d31e48bca3e210c3",
+     "0ee372368988f96b"
+    ],
+    "pixel_um": {
+     "y": 0.0698353228962818,
+     "x": 0.0698353228962818
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 39956.00493313999,
+     "y": -47580.20513110999
+    },
+    "start": "2026-01-16T20:11:45",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 76.73676956072582
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 76.73676956072582
+     }
+    ]
+   },
+   {
+    "name": "SRS_Ecars_40x_zoom_8_fov1_2873",
+    "size": {
+     "t": 1,
+     "c": 2,
+     "z": 1,
+     "y": 512,
+     "x": 512
+    },
+    "dtype": "uint16",
+    "planes": [
+     "4153c1ca207eac9c",
+     "d80a82309d38bf1b"
+    ],
+    "pixel_um": {
+     "y": 0.0698353228962818,
+     "x": 0.0698353228962818
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 39953.465871939996,
+     "y": -47600.36625359999
+    },
+    "start": "2026-01-16T20:12:10",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 76.73676956072582
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 76.73676956072582
+     }
+    ]
+   },
+   {
+    "name": "SRS_Ecars_40x_zoom_8_fov1_3010",
+    "size": {
+     "t": 1,
+     "c": 2,
+     "z": 1,
+     "y": 512,
+     "x": 512
+    },
+    "dtype": "uint16",
+    "planes": [
+     "72341c7969a33ef9",
+     "516fb655d7ff5457"
+    ],
+    "pixel_um": {
+     "y": 0.0698353228962818,
+     "x": 0.0698353228962818
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 39953.465871939996,
+     "y": -47600.36625359999
+    },
+    "start": "2026-01-16T20:14:57",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 76.73676956072582
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 76.73676956072582
+     }
+    ]
+   },
+   {
+    "name": "SRS_Ecars_40x_zoom_8_fov1_2970",
+    "size": {
+     "t": 1,
+     "c": 2,
+     "z": 1,
+     "y": 512,
+     "x": 512
+    },
+    "dtype": "uint16",
+    "planes": [
+     "a0b90fe168cb556f",
+     "7a157f161f41cf43"
+    ],
+    "pixel_um": {
+     "y": 0.0698353228962818,
+     "x": 0.0698353228962818
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 40395.40412222999,
+     "y": -47536.02058341999
+    },
+    "start": "2026-01-16T20:16:48",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 76.73676956072582
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 76.73676956072582
+     }
+    ]
+   },
+   {
+    "name": "SRS_Ecars_40x_zoom_8_fov1_2936",
+    "size": {
+     "t": 1,
+     "c": 2,
+     "z": 1,
+     "y": 512,
+     "x": 512
+    },
+    "dtype": "uint16",
+    "planes": [
+     "ccad33d6c536a791",
+     "f48fd5586b0fd2c0"
+    ],
+    "pixel_um": {
+     "y": 0.0698353228962818,
+     "x": 0.0698353228962818
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 40395.40412222999,
+     "y": -47536.02058341999
+    },
+    "start": "2026-01-16T20:18:50",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 76.73676956072582
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 76.73676956072582
+     }
+    ]
+   },
+   {
+    "name": "SRS_Ecars_40x_zoom_8_fov1_2850",
+    "size": {
+     "t": 1,
+     "c": 2,
+     "z": 1,
+     "y": 512,
+     "x": 512
+    },
+    "dtype": "uint16",
+    "planes": [
+     "5f31c63539413197",
+     "edd25d4366af7ccf"
+    ],
+    "pixel_um": {
+     "y": 0.0698353228962818,
+     "x": 0.0698353228962818
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 40395.40412222999,
+     "y": -47536.02058341999
+    },
+    "start": "2026-01-16T20:20:57",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 76.73676956072582
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 76.73676956072582
+     }
+    ]
+   },
+   {
+    "name": "Image016",
+    "size": {
+     "t": 1,
+     "c": 2,
+     "z": 1,
+     "y": 512,
+     "x": 512
+    },
+    "dtype": "uint16",
+    "planes": [
+     "9b09f921a4d05d09",
+     "8c0aeb8975f70c8f"
+    ],
+    "pixel_um": {
+     "y": 0.09249784735812133,
+     "x": 0.09249784735812133
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 40391.932444319995,
+     "y": -47544.570383729995
+    },
+    "start": "2026-01-16T20:37:52",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 76.73676956072582
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 76.73676956072582
+     }
+    ]
+   },
+   {
+    "name": "SRS_Lambda_3000_2800_0pt5_40x_fov2",
+    "size": {
+     "t": 27,
+     "c": 2,
+     "z": 1,
+     "y": 512,
+     "x": 512
+    },
+    "dtype": "uint16",
+    "planes": [
+     "c36ec2abbde59923",
+     "209b7b8a14139947"
+    ],
+    "pixel_um": {
+     "y": 0.09249784735812133,
+     "x": 0.09249784735812133
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 40391.932444319995,
+     "y": -47544.570383729995
+    },
+    "start": "2026-01-16T20:39:38",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 76.73676956072582
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": 76.73676956072582
+     }
+    ]
+   }
+  ]
+ },
+ "ours": [
+  {
+   "name": "18692967_Scerevisiae_aah1.lif - Image004",
+   "size": {
+    "t": 1,
+    "c": 2,
+    "z": 1,
+    "y": 512,
+    "x": 512
+   },
+   "dtype": "uint16",
+   "planes": [
+    "c9f8282a18dfc049",
+    "291a7e7864a83eea"
+   ],
+   "pixel_um": {
+    "y": 0.11840604696673189,
+    "x": 0.11840604696673189
+   },
+   "objective": {
+    "magnification": 40.0,
+    "na": 1.1,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 47590.4004384,
+    "y": 39940.7559175
+   },
+   "start": "2026-01-16T20:07:34.054000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18692967_Scerevisiae_aah1.lif - Image005",
+   "size": {
+    "t": 1,
+    "c": 2,
+    "z": 1,
+    "y": 512,
+    "x": 512
+   },
+   "dtype": "uint16",
+   "planes": [
+    "ae6b79326f010652",
+    "f30cf23a8c37a0c6"
+   ],
+   "pixel_um": {
+    "y": 0.11840604696673189,
+    "x": 0.11840604696673189
+   },
+   "objective": {
+    "magnification": 40.0,
+    "na": 1.1,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 47580.2051311,
+    "y": 39956.0049331
+   },
+   "start": "2026-01-16T20:07:54.022000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18692967_Scerevisiae_aah1.lif - Image006",
+   "size": {
+    "t": 1,
+    "c": 2,
+    "z": 1,
+    "y": 512,
+    "x": 512
+   },
+   "dtype": "uint16",
+   "planes": [
+    "ce2507ed27176ce0",
+    "8e26bac378ff6b0c"
+   ],
+   "pixel_um": {
+    "y": 0.07926929549902152,
+    "x": 0.07926929549902152
+   },
+   "objective": {
+    "magnification": 40.0,
+    "na": 1.1,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 47600.3662536,
+    "y": 39953.4658719
+   },
+   "start": "2026-01-16T20:08:28.227000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18692967_Scerevisiae_aah1.lif - Image007",
+   "size": {
+    "t": 1,
+    "c": 2,
+    "z": 1,
+    "y": 512,
+    "x": 512
+   },
+   "dtype": "uint16",
+   "planes": [
+    "a7dbb03217432e3a",
+    "d74e42cb5b770e9e"
+   ],
+   "pixel_um": {
+    "y": 0.1294729745596869,
+    "x": 0.1294729745596869
+   },
+   "objective": {
+    "magnification": 40.0,
+    "na": 1.1,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 47536.0205834,
+    "y": 40395.4041222
+   },
+   "start": "2026-01-16T20:10:17.198000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18692967_Scerevisiae_aah1.lif - Image008",
+   "size": {
+    "t": 1,
+    "c": 2,
+    "z": 1,
+    "y": 512,
+    "x": 512
+   },
+   "dtype": "uint16",
+   "planes": [
+    "d31e48bca3e210c3",
+    "0ee372368988f96b"
+   ],
+   "pixel_um": {
+    "y": 0.0698353228962818,
+    "x": 0.0698353228962818
+   },
+   "objective": {
+    "magnification": 40.0,
+    "na": 1.1,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 47544.5703837,
+    "y": 40391.9324443
+   },
+   "start": "2026-01-16T20:11:45.688000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18692967_Scerevisiae_aah1.lif - SRS_Ecars_40x_zoom_8_fov1_2873",
+   "size": {
+    "t": 1,
+    "c": 2,
+    "z": 1,
+    "y": 512,
+    "x": 512
+   },
+   "dtype": "uint16",
+   "planes": [
+    "4153c1ca207eac9c",
+    "d80a82309d38bf1b"
+   ],
+   "pixel_um": {
+    "y": 0.0698353228962818,
+    "x": 0.0698353228962818
+   },
+   "objective": {
+    "magnification": 40.0,
+    "na": 1.1,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 47544.5703837,
+    "y": 40391.9324443
+   },
+   "start": "2026-01-16T20:12:10.164000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18692967_Scerevisiae_aah1.lif - SRS_Ecars_40x_zoom_8_fov1_3010",
+   "size": {
+    "t": 1,
+    "c": 2,
+    "z": 1,
+    "y": 512,
+    "x": 512
+   },
+   "dtype": "uint16",
+   "planes": [
+    "72341c7969a33ef9",
+    "516fb655d7ff5457"
+   ],
+   "pixel_um": {
+    "y": 0.0698353228962818,
+    "x": 0.0698353228962818
+   },
+   "objective": {
+    "magnification": 40.0,
+    "na": 1.1,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 47544.5703837,
+    "y": 40391.9324443
+   },
+   "start": "2026-01-16T20:14:57.436000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18692967_Scerevisiae_aah1.lif - SRS_Ecars_40x_zoom_8_fov1_2970",
+   "size": {
+    "t": 1,
+    "c": 2,
+    "z": 1,
+    "y": 512,
+    "x": 512
+   },
+   "dtype": "uint16",
+   "planes": [
+    "a0b90fe168cb556f",
+    "7a157f161f41cf43"
+   ],
+   "pixel_um": {
+    "y": 0.0698353228962818,
+    "x": 0.0698353228962818
+   },
+   "objective": {
+    "magnification": 40.0,
+    "na": 1.1,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 47544.5703837,
+    "y": 40391.9324443
+   },
+   "start": "2026-01-16T20:16:48.631000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18692967_Scerevisiae_aah1.lif - SRS_Ecars_40x_zoom_8_fov1_2936",
+   "size": {
+    "t": 1,
+    "c": 2,
+    "z": 1,
+    "y": 512,
+    "x": 512
+   },
+   "dtype": "uint16",
+   "planes": [
+    "ccad33d6c536a791",
+    "f48fd5586b0fd2c0"
+   ],
+   "pixel_um": {
+    "y": 0.0698353228962818,
+    "x": 0.0698353228962818
+   },
+   "objective": {
+    "magnification": 40.0,
+    "na": 1.1,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 47544.5703837,
+    "y": 40391.9324443
+   },
+   "start": "2026-01-16T20:18:50.242000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18692967_Scerevisiae_aah1.lif - SRS_Ecars_40x_zoom_8_fov1_2850",
+   "size": {
+    "t": 1,
+    "c": 2,
+    "z": 1,
+    "y": 512,
+    "x": 512
+   },
+   "dtype": "uint16",
+   "planes": [
+    "5f31c63539413197",
+    "edd25d4366af7ccf"
+   ],
+   "pixel_um": {
+    "y": 0.0698353228962818,
+    "x": 0.0698353228962818
+   },
+   "objective": {
+    "magnification": 40.0,
+    "na": 1.1,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 47544.5703837,
+    "y": 40391.9324443
+   },
+   "start": "2026-01-16T20:20:57.423000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18692967_Scerevisiae_aah1.lif - Image016",
+   "size": {
+    "t": 1,
+    "c": 2,
+    "z": 1,
+    "y": 512,
+    "x": 512
+   },
+   "dtype": "uint16",
+   "planes": [
+    "9b09f921a4d05d09",
+    "8c0aeb8975f70c8f"
+   ],
+   "pixel_um": {
+    "y": 0.09249784735812133,
+    "x": 0.09249784735812133
+   },
+   "objective": {
+    "magnification": 40.0,
+    "na": 1.1,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 47132.1828996,
+    "y": 39724.5060282
+   },
+   "start": "2026-01-16T20:37:52.061000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18692967_Scerevisiae_aah1.lif - SRS_Lambda_3000_2800_0pt5_40x_fov2",
+   "size": {
+    "t": 1,
+    "c": 2,
+    "z": 1,
+    "y": 512,
+    "x": 512
+   },
+   "dtype": "uint16",
+   "planes": [
+    "c36ec2abbde59923",
+    "209b7b8a14139947"
+   ],
+   "pixel_um": {
+    "y": 0.09249784735812133,
+    "x": 0.09249784735812133
+   },
+   "objective": {
+    "magnification": 40.0,
+    "na": 1.1,
+    "immersion": "WATER"
+   },
+   "stage_um": {
+    "x": 47132.1828996,
+    "y": 39724.5060282
+   },
+   "start": "2026-01-16T20:39:38.532000Z",
+   "spectral_nm": [
+    null,
+    null,
+    787.8519,
+    0.498002
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  }
+ ]
+}
