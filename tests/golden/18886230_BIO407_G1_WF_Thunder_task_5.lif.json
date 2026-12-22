@@ -1,0 +1,6921 @@
+{
+ "bioformats": {
+  "version": "8.5.0",
+  "images": [
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_2/P1",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 16215.7549,
+     "y": 34186.2045
+    },
+    "start": "2026-02-26T15:45:43",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_2/P2",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 16215.7549,
+     "y": 35570.9661
+    },
+    "start": "2026-02-26T15:45:46",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_2/P3",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 16215.7549,
+     "y": 36955.730200000005
+    },
+    "start": "2026-02-26T15:45:48",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_2/P4",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 16215.7549,
+     "y": 38340.4918
+    },
+    "start": "2026-02-26T15:45:50",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_2/P5",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 16215.7549,
+     "y": 39725.2547
+    },
+    "start": "2026-02-26T15:45:52",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_2/P6",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 16215.7549,
+     "y": 41110.0176
+    },
+    "start": "2026-02-26T15:45:55",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_2/P7",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 16215.7549,
+     "y": 42494.7804
+    },
+    "start": "2026-02-26T15:45:59",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_2/P8",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 16215.7549,
+     "y": 43879.542
+    },
+    "start": "2026-02-26T15:46:03",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_2/P9",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 16215.7549,
+     "y": 45264.3062
+    },
+    "start": "2026-02-26T15:46:08",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_1/P1",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 25215.7542,
+     "y": 34186.2045
+    },
+    "start": "2026-02-26T15:46:11",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_1/P2",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 25215.7542,
+     "y": 35570.9661
+    },
+    "start": "2026-02-26T15:46:14",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_1/P3",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 25215.7542,
+     "y": 36955.730200000005
+    },
+    "start": "2026-02-26T15:46:17",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_1/P4",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 25215.7542,
+     "y": 38340.4918
+    },
+    "start": "2026-02-26T15:46:21",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_1/P5",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 25215.7542,
+     "y": 39725.2547
+    },
+    "start": "2026-02-26T15:46:23",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_1/P6",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 25215.7542,
+     "y": 41110.0176
+    },
+    "start": "2026-02-26T15:46:28",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_1/P7",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 25215.7542,
+     "y": 42494.7804
+    },
+    "start": "2026-02-26T15:46:34",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_1/P8",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 25215.7542,
+     "y": 43879.542
+    },
+    "start": "2026-02-26T15:46:38",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_1/P9",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 25215.7542,
+     "y": 45264.3062
+    },
+    "start": "2026-02-26T15:46:43",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_2/P1",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 34215.7554,
+     "y": 34186.2045
+    },
+    "start": "2026-02-26T15:46:47",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_2/P2",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 34215.7554,
+     "y": 35570.9661
+    },
+    "start": "2026-02-26T15:46:51",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_2/P3",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 34215.7554,
+     "y": 36955.730200000005
+    },
+    "start": "2026-02-26T15:46:56",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_2/P4",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 34215.7554,
+     "y": 38340.4918
+    },
+    "start": "2026-02-26T15:47:00",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_2/P5",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 34215.7554,
+     "y": 39725.2547
+    },
+    "start": "2026-02-26T15:47:03",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_2/P6",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 34215.7554,
+     "y": 41110.0176
+    },
+    "start": "2026-02-26T15:47:08",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_2/P7",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 34215.7554,
+     "y": 42494.7804
+    },
+    "start": "2026-02-26T15:47:11",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_2/P8",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 34215.7554,
+     "y": 43879.542
+    },
+    "start": "2026-02-26T15:47:15",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_2/P9",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 34215.7554,
+     "y": 45264.3062
+    },
+    "start": "2026-02-26T15:47:20",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_1/P1",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 43215.7553,
+     "y": 34186.2045
+    },
+    "start": "2026-02-26T15:47:24",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_1/P2",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 43215.7553,
+     "y": 35570.9661
+    },
+    "start": "2026-02-26T15:47:27",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_1/P3",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 43215.7553,
+     "y": 36955.730200000005
+    },
+    "start": "2026-02-26T15:47:30",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_1/P4",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 43215.7553,
+     "y": 38340.4918
+    },
+    "start": "2026-02-26T15:47:34",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_1/P5",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 43215.7553,
+     "y": 39725.2547
+    },
+    "start": "2026-02-26T15:47:38",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_1/P6",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 43215.7553,
+     "y": 41110.0176
+    },
+    "start": "2026-02-26T15:47:41",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_1/P7",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 43215.7553,
+     "y": 42494.7804
+    },
+    "start": "2026-02-26T15:47:45",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_1/P8",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 43215.7553,
+     "y": 43879.542
+    },
+    "start": "2026-02-26T15:47:49",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_1/P9",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 43215.7553,
+     "y": 45264.3062
+    },
+    "start": "2026-02-26T15:47:53",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/Control 2/P1",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 52215.7552,
+     "y": 34186.2045
+    },
+    "start": "2026-02-26T15:47:56",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/Control 2/P2",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 52215.7552,
+     "y": 35570.9661
+    },
+    "start": "2026-02-26T15:47:58",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/Control 2/P3",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 52215.7552,
+     "y": 36955.730200000005
+    },
+    "start": "2026-02-26T15:48:01",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/Control 2/P4",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 52215.7552,
+     "y": 38340.4918
+    },
+    "start": "2026-02-26T15:48:04",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/Control 2/P5",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 52215.7552,
+     "y": 39725.2547
+    },
+    "start": "2026-02-26T15:48:05",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/Control 2/P6",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 52215.7552,
+     "y": 41110.0176
+    },
+    "start": "2026-02-26T15:48:09",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/Control 2/P7",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 52215.7552,
+     "y": 42494.7804
+    },
+    "start": "2026-02-26T15:48:13",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/Control 2/P8",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 52215.7552,
+     "y": 43879.542
+    },
+    "start": "2026-02-26T15:48:17",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/Control 2/P9",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 52215.7552,
+     "y": 45264.3062
+    },
+    "start": "2026-02-26T15:48:20",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/Control 1/P1",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 61215.755099999995,
+     "y": 34186.2045
+    },
+    "start": "2026-02-26T15:48:24",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/Control 1/P2",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 61215.755099999995,
+     "y": 35570.9661
+    },
+    "start": "2026-02-26T15:48:27",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/Control 1/P3",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 61215.755099999995,
+     "y": 36955.730200000005
+    },
+    "start": "2026-02-26T15:48:32",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/Control 1/P4",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 61215.755099999995,
+     "y": 38340.4918
+    },
+    "start": "2026-02-26T15:48:36",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/Control 1/P5",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 61215.755099999995,
+     "y": 39725.2547
+    },
+    "start": "2026-02-26T15:48:39",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/Control 1/P6",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 61215.755099999995,
+     "y": 41110.0176
+    },
+    "start": "2026-02-26T15:48:41",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/Control 1/P7",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 61215.755099999995,
+     "y": 42494.7804
+    },
+    "start": "2026-02-26T15:48:44",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/Control 1/P8",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 61215.755099999995,
+     "y": 43879.542
+    },
+    "start": "2026-02-26T15:48:48",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   },
+   {
+    "name": "BIO407_G1_WF_Thunder_task_5_40x/Control 1/P9",
+    "size": {
+     "t": 1,
+     "c": 4,
+     "z": 1,
+     "y": 2048,
+     "x": 2048
+    },
+    "dtype": "uint16",
+    "planes": [
+     "2daeb1f36095b44b",
+     "2daeb1f36095b44b"
+    ],
+    "pixel_um": {
+     "y": 0.16237982413287735,
+     "x": 0.16237982413287735
+    },
+    "objective": {
+     "magnification": null,
+     "na": null,
+     "immersion": "OTHER"
+    },
+    "stage_um": {
+     "x": 61215.755099999995,
+     "y": 45264.3062
+    },
+    "start": "2026-02-26T15:48:52",
+    "channels": [
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     },
+     {
+      "name": null,
+      "samples": 1,
+      "emission_nm": null,
+      "excitation_nm": null,
+      "exposure_ms": null,
+      "pinhole_um": null
+     }
+    ]
+   }
+  ]
+ },
+ "ours": [
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_2/P1",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 16215.7549,
+    "y": 34186.2045
+   },
+   "start": "2026-02-26T15:45:43.133000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_2/P2",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 16215.7549,
+    "y": 35570.9661
+   },
+   "start": "2026-02-26T15:45:46.240000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_2/P3",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 16215.7549,
+    "y": 36955.7302
+   },
+   "start": "2026-02-26T15:45:48.844000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_2/P4",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 16215.7549,
+    "y": 38340.4918
+   },
+   "start": "2026-02-26T15:45:50.897000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_2/P5",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 16215.7549,
+    "y": 39725.2547
+   },
+   "start": "2026-02-26T15:45:52.873000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_2/P6",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 16215.7549,
+    "y": 41110.0176
+   },
+   "start": "2026-02-26T15:45:55.033000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_2/P7",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 16215.7549,
+    "y": 42494.7804
+   },
+   "start": "2026-02-26T15:45:59.345000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_2/P8",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 16215.7549,
+    "y": 43879.542
+   },
+   "start": "2026-02-26T15:46:03.737000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_2/P9",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 16215.7549,
+    "y": 45264.3062
+   },
+   "start": "2026-02-26T15:46:08.840000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_1/P1",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 25215.7542,
+    "y": 34186.2045
+   },
+   "start": "2026-02-26T15:46:11.289000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_1/P2",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 25215.7542,
+    "y": 35570.9661
+   },
+   "start": "2026-02-26T15:46:14.067000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_1/P3",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 25215.7542,
+    "y": 36955.7302
+   },
+   "start": "2026-02-26T15:46:17.949000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_1/P4",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 25215.7542,
+    "y": 38340.4918
+   },
+   "start": "2026-02-26T15:46:21.087000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_1/P5",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 25215.7542,
+    "y": 39725.2547
+   },
+   "start": "2026-02-26T15:46:23.960000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_1/P6",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 25215.7542,
+    "y": 41110.0176
+   },
+   "start": "2026-02-26T15:46:28.878000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_1/P7",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 25215.7542,
+    "y": 42494.7804
+   },
+   "start": "2026-02-26T15:46:34.435000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_1/P8",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 25215.7542,
+    "y": 43879.542
+   },
+   "start": "2026-02-26T15:46:38.854000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/5 hours DFX_1/P9",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 25215.7542,
+    "y": 45264.3062
+   },
+   "start": "2026-02-26T15:46:43.824000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_2/P1",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 34215.7554,
+    "y": 34186.2045
+   },
+   "start": "2026-02-26T15:46:47.820000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_2/P2",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 34215.7554,
+    "y": 35570.9661
+   },
+   "start": "2026-02-26T15:46:51.987000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_2/P3",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 34215.7554,
+    "y": 36955.7302
+   },
+   "start": "2026-02-26T15:46:56.216000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_2/P4",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 34215.7554,
+    "y": 38340.4918
+   },
+   "start": "2026-02-26T15:47:00.966000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_2/P5",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 34215.7554,
+    "y": 39725.2547
+   },
+   "start": "2026-02-26T15:47:03.760000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_2/P6",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 34215.7554,
+    "y": 41110.0176
+   },
+   "start": "2026-02-26T15:47:08.260000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_2/P7",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 34215.7554,
+    "y": 42494.7804
+   },
+   "start": "2026-02-26T15:47:11.948000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_2/P8",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 34215.7554,
+    "y": 43879.542
+   },
+   "start": "2026-02-26T15:47:15.952000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_2/P9",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 34215.7554,
+    "y": 45264.3062
+   },
+   "start": "2026-02-26T15:47:20.476000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_1/P1",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 43215.7553,
+    "y": 34186.2045
+   },
+   "start": "2026-02-26T15:47:24.078000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_1/P2",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 43215.7553,
+    "y": 35570.9661
+   },
+   "start": "2026-02-26T15:47:27.334000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_1/P3",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 43215.7553,
+    "y": 36955.7302
+   },
+   "start": "2026-02-26T15:47:30.706000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_1/P4",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 43215.7553,
+    "y": 38340.4918
+   },
+   "start": "2026-02-26T15:47:34.216000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_1/P5",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 43215.7553,
+    "y": 39725.2547
+   },
+   "start": "2026-02-26T15:47:38.356000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_1/P6",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 43215.7553,
+    "y": 41110.0176
+   },
+   "start": "2026-02-26T15:47:41.760000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_1/P7",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 43215.7553,
+    "y": 42494.7804
+   },
+   "start": "2026-02-26T15:47:45.147000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_1/P8",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 43215.7553,
+    "y": 43879.542
+   },
+   "start": "2026-02-26T15:47:49.137000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/3 hours DFX_1/P9",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 43215.7553,
+    "y": 45264.3062
+   },
+   "start": "2026-02-26T15:47:53.137000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/Control 2/P1",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 52215.7552,
+    "y": 34186.2045
+   },
+   "start": "2026-02-26T15:47:56.090000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/Control 2/P2",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 52215.7552,
+    "y": 35570.9661
+   },
+   "start": "2026-02-26T15:47:58.872000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/Control 2/P3",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 52215.7552,
+    "y": 36955.7302
+   },
+   "start": "2026-02-26T15:48:01.452000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/Control 2/P4",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 52215.7552,
+    "y": 38340.4918
+   },
+   "start": "2026-02-26T15:48:04.069000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/Control 2/P5",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 52215.7552,
+    "y": 39725.2547
+   },
+   "start": "2026-02-26T15:48:05.740000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/Control 2/P6",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 52215.7552,
+    "y": 41110.0176
+   },
+   "start": "2026-02-26T15:48:09.518000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/Control 2/P7",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 52215.7552,
+    "y": 42494.7804
+   },
+   "start": "2026-02-26T15:48:13.880000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/Control 2/P8",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 52215.7552,
+    "y": 43879.542
+   },
+   "start": "2026-02-26T15:48:17.569000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/Control 2/P9",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 52215.7552,
+    "y": 45264.3062
+   },
+   "start": "2026-02-26T15:48:20.974000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/Control 1/P1",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 61215.7551,
+    "y": 34186.2045
+   },
+   "start": "2026-02-26T15:48:24.195000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/Control 1/P2",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 61215.7551,
+    "y": 35570.9661
+   },
+   "start": "2026-02-26T15:48:27.500000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/Control 1/P3",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 61215.7551,
+    "y": 36955.7302
+   },
+   "start": "2026-02-26T15:48:32.324000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/Control 1/P4",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 61215.7551,
+    "y": 38340.4918
+   },
+   "start": "2026-02-26T15:48:36.092000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/Control 1/P5",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 61215.7551,
+    "y": 39725.2547
+   },
+   "start": "2026-02-26T15:48:39.241000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/Control 1/P6",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 61215.7551,
+    "y": 41110.0176
+   },
+   "start": "2026-02-26T15:48:41.862000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/Control 1/P7",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 61215.7551,
+    "y": 42494.7804
+   },
+   "start": "2026-02-26T15:48:44.109000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/Control 1/P8",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 61215.7551,
+    "y": 43879.542
+   },
+   "start": "2026-02-26T15:48:48.701000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  },
+  {
+   "name": "18886230_BIO407_G1_WF_Thunder_task_5.lif - BIO407_G1_WF_Thunder_task_5_40x/Control 1/P9",
+   "size": {
+    "t": 1,
+    "c": 4,
+    "z": 1,
+    "y": 2048,
+    "x": 2048
+   },
+   "dtype": "uint16",
+   "planes": [
+    "2daeb1f36095b44b",
+    "2daeb1f36095b44b"
+   ],
+   "pixel_um": {
+    "y": 0.16237982413287735,
+    "x": 0.16237982413287735
+   },
+   "objective": {
+    "magnification": null,
+    "na": null,
+    "immersion": null
+   },
+   "stage_um": {
+    "x": 61215.7551,
+    "y": 45264.3062
+   },
+   "start": "2026-02-26T15:48:52.899000Z",
+   "spectral_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "channels": [
+    {
+     "name": "Channel 0",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 1",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 2",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    },
+    {
+     "name": "Channel 3",
+     "emission_nm": null,
+     "excitation_nm": null,
+     "exposure_ms": null,
+     "pinhole_um": null
+    }
+   ]
+  }
+ ]
+}

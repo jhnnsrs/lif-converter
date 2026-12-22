@@ -94,7 +94,7 @@ compare every image: size, type, pixels, pixel size, objective, stage, time, and
 name, wavelengths, exposure and pinhole. Where the two readers differ on purpose,
 `tests/known.py` says why.
 
-- `uv run pytest` checks nine public files packed in `tests/data` (SP8, STELLARIS 8, STED, FLIM,
+- `uv run pytest` checks ten public files packed in `tests/data` (SP8, STELLARIS 8, THUNDER, STED, FLIM,
   two-photon, Raman, spectral scans), most with their pixels zeroed.
 - `LIF_SAMPLES=/folder uv run pytest` checks every file there that has a golden file.
 - `uv run --with bffile python tests/make_golden.py FILE...` writes a golden file (needs Java).

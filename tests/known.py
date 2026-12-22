@@ -19,6 +19,7 @@ BLANKED = frozenset(
         "18692967_Scerevisiae_aah1.lif",
         "6348568_U2OS_mitoEYFP_Ch1_mitoEYFP_Ch2_GRSF1_Ch3_J2_.lif",
         "15633822_CMP_BBDL_09152021.lif",
+        "18886230_BIO407_G1_WF_Thunder_task_5.lif",
         "25007720_20260907_HSP40-iso1-iso2.lif",
     }
 )

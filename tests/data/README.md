@@ -11,6 +11,7 @@ Leica wrote it and have their pixels zeroed. Each file is named by its Zenodo re
 | `18692967_…` | Raman, an excitation scan | [10.5281/zenodo.18692967](https://doi.org/10.5281/zenodo.18692967) | CC-BY 4.0 |
 | `6348568_…` | STED, a pinhole per sequence | [10.5281/zenodo.6348568](https://doi.org/10.5281/zenodo.6348568) | CC-BY 4.0 |
 | `15633822_…` | two-photon | [10.5281/zenodo.15633822](https://doi.org/10.5281/zenodo.15633822) | CC-BY 4.0 |
+| `18886230_…` | THUNDER widefield | [10.5281/zenodo.18886230](https://doi.org/10.5281/zenodo.18886230) | CC-BY 4.0 |
 | `25007720_…` | an emission scan, user-defined dyes | [10.5281/zenodo.25007720](https://doi.org/10.5281/zenodo.25007720) | CC-BY 4.0 |
 
 Golden files exist for more of these records; they run where `LIF_SAMPLES` names a folder of them.
