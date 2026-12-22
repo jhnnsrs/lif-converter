@@ -2,6 +2,29 @@
 
 <!-- version list -->
 
+## v1.3.0 (2026-12-22)
+
+### Bug Fixes
+
+- One field is in one place, dyes keep their names, and what is sent is held against Bio-Formats
+  ([`e27cdf6`](https://github.com/jhnnsrs/lif-converter/commit/e27cdf6e6efef898af7c8f92952395d46cbc3bd3))
+
+### Chores
+
+- Lock mikro 16.6
+  ([`b2646dd`](https://github.com/jhnnsrs/lif-converter/commit/b2646dd5feb92e79d707f0696111b60042c1a9dd))
+
+### Features
+
+- State what the light of a channel went through
+  ([`a55e0a6`](https://github.com/jhnnsrs/lif-converter/commit/a55e0a6406724a658eb2824e4381717a002fb3ef))
+
+### Testing
+
+- A THUNDER widefield file joins the golden set
+  ([`53372e9`](https://github.com/jhnnsrs/lif-converter/commit/53372e9f9827f82b01386142add258002b0a1260))
+
+
 ## v1.2.7 (2026-12-18)
 
 ### Bug Fixes
