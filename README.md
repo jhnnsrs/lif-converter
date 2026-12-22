@@ -16,13 +16,10 @@ with [liffile](https://pypi.org/project/liffile/):
   a scratch Zarr. Only pyramid level 1 (¼ of the base, ⅛ for a z-stack) is persisted,
   next to the download, so that the coarser levels do not each re-read the base.
 - **Leica's own metadata.** The image's XML element goes on the image anchor verbatim,
-  as `{"format": "leica-lif", "xml": …}` in the anchor's metadata blob. Each channel
-  anchor gets its dye and its LUT. It also gets the sequential setting and detector that
-  recorded it (gain, offset, photon-counting mode, detection band), the AOTF laser lines
-  that fired, and the pinhole in µm and Airy units, as device settings and as the state of an instrument the server stores by content.
+  as its acquisition metadata (`format: "leica-lif"`). Each channel anchor gets its dye,
+  its LUT, its sequential setting and its [light path](#light-paths).
   The image anchor pins no axis, so it holds over the whole image. It carries the stand,
-  objective (NA, immersion), zoom, scan speed, dwell time, averaging and the stage. It also
-  carries the acquisition window, which runs from the first frame's time stamp to the last
+  the scan settings no element of a light path holds, and the acquisition window, which runs from the first frame's time stamp to the last
   (UTC). A tile gets its own frames' window, and a merged image gets its scan's window, since
   LAS X stamps the merged image with the first tile's frames only. A time series also
   states each timepoint's own window on its `{t: i}` anchor, so irregular intervals
@@ -34,32 +31,51 @@ with [liffile](https://pypi.org/project/liffile/):
 - **Tuned pyramids.** `levels=0` (the default) halves until the coarsest level is
   ≤ 512 px. That gives one level for a 512 px field and six for an 11k stitched image.
 
-## Instrument models
+## Light paths
 
-Each image is laid out on the microscope that recorded it (`leica_instruments.py`). The
-family is read from `HardwareSetting@SystemTypeName`, or, on a LAS AF file, from its
-`SystemType` scanner record. A camera setting definition always means widefield. Names
-are matched loosely, and only `STELLARIS 5` has been checked against real files.
+Each channel states what its light went through (`light_path.py`): the laser lines that
+fired, the beam splitter, the scanner, the objective, the sample on the stage, and back to
+the pinhole, the detection band and the detector. Every hop says what the light is there
+for: excitation, depletion, emission or illumination.
 
-| Model | Light path |
+- **Only what the file states is there.** A lamp LAS X does not name is left out. What every
+  instrument of a design has inside belongs to that design's part in mikro, which the path
+  names by its identifiers.
+- **Lasers** carry their intensity and, where the file has them, power and repetition rate.
+  A STED line has the role depletion. A tunable laser's wavelength is a setting, a fixed
+  line's belongs to the laser.
+- **Detectors** carry gain, offset and, where time gating was on, the gate. A non-descanned
+  detector (RLD, DIVE) takes the light straight off the objective, a transmitted one (TLD)
+  sits behind the sample.
+- **The pinhole in Airy units** is stated beside the path, with the wavelength it was
+  calculated for.
+- **Lifetime images.** A raw TCSPC recording cannot be decompressed, so it is skipped. The
+  images LAS X calculated from it are converted, with the light path of the image the
+  recording was taken with and the repetition rate, dead time and time resolution of the
+  recording. A phasor plot gets none: it is no picture of the sample.
+
+A camera image goes filter cube → objective → sample → objective → cube → camera
+(`leica_widefield.py`).
+
+`leica_instruments.py` identifies the microscope, from `HardwareSetting@SystemTypeName` or,
+on a LAS AF file, its `SystemType` scanner record. A camera setting definition always means
+widefield.
+
+| Model | Matches |
 |---|---|
-| `leica.stellaris` | Lines → AOTF → AOBS (notches = the lines LAS X set it for) → scanner → objective → sample, and back through the AOBS → pinhole → spectral detection → Power HyD. The 405 diode, which the AOBS does not carry, enters through a UV coupling. |
-| `leica.tcs-sp8` | As above, but with the AOBS or the TD/RSP dichroic named in the filter wheel, an SP prism + slit and PMT/HyD/HyD SMD detectors. |
-| `leica.tcs-sp5` | As SP8. LAS AF 2.x files without an `ATL…SettingDefinition` are read from their `ScannerSettingRecord`/`FilterSettingRecord`s (`leica_legacy.py`). |
-| `leica.widefield` | THUNDER / DMi8 / DM6: light source → filter cube → objective → sample → cube → camera (`leica_widefield.py`). |
-| `leica.confocal` | Anything else: the generic confocal path, unchanged. |
+| `leica.stellaris` | STELLARIS |
+| `leica.tcs-sp8` | TCS SP8 |
+| `leica.tcs-sp5` | TCS SP5, and LAS AF 2.x files without an `ATL…SettingDefinition`, read from their `ScannerSettingRecord`/`FilterSettingRecord`s (`leica_legacy.py`) |
+| `leica.widefield` | THUNDER, DMi8, DM6 and any camera definition |
+| `leica.confocal` | anything else |
 
-Common to all models:
-- STED depletion lines join through a coupling beside the AOBS.
-- Non-descanned (RLD, DIVE) detectors take the light straight off the objective.
-- Transmitted (TLD) detectors sit behind the sample.
-- An element the file names is recorded. One only the design implies (the scanner, the spectral selector, a coupling, the AOBS of a STELLARIS that did not set it) is labelled "(implied)" and carries no numbers.
+The path's identifiers are the system's serial number, its product name and, for the first
+three, the model. The same facts are settings of the image anchor's `microscope` device.
 
-mikro has no instrument entity yet, so the model is recorded as settings on the image anchor's `microscope` device:
-- `instrument-model`, `family`, `variant` and `system-type`;
-- the system as `model` and the stand as `stand`.
-
-The SP5-legacy names come from Bio-Formats' reader, and the modern widefield names are unverified. If either reader meets a layout it does not expect, the image loses those details but still converts.
+Names are matched loosely, and only `STELLARIS 5` has been checked against real files. The
+SP5-legacy names come from Bio-Formats' reader, and the modern widefield names are
+unverified. If either reader meets a layout it does not expect, the image loses those
+details but still converts.
 
 ## Placement and tile scans
 
@@ -83,8 +99,8 @@ positions are recorded.
 **Convert Leica LIF file to Datasets** (`convert_lif_file_to_datasets`) takes a mikro
 `File`, plus `levels` (0 = auto), `method`, `stage_scene`, `world_name` and `snapshot` (on by default: each staged scene gets a maximum projection of its layers as its snapshot). Each staged scene is also set as the default scene of every dataset in it, so it is the scene a dataset opens in and where its thumbnail comes from. It returns the
 datasets it made. If one image or tile fails, it is logged and the rest still convert.
-FLIM images, and XLEF/XLIF experiments (whose sidecar files are not uploaded), are
-refused.
+Raw FLIM recordings, and XLEF/XLIF experiments (whose sidecar files are not uploaded),
+are not converted.
 
 ## Checked against
 

@@ -287,42 +287,8 @@ def test_a_snapshot_in_pixels_has_no_spacing():
     assert dims["X"].spacing_um is None
 
 
-def test_channel_optikit_and_instrument(dp):
-    scan = L.leica_scan(dp)
-    _, _, third, _ = L.leica_channels(dp)
-    state = L.channel_optikit(third)
-    labels = [d.label for d in state.devices]
-    assert labels == ["channel-2", "detector-2", "laser-2-0", "laser-2-1", "pinhole-2"]
-
-    graph = L.channel_instrument(third, scan).instrument_graph
-    kinds = [type(e).__name__ for e in graph.elements]
-    assert kinds == [
-        "LaserElementInput",
-        "LaserElementInput",
-        "BeamSplitterElementInput",
-        "ObjectiveElementInput",
-        "SampleElementInput",
-        "PinholeElementInput",
-        "DetectorElementInput",
-    ]
-    # Every edge names a port its element declares — nothing checks that locally but
-    # this.
-    ports = {(e.id, p.id) for e in graph.elements for p in e.ports}
-    for edge in graph.edges:
-        assert (edge.source_element_id, edge.source_port_id) in ports
-        assert (edge.target_element_id, edge.target_port_id) in ports
-    # The light crosses glycerol at the front lens.
-    assert {edge.medium for edge in graph.edges if "sample" in edge.id} == {"GLYCEROL"}
-
-
-def test_a_channel_with_nothing_attached_has_no_instrument():
-    bare = L.LeicaChannel(0, "Gray", 8, None, None, None, (), None, None, None)
-    assert L.channel_instrument(bare, None) is None
-
-
 def test_the_record_is_leica_xml_not_ome(dp):
     record = json.loads(L.image_record("f.lif", "7", "DP_5_1", "uuid", None, dp))
-    assert record["format"] == "leica-lif"
     xml = ET.fromstring(record["xml"])
     assert xml.find("./Data/Image/Attachment[@Name='HardwareSetting']") is not None
     # This image's element, not its descendants'.

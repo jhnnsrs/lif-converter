@@ -824,14 +824,14 @@
     {
      "name": "STAR 580",
      "emission_nm": 632.0503062,
-     "excitation_nm": null,
+     "excitation_nm": 580.0,
      "exposure_ms": null,
      "pinhole_um": 165.477046154
     },
     {
      "name": "STAR RED (KK114)",
      "emission_nm": 705.7972036,
-     "excitation_nm": null,
+     "excitation_nm": 640.0,
      "exposure_ms": null,
      "pinhole_um": 184.852523077
     }
@@ -882,14 +882,14 @@
     {
      "name": "STAR 580",
      "emission_nm": 632.0503062,
-     "excitation_nm": null,
+     "excitation_nm": 580.0,
      "exposure_ms": null,
      "pinhole_um": 165.477046154
     },
     {
      "name": "STAR RED (KK114)",
      "emission_nm": 705.7972036,
-     "excitation_nm": null,
+     "excitation_nm": 640.0,
      "exposure_ms": null,
      "pinhole_um": 184.852523077
     }
@@ -940,14 +940,14 @@
     {
      "name": "STAR 580",
      "emission_nm": 632.0503062,
-     "excitation_nm": null,
+     "excitation_nm": 580.0,
      "exposure_ms": null,
      "pinhole_um": 165.477046154
     },
     {
      "name": "STAR RED (KK114)",
      "emission_nm": 705.7972036,
-     "excitation_nm": null,
+     "excitation_nm": 640.0,
      "exposure_ms": null,
      "pinhole_um": 184.852523077
     }
@@ -998,14 +998,14 @@
     {
      "name": "STAR 580",
      "emission_nm": 632.0503062,
-     "excitation_nm": null,
+     "excitation_nm": 580.0,
      "exposure_ms": null,
      "pinhole_um": 165.477046154
     },
     {
      "name": "STAR RED (KK114)",
      "emission_nm": 705.7972036,
-     "excitation_nm": null,
+     "excitation_nm": 640.0,
      "exposure_ms": null,
      "pinhole_um": 184.852523077
     }
@@ -1057,14 +1057,14 @@
     {
      "name": "STAR 580",
      "emission_nm": 632.0503062,
-     "excitation_nm": null,
+     "excitation_nm": 580.0,
      "exposure_ms": null,
      "pinhole_um": 165.477046154
     },
     {
      "name": "STAR RED (KK114)",
      "emission_nm": 705.7972036,
-     "excitation_nm": null,
+     "excitation_nm": 640.0,
      "exposure_ms": null,
      "pinhole_um": 184.852523077
     }
@@ -1116,14 +1116,14 @@
     {
      "name": "STAR 580",
      "emission_nm": 632.0503062,
-     "excitation_nm": null,
+     "excitation_nm": 580.0,
      "exposure_ms": null,
      "pinhole_um": 165.477046154
     },
     {
      "name": "STAR RED (KK114)",
      "emission_nm": 705.7972036,
-     "excitation_nm": null,
+     "excitation_nm": 640.0,
      "exposure_ms": null,
      "pinhole_um": 184.852523077
     }
@@ -1174,14 +1174,14 @@
     {
      "name": "STAR 580",
      "emission_nm": 632.0503062,
-     "excitation_nm": null,
+     "excitation_nm": 580.0,
      "exposure_ms": null,
      "pinhole_um": 165.477046154
     },
     {
      "name": "STAR RED (KK114)",
      "emission_nm": 705.7972036,
-     "excitation_nm": null,
+     "excitation_nm": 640.0,
      "exposure_ms": null,
      "pinhole_um": 184.852523077
     }
@@ -1232,14 +1232,14 @@
     {
      "name": "STAR 580",
      "emission_nm": 632.0503062,
-     "excitation_nm": null,
+     "excitation_nm": 580.0,
      "exposure_ms": null,
      "pinhole_um": 165.477046154
     },
     {
      "name": "STAR RED (KK114)",
      "emission_nm": 705.7972036,
-     "excitation_nm": null,
+     "excitation_nm": 640.0,
      "exposure_ms": null,
      "pinhole_um": 184.852523077
     }
@@ -1291,14 +1291,14 @@
     {
      "name": "STAR 580",
      "emission_nm": 632.0503062,
-     "excitation_nm": null,
+     "excitation_nm": 580.0,
      "exposure_ms": null,
      "pinhole_um": 165.477046154
     },
     {
      "name": "STAR RED (KK114)",
      "emission_nm": 705.7972036,
-     "excitation_nm": null,
+     "excitation_nm": 640.0,
      "exposure_ms": null,
      "pinhole_um": 184.852523077
     }
@@ -1350,14 +1350,14 @@
     {
      "name": "STAR 580",
      "emission_nm": 632.0503062,
-     "excitation_nm": null,
+     "excitation_nm": 580.0,
      "exposure_ms": null,
      "pinhole_um": 165.477046154
     },
     {
      "name": "STAR RED (KK114)",
      "emission_nm": 705.7972036,
-     "excitation_nm": null,
+     "excitation_nm": 640.0,
      "exposure_ms": null,
      "pinhole_um": 184.852523077
     }
@@ -1408,14 +1408,14 @@
     {
      "name": "STAR 580",
      "emission_nm": 632.0503062,
-     "excitation_nm": null,
+     "excitation_nm": 580.0,
      "exposure_ms": null,
      "pinhole_um": 165.477046154
     },
     {
      "name": "STAR RED (KK114)",
      "emission_nm": 705.7972036,
-     "excitation_nm": null,
+     "excitation_nm": 640.0,
      "exposure_ms": null,
      "pinhole_um": 184.852523077
     }
@@ -1466,14 +1466,14 @@
     {
      "name": "STAR 580",
      "emission_nm": 632.0503062,
-     "excitation_nm": null,
+     "excitation_nm": 580.0,
      "exposure_ms": null,
      "pinhole_um": 165.477046154
     },
     {
      "name": "STAR RED (KK114)",
      "emission_nm": 705.7972036,
-     "excitation_nm": null,
+     "excitation_nm": 640.0,
      "exposure_ms": null,
      "pinhole_um": 184.852523077
     }
@@ -1524,14 +1524,14 @@
     {
      "name": "STAR 580",
      "emission_nm": 632.0503062,
-     "excitation_nm": null,
+     "excitation_nm": 580.0,
      "exposure_ms": null,
      "pinhole_um": 165.477046154
     },
     {
      "name": "STAR RED (KK114)",
      "emission_nm": 705.7972036,
-     "excitation_nm": null,
+     "excitation_nm": 640.0,
      "exposure_ms": null,
      "pinhole_um": 184.852523077
     }
@@ -1582,14 +1582,14 @@
     {
      "name": "STAR 580",
      "emission_nm": 632.0503062,
-     "excitation_nm": null,
+     "excitation_nm": 580.0,
      "exposure_ms": null,
      "pinhole_um": 165.477046154
     },
     {
      "name": "STAR RED (KK114)",
      "emission_nm": 705.7972036,
-     "excitation_nm": null,
+     "excitation_nm": 640.0,
      "exposure_ms": null,
      "pinhole_um": 184.852523077
     }

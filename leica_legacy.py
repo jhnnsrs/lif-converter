@@ -38,6 +38,7 @@ from leica_metadata import (
     LeicaScan,
     attr_float,
     attr_text,
+    magnification_of,
     scan_definition,
 )
 
@@ -117,12 +118,6 @@ def _first(records: Sequence[FilterRecord], attribute: str) -> FilterRecord | No
     return next((r for r in records if r.attribute == attribute), None)
 
 
-def _magnification(objective: str | None) -> float | None:
-    # "HCX PL APO lambda blue 63.0x1.40 OIL UV", "HC PL APO 20x/0.70 IMM CORR"
-    match = re.search(r"(\d+(?:\.\d+)?)\s*x", objective or "")
-    return float(match.group(1)) if match else None
-
-
 def _immersion(objective: str | None) -> str | None:
     tokens = re.split(r"[\s/]+", (objective or "").upper())
     return next((t for t in ("OIL", "GLYC", "W", "WATER", "IMM", "DRY") if t in tokens), None)
@@ -153,7 +148,7 @@ def legacy_scan(image_el: ET.Element) -> LeicaScan | None:
         system_serial_number=None,
         objective_name=objective_name,
         objective_number=order.variant if order else None,
-        magnification=_magnification(objective_name),
+        magnification=magnification_of(objective_name),
         numerical_aperture=aperture.number if aperture else None,
         immersion=_immersion(objective_name),
         refraction_index=refraction.number if refraction else None,

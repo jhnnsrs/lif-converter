@@ -9,7 +9,7 @@ dependencies = [
     "dask[array]>=2026.8.0",
     "kanne>=2.6.0",
     "liffile>=2026.10.14",
-    "mikro>=16.2.0",
+    "mikro>=16.6.0",
     "numpy>=2.5.4",
     "xarray>=2026.9.0",
 ]

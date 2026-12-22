@@ -25,9 +25,8 @@ Where the facts live, as checked against real files from an SP8 / STELLARIS:
 * ``Attachment[@Name="TileScanInfo"]`` — the stage centre of every tile (read through
   ``LifImage.tilescan``, which parses the same element).
 
-This module reads; it does not decide what kind of microscope it is reading. That, and
-the instrument laid out the way that microscope is built, is `leica_instruments`; the
-`channel_instrument` here is the generic one it falls back to.
+This module reads. What kind of microscope it is reading is decided in `leica_instruments`,
+and what each channel's light went through is put together in `light_path`.
 
 Absent facts stay absent, as in the OME converter: every reader here returns ``None``
 for a missing or empty attribute, and a channel whose hardware link does not check out
@@ -38,27 +37,13 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 
-from mikro.api.schema import (
-    BeamSplitterElementInput,
-    ChannelKind,
-    ChannelSpectrumInput,
-    DetectorElementInput,
-    LaserElementInput,
-    ObjectiveElementInput,
-    ObjectiveImmersion,
-    OptikitStateInput,
-    PinholeElementInput,
-    PortRole,
-    SampleElementInput,
-    SpectrumInput,
-)
-from mikro.inputs.lightpath import in_out as _in_out
-from mikro.inputs.lightpath import port as _port
+from mikro.api.schema import ObjectiveImmersion
 
-from converter_metadata import InstrumentPath, device, devices, setting, slug, text
+from converter_metadata import device, devices, setting, text
 
 logger = logging.getLogger(__name__)
 
@@ -297,10 +282,22 @@ class LeicaScan:
     base_zoom: float | None = None
 
     @property
+    def engraved_magnification(self) -> float | None:
+        """What the objective is sold as. `Magnification` moves with a motorised collar:
+        97.65 on a 93x."""
+        return magnification_of(self.objective_name) or self.magnification
+
+    @property
     def immersion_kind(self) -> ObjectiveImmersion | None:
         if self.immersion:
             return LEICA_IMMERSION.get(self.immersion.upper())
         return None
+
+
+def magnification_of(objective: str | None) -> float | None:
+    # "HCX PL APO lambda blue 63.0x1.40 OIL UV", "HC PL APO 20x/0.70 IMM CORR"
+    match = re.search(r"(\d+(?:\.\d+)?)\s*x", objective or "")
+    return float(match.group(1)) if match else None
 
 
 def recorded_stage_xy(top: ET.Element | None) -> tuple[float | None, float | None]:
@@ -365,10 +362,14 @@ def leica_scan(image_el: ET.Element) -> LeicaScan | None:
 # ---------------------------------------------------------------------------
 
 
+# `LightSourceType`, where it says more than a colour.
+MULTIPHOTON, SUPERCONTINUUM, STED, CARS = 3, 4, 5, 6
+
+
 @dataclass(frozen=True)
 class LaserLine:
     wavelength_nm: float
-    intensity_percent: float
+    intensity_percent: float | None
     source: str | None
     # The AOBS setting for this line, where the AOBS is set for it at all. LAS X writes
     # -1 for a line the AOBS does not handle — on a STELLARIS, the 405 diode, which fires
@@ -376,12 +377,18 @@ class LaserLine:
     aobs_intensity: float | None = None
     # The laser behind the line, from `LaserArray` ("WLL", "Diode 405").
     laser_name: str | None = None
+    source_type: int | None = None
+    repetition_hz: float | None = None
+    power_w: float | None = None
 
+    @property
+    def depletes(self) -> bool:
+        return self.source_type == STED
 
-@dataclass(frozen=True)
-class StedLine:
-    wavelength_nm: float
-    pulsed: bool | None
+    @property
+    def tunable(self) -> bool:
+        """Whether the wavelength was set rather than bought."""
+        return self.source_type in (MULTIPHOTON, SUPERCONTINUUM, CARS)
 
 
 @dataclass(frozen=True)
@@ -399,6 +406,15 @@ class LeicaDetector:
     channel_number: int | None = None
     vendor_serial: str | None = None
     is_sted_detector: bool | None = None
+    # When it counted within each laser period: (start, end) in seconds.
+    gate_s: tuple[float, float] | None = None
+    dead_time_s: float | None = None
+    time_resolution_s: float | None = None
+
+    @property
+    def model(self) -> str | None:
+        """``HyD S 1`` → ``HyD S``: its name without its position."""
+        return re.sub(r"\s*\d+$", "", self.name or "").strip() or self.type
 
     @property
     def placement(self) -> str:
@@ -439,10 +455,13 @@ class LeicaChannel:
     pinhole_m: float | None
     pinhole_airy: float | None
     window: DisplayWindow | None
-    sted_lines: tuple[StedLine, ...] = ()
     # The main beam splitter where a filter wheel names one (TD 488/561/633, RSP 500):
     # what an SP5 or SP8 without an AOBS separates excitation from emission with.
     beam_splitter: str | None = None
+    # The wavelength `pinhole_airy` was calculated for.
+    airy_wavelength_nm: float | None = None
+    # What the fluorophore emits at, where the file says so instead of a band.
+    emission_nm: float | None = None
     # A camera channel's own settings (leica_widefield.WidefieldChannel), or None.
     widefield: object | None = None
 
@@ -511,10 +530,19 @@ def _detector(setting_el: ET.Element, detector_el: ET.Element) -> LeicaDetector:
         channel_number=int(channel) if channel is not None and channel.is_integer() else None,
         vendor_serial=attr_text(detector_el, "VendorSerial"),
         is_sted_detector=attr_flag(detector_el, "IsSTEDDetector"),
+        gate_s=_gate(detector_el),
     )
 
 
-def _laser_name(setting_el: ET.Element, source: str | None, wavelength: float) -> str | None:
+def _gate(detector_el: ET.Element) -> tuple[float, float] | None:
+    # LAS X writes the times of a gate that is off, too.
+    if not attr_flag(detector_el, "IsTimeGateActivated"):
+        return None
+    start, end = (attr_float(detector_el, f"TimeGatePulse{which}") for which in ("Start", "End"))
+    return (start * 1e-12, end * 1e-12) if start is not None and end and end > start else None
+
+
+def _laser(setting_el: ET.Element, source: str | None, wavelength: float) -> ET.Element | None:
     # A source with one laser is that laser whatever its wavelength (the WLL says 0); a
     # source with several is the one at this line, or nobody.
     lasers = [
@@ -523,11 +551,22 @@ def _laser_name(setting_el: ET.Element, source: str | None, wavelength: float) -
         if source is not None and attr_text(laser, "LightSourceName") == source
     ]
     if len(lasers) == 1:
-        return attr_text(lasers[0], "LaserName")
-    for laser in lasers:
-        if attr_float(laser, "Wavelength") == wavelength:
-            return attr_text(laser, "LaserName")
-    return None
+        return lasers[0]
+    return next((laser for laser in lasers if attr_float(laser, "Wavelength") == wavelength), None)
+
+
+def _repetition(aotf: ET.Element, laser: ET.Element | None) -> float | None:
+    """How often the laser fires: a pulsed diode states it in Hz, a white light laser as
+    its pulse picker's ratio, in MHz (the FLIM header beside a 40 measures 39.01)."""
+    if attr_flag(aotf, "CanDoPulseFreq"):
+        return attr_float(aotf, "PulsFreq") or None
+    ratio = attr_float(laser, "PulsePickerRatio")
+    return ratio * 1e6 if ratio else None
+
+
+def _source_type(element: ET.Element) -> int | None:
+    code = attr_float(element, "LightSourceType")
+    return None if code is None else int(code)
 
 
 def _lines(setting_el: ET.Element) -> tuple[LaserLine, ...]:
@@ -539,28 +578,59 @@ def _lines(setting_el: ET.Element) -> tuple[LaserLine, ...]:
             intensity = attr_float(line, "IntensityDev")
             if wavelength and intensity is not None and intensity > LINE_OFF_PERCENT:
                 aobs = attr_float(line, "AOBSIntensityDev")
+                laser = _laser(setting_el, source, wavelength)
                 found.append(
                     LaserLine(
                         wavelength,
                         intensity,
                         source,
                         aobs_intensity=aobs if aobs is not None and aobs >= 0 else None,
-                        laser_name=_laser_name(setting_el, source, wavelength),
+                        laser_name=attr_text(laser, "LaserName"),
+                        source_type=_source_type(aotf),
+                        repetition_hz=_repetition(aotf, laser),
                     )
                 )
-    return tuple(found)
+    if not any(line.depletes for line in found):
+        found += _sted_lines(setting_el)
+    return (*found, *_raman_lines(setting_el))
 
 
-def _sted_lines(setting_el: ET.Element) -> tuple[StedLine, ...]:
+def _sted_lines(setting_el: ET.Element) -> list[LaserLine]:
     # Only on a setting that has STED on: a STELLARIS writes an empty depletion line (0)
     # into every setting whether it can deplete or not.
     if not attr_flag(setting_el, "IsSTEDActive"):
-        return ()
-    return tuple(
-        StedLine(wavelength, attr_flag(line, "IsPulsedLaser"))
+        return []
+    return [
+        LaserLine(wavelength, None, "STED", source_type=STED)
         for line in setting_el.findall("./STED_DepletionLine")
         if (wavelength := attr_float(line, "Wavelength"))
-    )
+    ]
+
+
+def _raman_lines(setting_el: ET.Element) -> list[LaserLine]:
+    """The two beams of a CARS/SRS laser, which passes no AOTF: only its own record has them."""
+    found = []
+    for laser in setting_el.findall("./LaserArray/Laser"):
+        if _source_type(laser) != CARS or attr_text(laser, "PowerState") != "On":
+            continue
+        if not attr_flag(laser, "ShutterState"):
+            continue
+        for wavelength, power in (
+            (attr_float(laser, "WavelengthDouble") or attr_float(laser, "Wavelength"), "OutputPowerWatt"),
+            (attr_float(laser, "PumpWavelength"), "PumpOutputPower"),
+        ):
+            if wavelength:
+                found.append(
+                    LaserLine(
+                        wavelength,
+                        None,
+                        attr_text(laser, "LightSourceName"),
+                        laser_name=attr_text(laser, "LaserName"),
+                        source_type=CARS,
+                        power_w=attr_float(laser, power) or None,
+                    )
+                )
+    return found
 
 
 # A wheel position is a beam splitter when the wheel or the filter says so. LAS AF/X
@@ -687,8 +757,10 @@ def leica_channels(image_el: ET.Element) -> list[LeicaChannel]:
                 lines=_lines(step) if step is not None else (),
                 pinhole_m=_pinhole(step, scan, detector, "Pinhole"),
                 pinhole_airy=_pinhole(step, scan, detector, "PinholeAiry"),
+                airy_wavelength_nm=_pinhole(
+                    step, scan, detector, "EmissionWavelengthForPinholeAiryCalculation"
+                ),
                 window=window,
-                sted_lines=_sted_lines(step) if step is not None else (),
                 beam_splitter=_beam_splitter(step) if step is not None else None,
             )
         )
@@ -700,290 +772,50 @@ def leica_channels(image_el: ET.Element) -> list[LeicaChannel]:
 # ---------------------------------------------------------------------------
 
 
-def scan_devices(scan: LeicaScan | None) -> list:
-    """The scan-wide devices: stand, objective and scanner."""
+def scanner_device(scan: LeicaScan | None):
+    """What a scan set that no element of a light path holds."""
     if scan is None:
-        return []
-    return devices(
-        device(
-            "microscope",
-            "microscope",
-            setting("manufacturer", string="Leica Microsystems"),
-            setting("model", string=scan.microscope_model),
-            setting("serial-number", string=scan.system_serial_number),
+        return None
+    return device(
+        "scanner",
+        "scanner",
+        setting(
+            "type",
+            string=None if scan.resonant is None else ("resonant" if scan.resonant else "galvo"),
         ),
-        *optics_devices(scan),
+        setting("scan-mode", string=scan.scan_mode),
+        setting("scan-speed-hz", number=scan.scan_speed),
+        setting("line-average", number=scan.line_average),
+        setting("frame-average", number=scan.frame_average),
+        setting("line-accumulation", number=scan.line_accumulation),
+        setting("frame-accumulation", number=scan.frame_accumulation),
+        setting("bit-size", number=scan.bit_size),
+        setting("rotator-angle", number=scan.rotator_angle),
+        setting("z-mode", string=scan.z_mode),
     )
 
 
-def optics_devices(scan: LeicaScan | None) -> list:
-    """The objective and the scanner: what `scan_devices` says besides the stand."""
-    if scan is None:
-        return []
+def channel_devices(channel: LeicaChannel) -> list:
+    """What was set for one channel that no element of a light path holds."""
+    detector, window = channel.detector, channel.window
     return devices(
         device(
-            "objective",
-            "objective",
-            setting("model", string=scan.objective_name),
-            setting("order-number", string=scan.objective_number),
-            setting("magnification", number=scan.magnification),
-            setting("numerical-aperture", number=scan.numerical_aperture),
-            setting("immersion", string=scan.immersion),
-            setting("refractive-index", number=scan.refraction_index),
-        ),
-        device(
-            "scanner",
-            "scanner",
-            setting(
-                "type",
-                string=None
-                if scan.resonant is None
-                else ("resonant" if scan.resonant else "galvo"),
-            ),
-            setting("scan-mode", string=scan.scan_mode),
-            setting("zoom", number=scan.zoom),
-            setting("scan-speed-hz", number=scan.scan_speed),
-            setting("scan-direction", string=scan.scan_direction),
-            setting(
-                "pixel-dwell-time",
-                quantity=f"{scan.pixel_dwell_time_s:.12g} s"
-                if scan.pixel_dwell_time_s is not None
-                else None,
-            ),
-            setting("line-average", number=scan.line_average),
-            setting("frame-average", number=scan.frame_average),
-            setting("line-accumulation", number=scan.line_accumulation),
-            setting("frame-accumulation", number=scan.frame_accumulation),
-            setting("bit-size", number=scan.bit_size),
-            setting("rotator-angle", number=scan.rotator_angle),
-            setting("z-mode", string=scan.z_mode),
-            setting("pinhole", quantity=um(scan.pinhole_m)),
-            setting("pinhole-airy", number=scan.pinhole_airy),
-        ),
-    )
-
-
-def channel_optikit(channel: LeicaChannel) -> OptikitStateInput | None:
-    """The hardware state of one channel: its detector, its lines and its pinhole."""
-    detector = channel.detector
-    index = channel.index
-    state_devices = devices(
-        device(
-            f"channel-{index}",
+            f"channel-{channel.index}",
             "channel",
             setting("lut", string=channel.lut),
             setting("bits", number=float(channel.bits) if channel.bits else None),
             setting("dye", string=channel.dye),
             setting("sequential-setting", string=channel.setting_name),
-            setting(
-                "display-black",
-                number=channel.window.black if channel.window else None,
-            ),
-            setting(
-                "display-white",
-                number=channel.window.white if channel.window else None,
-            ),
-            setting(
-                "display-gamma",
-                number=channel.window.gamma if channel.window else None,
-            ),
+            setting("display-black", number=window.black if window else None),
+            setting("display-white", number=window.white if window else None),
+            setting("display-gamma", number=window.gamma if window else None),
         ),
         device(
-            f"detector-{index}",
+            f"detector-{channel.index}",
             "detector",
-            setting("name", string=detector.name if detector else None),
-            setting("detector-type", string=detector.type if detector else None),
-            setting("gain", number=detector.gain if detector else None),
-            setting("offset", number=detector.offset if detector else None),
             setting("acquisition-mode", string=detector.mode if detector else None),
             setting("scan-type", string=detector.scan_type if detector else None),
-            setting("serial-number", string=detector.vendor_serial if detector else None),
-            setting(
-                "detection-begin",
-                quantity=nm(detector.band_nm[0])
-                if detector and detector.band_nm
-                else None,
-            ),
-            setting(
-                "detection-end",
-                quantity=nm(detector.band_nm[1])
-                if detector and detector.band_nm
-                else None,
-            ),
         ),
-        *(
-            device(
-                f"laser-{index}-{line_index}",
-                "light-source",
-                setting("source", string=line.source),
-                setting("laser", string=line.laser_name),
-                setting("wavelength", quantity=nm(line.wavelength_nm)),
-                setting("aotf-intensity-percent", number=line.intensity_percent),
-                setting("aobs-intensity-percent", number=line.aobs_intensity),
-            )
-            for line_index, line in enumerate(channel.lines)
-        ),
-        *(
-            device(
-                f"sted-{index}-{line_index}",
-                "light-source",
-                setting("role", string="depletion"),
-                setting("wavelength", quantity=nm(line.wavelength_nm)),
-                setting("pulsed", flag=line.pulsed),
-            )
-            for line_index, line in enumerate(channel.sted_lines)
-        ),
-        device(
-            f"beam-splitter-{index}",
-            "beam-splitter",
-            setting("model", string=channel.beam_splitter),
-        ),
-        device(
-            f"pinhole-{index}",
-            "pinhole",
-            setting("diameter", quantity=um(channel.pinhole_m)),
-            setting("airy-units", number=channel.pinhole_airy),
-        ),
-    )
-    if not state_devices:
-        return None
-    return OptikitStateInput(devices=state_devices)
-
-
-# ---------------------------------------------------------------------------
-# The light path
-# ---------------------------------------------------------------------------
-
-
-def channel_instrument(
-    channel: LeicaChannel,
-    scan: LeicaScan | None,
-) -> OptikitStateInput | None:
-    """The instrument one channel went through, and how it was set, as far as LAS X recorded it.
-
-    Lines → (combiner) → objective → sample → objective → pinhole → detector, each hop
-    only where the file names the element.
-    """
-    path = InstrumentPath("leica.confocal")
-    detector = channel.detector
-    excitation = {
-        "wavelength": nm(channel.lines[0].wavelength_nm) if len(channel.lines) == 1 else None
-    }
-    emission = {
-        "wavelength": nm(sum(detector.band_nm) / 2) if detector and detector.band_nm else None,
-        "mode_hint": detector.mode if detector else None,
-    }
-    immersion = scan.immersion_kind if scan else None
-    medium = immersion.value if immersion is not None else "AIR"
-    tail: tuple[str, str] | None = None
-
-    for index, line in enumerate(channel.lines):
-        path.add(
-            LaserElementInput(
-                id=f"line-{index}",
-                label=f"{line.source or 'Laser'} {line.wavelength_nm:g} nm",
-                nominal_wavelength=nm(line.wavelength_nm),
-                channel=ChannelKind.FREE_SPACE,
-                ports=[_port("out", "output", PortRole.OUTPUT)],
-            ),
-            setting("aotf-intensity-percent", number=line.intensity_percent),
-            on=True,
-        )
-    if len(channel.lines) == 1:
-        tail = ("line-0", "out")
-    elif len(channel.lines) > 1:
-        # The AOTF is what actually merges the lines on a Leica point scanner; an input
-        # per line, named by the line, so channels with other lines share it.
-        labels = {e.id: e.label for e in path.elements}
-        inputs = {i: f"in-{slug(labels.get(f'line-{i}') or str(i))}" for i in range(len(channel.lines))}
-        ports = [
-            _port(inputs[i], labels.get(f"line-{i}") or f"line {i}", PortRole.INPUT)
-            for i in range(len(channel.lines))
-        ]
-        ports.append(_port("out", "combined", PortRole.OUTPUT))
-        path.add(BeamSplitterElementInput(id="aotf", label="AOTF", ports=ports))
-        for i in range(len(channel.lines)):
-            path.hop((f"line-{i}", "out"), ("aotf", inputs[i]))
-        tail = ("aotf", "out")
-
-    has_objective = scan is not None and (
-        scan.objective_name or scan.numerical_aperture or scan.magnification
-    )
-    if has_objective:
-        path.add(
-            ObjectiveElementInput(
-                id="objective",
-                label=scan.objective_name or "Objective",
-                brand="Leica",
-                model=scan.objective_name,
-                magnification=scan.magnification,
-                numerical_aperture=scan.numerical_aperture,
-                immersion_medium=immersion,
-                ports=[
-                    _port("illum-in", "excitation in", PortRole.INPUT),
-                    _port("illum-out", "excitation to sample", PortRole.OUTPUT),
-                    _port("det-in", "fluorescence in", PortRole.INPUT),
-                    _port("det-out", "fluorescence out", PortRole.OUTPUT),
-                ],
-            )
-        )
-        path.hop(tail, ("objective", "illum-in"), excitation)
-        tail = ("objective", "illum-out")
-
-    path.add(
-        SampleElementInput(
-            id="sample",
-            label="Sample",
-            ports=[
-                _port("illum-in", "illuminated volume", PortRole.INPUT),
-                _port("em-out", "fluorescence", PortRole.OUTPUT),
-            ],
-        )
-    )
-    path.hop(tail, ("sample", "illum-in"), excitation, medium)
-    tail = ("sample", "em-out")
-
-    if has_objective:
-        path.hop(tail, ("objective", "det-in"), emission, medium)
-        tail = ("objective", "det-out")
-
-    if channel.pinhole_m is not None:
-        path.add(
-            PinholeElementInput(id="pinhole", label="Confocal pinhole", ports=_in_out()),
-            setting("airy-units", number=channel.pinhole_airy),
-            diameter=um(channel.pinhole_m),
-        )
-        path.hop(tail, ("pinhole", "in"), emission)
-        tail = ("pinhole", "out")
-
-    if detector is not None:
-        path.add(
-            DetectorElementInput(
-                id="detector",
-                label=detector.name or "Detector",
-                manufacturer="Leica",
-                model=detector.type,
-                ports=[_port("in", "sensor", PortRole.INPUT)],
-            ),
-            gain=detector.gain,
-            offset=detector.offset,
-        )
-        path.hop(tail, ("detector", "in"), emission)
-
-    return path.state(channel=channel_spectrum(channel))
-
-
-def channel_spectrum(channel: LeicaChannel) -> ChannelSpectrumInput | None:
-    """What the channel excited and detected: one fired line, and the detection band."""
-    detector = channel.detector
-    band = detector.band_nm if detector else None
-    excitation = channel.lines[0].wavelength_nm if len(channel.lines) == 1 else None
-    if excitation is None and band is None:
-        return None
-    return ChannelSpectrumInput(
-        excitation=nm(excitation),
-        emission=nm(sum(band) / 2) if band else None,
-        detection=SpectrumInput(min=nm(band[0]), max=nm(band[1])) if band else None,
     )
 
 
@@ -1011,16 +843,10 @@ def image_record(
     tile: int | None,
     image_el: ET.Element,
 ) -> str:
-    """The JSON the origin anchor's metadata blob takes, holding Leica's own XML.
-
-    ``OmeMetadataInput`` is the only document slot an anchor has, and it takes any JSON
-    string. What goes in it here is not OME: it says so under ``format``, and carries
-    this image's XML element verbatim, so nothing LAS X recorded is lost to a schema
-    this converter happens to model.
-    """
+    """The image's XML element verbatim, as JSON: nothing LAS X recorded is lost to what
+    this converter happens to read."""
     return json.dumps(
         {
-            "format": "leica-lif",
             "source_file": file_name,
             "source_file_id": file_id,
             "image_path": path,
