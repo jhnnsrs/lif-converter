@@ -239,7 +239,12 @@ class LeicaAcquisition:
         """What the bleaching before it shone."""
         if self.bleach is None or not self.scanned:
             return None
-        return bleaching_light(self.bleach, self.scan, has_aobs=has_aobs(channels))
+        return bleaching_light(
+            self.bleach,
+            self.scan,
+            self.instrument.identifiers(self.system, self.scan),
+            has_aobs=has_aobs(channels),
+        )
 
     def image_light(self) -> Light:
         """The same of the whole image, where no channel names what it came through."""

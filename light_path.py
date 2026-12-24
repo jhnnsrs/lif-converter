@@ -3,6 +3,10 @@
 Only what the file states becomes an element, so a lamp it does not name is not there. Each says
 what it did itself: a laser what it gave, the AOTF behind it how much of that it let through.
 What every instrument of a design has besides belongs to that design's part.
+
+The order they stand in is that of Leica's drawings of the SP8 and STELLARIS scan heads: only the
+visible lines go through the AOBS, the UV, infrared and STED lasers join behind it. What a part is
+sold as may be from its data sheet (`datasheets`).
 """
 
 from __future__ import annotations
@@ -42,9 +46,11 @@ from mikro.api.schema import (
     SpectrumInput,
 )
 
+from datasheets import filled, objective_sheet, white_light_sheet
 from leica_metadata import (
     BLOCKING,
     CARS,
+    SUPERCONTINUUM,
     Bleach,
     LaserLine,
     LeicaChannel,
@@ -94,9 +100,14 @@ def _objective(path: PathBuilder, scan: LeicaScan | None) -> str | None:
             identifiers=tuple(identifier(PartScope.PRODUCT, scan.objective_number))
             or None,
             nominal=ObjectiveNominalInput(
-                magnification=scan.engraved_magnification,
-                numerical_aperture=scan.numerical_aperture,
-                immersion=immersion.value if immersion else None,
+                **filled(
+                    {
+                        "magnification": scan.engraved_magnification,
+                        "numerical_aperture": scan.numerical_aperture,
+                        "immersion": immersion.value if immersion else None,
+                    },
+                    objective_sheet(scan.objective_number),
+                )
             ),
         ),
         # A percentage of its way, and no thickness of a coverslip.
@@ -128,7 +139,7 @@ def image_light(
 _MODULATORS = {"AOTF": PathElementSubkind.AOM, "EOM": PathElementSubkind.EOM}
 
 
-def _laser(path: PathBuilder, line: LaserLine) -> list[str]:
+def _laser(path: PathBuilder, line: LaserLine, system: str | None) -> list[str]:
     """A laser line, and what stood in its beam alone: what dimmed it, what shaped it.
 
     An AOTF dims every line on its own, so it is a part per line, as the lines of a white light
@@ -139,12 +150,19 @@ def _laser(path: PathBuilder, line: LaserLine) -> list[str]:
     after = f".{again}" if again else ""
     wavelength = nm(line.wavelength_nm)
     let_through = line.intensity_percent
+    # A tunable laser's wavelength is what it was set to, and no fact of the laser.
+    nominal = filled(
+        {"wavelength": None if line.tunable else wavelength},
+        white_light_sheet(system, line.wavelength_nm)
+        if line.source_type == SUPERCONTINUUM
+        else None,
+    )
     beam = [
         path.add(
             PathLaserInput(
                 id=f"{name}{after}",
                 label=line.laser_name or line.source,
-                nominal=None if line.tunable else SourceNominalInput(wavelength=wavelength),
+                nominal=SourceNominalInput(**nominal) if nominal else None,
             ),
             wavelength=wavelength if line.tunable else None,
             power=f"{line.power_w:.9g} W" if line.power_w else None,
@@ -270,6 +288,7 @@ def confocal_light(
         return None
     placement = detector.placement if detector else "descanned"
     medium = _medium(scan)
+    system = next((i.value for i in identifiers if i.scope == PartScope.PRODUCT), None)
 
     splitter, split = _splitter(path, channel, has_aobs)
     scanner = _scanner(path, scan)
@@ -283,7 +302,7 @@ def confocal_light(
             role = ILLUMINATION
         path.way(
             [
-                *_laser(path, line),
+                *_laser(path, line, system),
                 splitter if line in split else None,
                 scanner,
                 objective,
@@ -310,7 +329,7 @@ def confocal_light(
                     ),
                 )
             )
-        # After the pinhole, as far as LAS X says: their wheels have no place of their own.
+        # Behind the pinhole, where Leica's drawing of the scan head has its "Fluorifier disc".
         back += [_wheel(path, wheel, name) for wheel, name in channel.blocking]
     reader = None
     if detector is not None:
@@ -331,7 +350,13 @@ def confocal_light(
     return path.light(reader, identifiers)
 
 
-def bleaching_light(bleach: Bleach, scan: LeicaScan | None, *, has_aobs: bool) -> Light | None:
+def bleaching_light(
+    bleach: Bleach,
+    scan: LeicaScan | None,
+    identifiers: Sequence[PartIdentifierInput] = (),
+    *,
+    has_aobs: bool,
+) -> Light | None:
     """What a bleaching shone, on the way every laser of the microscope goes."""
     channel = LeicaChannel(
         index=0,
@@ -345,7 +370,7 @@ def bleaching_light(bleach: Bleach, scan: LeicaScan | None, *, has_aobs: bool) -
         pinhole_airy=None,
         window=None,
     )
-    return confocal_light(channel, scan, has_aobs=has_aobs, purpose=MANIPULATION)
+    return confocal_light(channel, scan, identifiers, has_aobs=has_aobs, purpose=MANIPULATION)
 
 
 # ---- A camera ----

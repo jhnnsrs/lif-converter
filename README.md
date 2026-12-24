@@ -52,6 +52,11 @@ The order of the blocks is the order LAS X scanned in, from its `SequentialMode`
   the way back to a detector it does not link to the channel. What every instrument of a
   design has inside belongs to that design's part in mikro, which the path names by its
   identifiers.
+- **From data sheets** come a few things the parts are sold as (`datasheets.py`): the working
+  distance of an objective, by its article number, and what the white light laser of an SP8 or a
+  STELLARIS 8 can be tuned over. They are marked `ASSUMED`, with the document as the reason, and
+  only fill what the file leaves open. The order of the parts is that of Leica's own drawings of
+  the scan heads.
 - **Said once.** What every setting had alike is held around all of them, with where the stage
   was. What only one of them had is held around that one.
 - **Averages** of lines and frames are loops the data does not show, and say whether their turns

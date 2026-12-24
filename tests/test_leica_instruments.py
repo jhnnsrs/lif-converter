@@ -171,7 +171,8 @@ def test_the_uv_diode_goes_around_the_aobs_the_white_light_through_it(stellaris)
     assert way(path, "laser-405")[:5] == ["laser-405", "aotf-405", "scanner", "objective", "stage"]
     assert way(path, "laser-485")[:4] == ["laser-485", "aotf-485", "aobs", "scanner"]
     assert way(path, "stage") == back
-    # The diode is sold at its wavelength, the white light laser was tuned to it.
+    # The diode is sold at its wavelength, the white light laser was tuned to it; what a
+    # STELLARIS 5's can be tuned over no data sheet at hand says.
     assert by_id(path, "laser-405").nominal and not by_id(path, "laser-485").nominal
     names = {(i.scope.value, i.value) for i in path.identifiers}
     assert names == {

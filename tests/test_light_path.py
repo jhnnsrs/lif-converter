@@ -19,7 +19,7 @@ def beams(light):
     roles = {e.source: [r.value for r in e.roles] for e in light.path.edges}
     return {
         e.nominal.wavelength.to_pint_string()
-        if e.nominal
+        if e.nominal and e.nominal.wavelength
         else said(light.set[e.id]["wavelength"]): roles[e.id]
         for e in light.path.elements
         if e.kind == "LASER"
