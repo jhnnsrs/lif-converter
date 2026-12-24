@@ -39,7 +39,7 @@ import json
 import logging
 import re
 import xml.etree.ElementTree as ET
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from mikro.api.schema import ObjectiveImmersion
 
@@ -226,11 +226,26 @@ def _is_setting_definition(element: ET.Element) -> bool:
 
 
 def scan_definition(image_el: ET.Element) -> ET.Element | None:
-    """The scan-wide setting: what was true of the whole acquisition."""
+    """The scan-wide setting: what was true of the whole acquisition.
+
+    A THUNDER writes an empty one that says ``SEE_SEQUENTIAL_BLOCK``: there it is the master of
+    the sequential settings.
+    """
     hardware = hardware_setting(image_el)
     if hardware is None:
         return None
-    return next((el for el in hardware if _is_setting_definition(el)), None)
+    top = next((el for el in hardware if _is_setting_definition(el)), None)
+    if top is None or top.find("SEE_SEQUENTIAL_BLOCK") is None:
+        return top
+    block = _sequential(hardware)
+    master = None if block is None else block.find("./LDM_Block_Sequential_Master")
+    return next((el for el in master if _is_setting_definition(el)), top) if master is not None else top
+
+
+def _sequential(hardware: ET.Element) -> ET.Element | None:
+    """The settings of a sequential acquisition; a camera's block has a name of its own."""
+    scanned = hardware.find("./LDM_Block_Sequential")
+    return scanned if scanned is not None else hardware.find("./LDM_Block_Widefield_Sequential")
 
 
 def sequential_definitions(image_el: ET.Element) -> list[ET.Element]:
@@ -238,7 +253,8 @@ def sequential_definitions(image_el: ET.Element) -> list[ET.Element]:
     hardware = hardware_setting(image_el)
     if hardware is None:
         return []
-    listing = hardware.find("./LDM_Block_Sequential/LDM_Block_Sequential_List")
+    block = _sequential(hardware)
+    listing = None if block is None else block.find("./LDM_Block_Sequential_List")
     if listing is None:
         return []
     return [el for el in listing if _is_setting_definition(el)]
@@ -317,6 +333,10 @@ class LeicaScan:
     sted_active: bool | None = None
     resonant: bool | None = None
     base_zoom: float | None = None
+    # From one line to the next, averages and accumulations of it included.
+    line_time_s: float | None = None
+    # Where the objective's motorised correction collar stood, as LAS X writes it ("39.8 %").
+    collar: str | None = None
 
     @property
     def engraved_magnification(self) -> float | None:
@@ -387,7 +407,14 @@ def leica_scan(image_el: ET.Element) -> LeicaScan | None:
         sted_active=attr_flag(top, "IsSTEDActive"),
         resonant=attr_flag(top, "IsResonantScanner"),
         base_zoom=attr_float(top, "BaseZoom"),
+        line_time_s=attr_float(top, "LineTime") or None,
+        collar=_collar(top),
     )
+
+
+def _collar(top: ET.Element) -> str | None:
+    position, unit = attr_text(top, "MotCorrPosition"), attr_text(top, "MotCorrUnit")
+    return f"{position} {unit}" if position and unit else None
 
 
 # ---------------------------------------------------------------------------
@@ -435,17 +462,100 @@ def autofocus_runs(image_el: ET.Element) -> LeicaAutofocus | None:
 
 
 # ---------------------------------------------------------------------------
+# What else ran, and what was made of it
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class PowerLog:
+    """What a laser that was tuned from step to step was measured to give, step by step."""
+
+    laser: str
+    wavelengths_nm: tuple[float, ...]
+    power_w: tuple[float | None, ...]
+    #: Of its second beam, which stays at one wavelength.
+    fixed_w: tuple[float | None, ...]
+
+
+def power_log(image_el: ET.Element) -> PowerLog | None:
+    """The `LaserValues` attachment of a wavelength scan, where it has one entry per step."""
+    log = image_el.find('./Data/Image/Attachment[@Name="LaserValues"]')
+    lasers = [] if log is None else log.findall("Laser")
+    if len(lasers) != 1:
+        return None
+    name = attr_text(lasers[0], "Name")
+    steps = lasers[0].findall("./StagePosition/LaserValues")
+    wavelengths = [attr_float(step, "Wavelength") for step in steps]
+    if name is None or [attr_float(step, "Step") for step in steps] != list(range(len(steps))):
+        return None  # several stage positions, or steps left out
+    if not steps or not all(wavelengths):
+        return None
+    return PowerLog(
+        name,
+        tuple(w for w in wavelengths if w),
+        tuple(attr_float(step, "Power") for step in steps),
+        tuple(attr_float(step, "FixedLinePower") for step in steps),
+    )
+
+
+@dataclass(frozen=True)
+class Bleach:
+    """What the FRAP wizard did between the frames before an image and the image."""
+
+    lines: tuple[LaserLine, ...]
+    frames: int
+    frame_s: float
+
+
+def bleach_before(image_el: ET.Element, frames: int) -> Bleach | None:
+    """The bleaching right before this image of ``frames`` frames, None for any other image.
+
+    The FRAP wizard writes its whole plan into each of its images: so many frames before, so
+    many that bleach, and those after. Which of them an image is, its frames say. A plan with
+    several phases after the bleaching does not say which one came right after it.
+    """
+    plan = image_el.find("./Data/Image/Attachment/FRAPplus/Block_FRAP")
+    if plan is None:
+        return None
+    phases = [
+        (attr_float(phase, "FrameCount"), attr_float(phase, "Time"))
+        for phase in plan.findall("./Block_FRAP_Time_List/Block_FRAP_Time_Info")
+    ]
+    if len(phases) != 3:
+        return None
+    (before, _), (count, each), (after, _) = phases
+    info = plan.find("./Block_FRAP_Bleach_Info/LaserLineSettingArray")
+    scan_el = scan_definition(image_el)
+    lines = () if info is None or scan_el is None else _bleaching(info, scan_el)
+    if after != frames or before == after or not count or not each or not lines:
+        return None
+    return Bleach(lines, int(count), each)
+
+
+def calculated_from(image_el: ET.Element) -> str | None:
+    """The `UniqueID` of the image LAS X calculated this one from by deconvolution."""
+    history = image_el.find("./Data/Image/Attachment/ProcessingHistory")
+    if history is None or not (attr_text(history, "ProcessingType") or "").startswith("Deconvolution"):
+        return None
+    sources = (attr_text(history, "SourceUniqueIDList") or "").split()
+    return sources[0] if len(sources) == 1 else None
+
+
+# ---------------------------------------------------------------------------
 # Channels
 # ---------------------------------------------------------------------------
 
 
 # `LightSourceType`, where it says more than a colour.
 MULTIPHOTON, SUPERCONTINUUM, STED, CARS = 3, 4, 5, 6
+#: The lasers whose output is in watts where LAS X says so.
+MEASURED = (MULTIPHOTON, STED, CARS)
 
 
 @dataclass(frozen=True)
 class LaserLine:
     wavelength_nm: float
+    # How much of the laser its modulator let through.
     intensity_percent: float | None
     source: str | None
     # The AOBS setting for this line, where the AOBS is set for it at all. LAS X writes
@@ -459,6 +569,12 @@ class LaserLine:
     # Why that is so, where the file states no rate but what it follows from.
     repetition_reason: str | None = None
     power_w: float | None = None
+    # What the laser itself ran at, of what it can give, before the modulator.
+    output_share: float | None = None
+    # What dimmed it, as LAS X names it: "AOTF" or "EOM".
+    modulator: str | None = None
+    # What stood in a depletion beam to shape it ("Vortex 780").
+    phase_plate: str | None = None
     # Of a pulsed depletion laser: what LAS X calls its STEDDelayTimeOffset, in seconds.
     # It does not say what from, so it is no time at which the pulse came.
     delay_offset_s: float | None = None
@@ -542,6 +658,9 @@ class LeicaChannel:
     beam_splitter: str | None = None
     # The wavelength `pinhole_airy` was calculated for.
     airy_wavelength_nm: float | None = None
+    # What the wheels before the detectors had in the beam, by the wheel, "Empty" included:
+    # only those that kept a laser out of a detector, for this channel or another.
+    blocking: tuple[tuple[str, str], ...] = ()
     # What the fluorophore emits at, where the file says so instead of a band.
     emission_nm: float | None = None
     # Which of the sequential settings recorded it, where the file says.
@@ -627,12 +746,19 @@ def _gate(detector_el: ET.Element) -> tuple[float, float] | None:
     return (start * 1e-12, end * 1e-12) if start is not None and end and end > start else None
 
 
-def _laser(setting_el: ET.Element, source: str | None, wavelength: float) -> ET.Element | None:
+def _laser(
+    setting_el: ET.Element, scan_el: ET.Element | None, source: str | None, wavelength: float
+) -> ET.Element | None:
+    """The laser a line is of. LAS X mostly writes the lasers of the scan alone, and not again
+    with each of its steps."""
     # A source with one laser is that laser whatever its wavelength (the WLL says 0); a
     # source with several is the one at this line, or nobody.
+    listed = setting_el.findall("./LaserArray/Laser")
+    if not listed and scan_el is not None:
+        listed = scan_el.findall("./LaserArray/Laser")
     lasers = [
         laser
-        for laser in setting_el.findall("./LaserArray/Laser")
+        for laser in listed
         if source is not None and attr_text(laser, "LightSourceName") == source
     ]
     if len(lasers) == 1:
@@ -652,12 +778,72 @@ def _repetition(aotf: ET.Element, laser: ET.Element | None) -> tuple[float | Non
     return ratio * 1e6, f"the laser's PulsePickerRatio of {ratio:g}, read as MHz"
 
 
+def _output(laser: ET.Element | None) -> tuple[float | None, float | None]:
+    """What the laser itself gave: its power in watts, and the share of what it can.
+
+    `OutputPowerWatt` is only that of lasers that measure it. A white light laser writes its
+    percentage there (85), an argon laser what follows from its dial, down to -11. One that was
+    off when this was written down says nothing of what it gave when it was on.
+    """
+    if laser is None or attr_text(laser, "PowerState") == "Off":
+        return None, None
+    watts = attr_float(laser, "OutputPowerWatt") if _source_type(laser) in MEASURED else None
+    share = attr_float(laser, "OutputPowerPercentage")
+    return watts if watts and watts > 0 else None, share if share and 0 < share <= 1 else None
+
+
+def _modulator(aotf: ET.Element) -> str:
+    # Both are an `Aotf` element; only an EOM's says how it was optimised.
+    return "AOTF" if aotf.get("IsEomOptimizedModeActive") is None else "EOM"
+
+
+def _wheels(setting_el: ET.Element) -> dict[str, str]:
+    """What each filter wheel had in the beam, by the wheel's name."""
+    return {
+        wheel: name
+        for el in setting_el.findall("./FilterWheel/Wheel")
+        if (wheel := attr_text(el, "FilterWheelName")) and (name := attr_text(el, "FilterName"))
+    }
+
+
+def _phase_plate(setting_el: ET.Element) -> str | None:
+    """What shaped the depletion beam, where LAS X says which of its two ways it took."""
+    wheels = _wheels(setting_el)
+    way = wheels.get("STED Beam Selection", "").removeprefix("STED ")
+    plate = wheels.get(f"STED Phase Filter {way}") if way else None
+    return plate if plate and "vortex" in plate.lower() else None
+
+
+#: A notch or an edge: "NF 488/561/633", "SMD1 NF 405/470", "MP1 SP 680".
+BLOCKING = re.compile(r"\b(NF|SP) \d")
+
+
+def _blocking(setting_el: ET.Element) -> tuple[tuple[str, str], ...]:
+    """The two wheels before the detectors that hold what keeps laser light out."""
+    return tuple(
+        (wheel, name)
+        for wheel, name in _wheels(setting_el).items()
+        if wheel.startswith("Notch") or wheel == "Polarization FW"
+    )
+
+
+def _with_used_wheels(channels: list[LeicaChannel]) -> list[LeicaChannel]:
+    """Without the wheels that kept no laser out of any channel."""
+    used = {wheel for each in channels for wheel, name in each.blocking if BLOCKING.search(name)}
+    return [
+        replace(each, blocking=tuple(one for one in each.blocking if one[0] in used))
+        for each in channels
+    ]
+
+
 def _source_type(element: ET.Element) -> int | None:
     code = attr_float(element, "LightSourceType")
     return None if code is None else int(code)
 
 
-def _lines(setting_el: ET.Element) -> tuple[LaserLine, ...]:
+def _lines(
+    setting_el: ET.Element, scan_el: ET.Element | None = None, log: PowerLog | None = None
+) -> tuple[LaserLine, ...]:
     found = []
     for aotf in setting_el.findall("./AotfList/Aotf"):
         source = attr_text(aotf, "LightSourceName")
@@ -666,10 +852,11 @@ def _lines(setting_el: ET.Element) -> tuple[LaserLine, ...]:
             intensity = attr_float(line, "IntensityDev")
             if wavelength and intensity is not None and intensity > LINE_OFF_PERCENT:
                 aobs = attr_float(line, "AOBSIntensityDev")
-                laser = _laser(setting_el, source, wavelength)
+                laser = _laser(setting_el, scan_el, source, wavelength)
                 kind = _source_type(aotf)
                 rate, reason = _repetition(aotf, laser)
                 pulsed = kind == STED and attr_flag(laser, "CanDoPulsing")
+                watts, share = _output(laser)
                 found.append(
                     LaserLine(
                         wavelength,
@@ -680,12 +867,46 @@ def _lines(setting_el: ET.Element) -> tuple[LaserLine, ...]:
                         source_type=kind,
                         repetition_hz=rate,
                         repetition_reason=reason,
+                        power_w=watts,
+                        output_share=share,
+                        modulator=_modulator(aotf),
+                        phase_plate=_phase_plate(setting_el) if kind == STED else None,
                         delay_offset_s=attr_float(setting_el, "STEDDelayTimeOffset") if pulsed else None,
                     )
                 )
     if not any(line.depletes for line in found):
         found += _sted_lines(setting_el)
-    return (*found, *_raman_lines(setting_el))
+    return (*found, *_raman_lines(setting_el, log))
+
+
+def _bleaching(lines_el: ET.Element, scan_el: ET.Element) -> tuple[LaserLine, ...]:
+    """The lines of the FRAP wizard's bleaching. It names the light source of each by its
+    `LightSourceType` alone; the scan's own record says which laser that is."""
+    found = []
+    for line in lines_el.findall("LaserLineSetting"):
+        wavelength, intensity = attr_float(line, "LaserLine"), attr_float(line, "IntensityDev")
+        if not wavelength or intensity is None or intensity <= LINE_OFF_PERCENT:
+            continue
+        kind = _source_type(line)
+        aotf = next((el for el in scan_el.findall("./AotfList/Aotf") if _source_type(el) == kind), None)
+        source = attr_text(aotf, "LightSourceName")
+        laser = _laser(scan_el, None, source, wavelength)
+        watts, share = _output(laser)
+        aobs = attr_float(line, "AOBSIntensityDev")
+        found.append(
+            LaserLine(
+                wavelength,
+                intensity,
+                source,
+                aobs_intensity=aobs if aobs is not None and aobs >= 0 else None,
+                laser_name=attr_text(laser, "LaserName"),
+                source_type=kind,
+                power_w=watts,
+                output_share=share,
+                modulator="AOTF" if aotf is None else _modulator(aotf),
+            )
+        )
+    return tuple(found)
 
 
 def _sted_lines(setting_el: ET.Element) -> list[LaserLine]:
@@ -700,17 +921,27 @@ def _sted_lines(setting_el: ET.Element) -> list[LaserLine]:
     ]
 
 
-def _raman_lines(setting_el: ET.Element) -> list[LaserLine]:
-    """The two beams of a CARS/SRS laser, which passes no AOTF: only its own record has them."""
+def _raman_lines(setting_el: ET.Element, log: PowerLog | None = None) -> list[LaserLine]:
+    """The two beams of a CARS/SRS laser, which passes no AOTF: only its own record has them.
+
+    That is how it stood when the setting was kept: for a wavelength scan at some wavelength,
+    with its shutter closed. What was logged of it at every step says that it shone.
+    """
     found = []
     for laser in setting_el.findall("./LaserArray/Laser"):
         if _source_type(laser) != CARS or attr_text(laser, "PowerState") != "On":
             continue
-        if not attr_flag(laser, "ShutterState"):
+        logged = log is not None and log.laser == attr_text(laser, "LaserName")
+        if not logged and not attr_flag(laser, "ShutterState"):
             continue
-        for wavelength, power in (
-            (attr_float(laser, "WavelengthDouble") or attr_float(laser, "Wavelength"), "OutputPowerWatt"),
-            (attr_float(laser, "PumpWavelength"), "PumpOutputPower"),
+        tuned = attr_float(laser, "WavelengthDouble") or attr_float(laser, "Wavelength")
+        for wavelength, power, share in (
+            (
+                log.wavelengths_nm[0] if logged and log else tuned,
+                "OutputPowerWatt",
+                "OutputPowerPercentage",
+            ),
+            (attr_float(laser, "PumpWavelength"), "PumpOutputPower", "PumpOutputPowerPercent"),
         ):
             if wavelength:
                 found.append(
@@ -720,7 +951,9 @@ def _raman_lines(setting_el: ET.Element) -> list[LaserLine]:
                         attr_text(laser, "LightSourceName"),
                         laser_name=attr_text(laser, "LaserName"),
                         source_type=CARS,
-                        power_w=attr_float(laser, power) or None,
+                        # Of a scan, only its log says it: this is of one step.
+                        power_w=None if logged else attr_float(laser, power) or None,
+                        output_share=None if logged else attr_float(laser, share) or None,
                     )
                 )
     return found
@@ -787,6 +1020,7 @@ def leica_channels(image_el: ET.Element) -> list[LeicaChannel]:
     viewer = scaling if len(scaling) == len(channel_els) else []
 
     ordered = [(step, d) for step in steps for d in _active_detectors(step)]
+    log = power_log(image_el)
 
     channels = []
     for index, channel_el in enumerate(channel_els):
@@ -847,7 +1081,7 @@ def leica_channels(image_el: ET.Element) -> list[LeicaChannel]:
                 dye=dye,
                 setting_name=attr_text(step, "UserSettingName"),
                 detector=detector,
-                lines=_lines(step) if step is not None else (),
+                lines=_lines(step, scan, log) if step is not None else (),
                 pinhole_m=_pinhole(step, scan, detector, "Pinhole"),
                 pinhole_airy=_pinhole(step, scan, detector, "PinholeAiry"),
                 airy_wavelength_nm=_pinhole(
@@ -855,11 +1089,12 @@ def leica_channels(image_el: ET.Element) -> list[LeicaChannel]:
                 ),
                 window=window,
                 beam_splitter=_beam_splitter(step) if step is not None else None,
+                blocking=_blocking(step) if step is not None else (),
                 step=steps.index(step) if step is not None else None,
                 averages=averages_of(step, averages_of(scan)) if step is not None else None,
             )
         )
-    return channels
+    return _with_used_wheels(channels)
 
 
 # ---------------------------------------------------------------------------

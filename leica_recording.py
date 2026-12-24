@@ -27,6 +27,8 @@ from mikro.api.schema import (
     ClaimKind,
     Combination,
     ConstantValueInput,
+    HoldInput,
+    HoldRole,
     KnownBy,
     LightPathInstrumentInput,
     LinearValueInput,
@@ -40,9 +42,12 @@ from leica_metadata import (
     BETWEEN_LINES,
     BETWEEN_STACKS,
     Averages,
+    Bleach,
     LeicaAutofocus,
     LeicaChannel,
     LeicaDimension,
+    LeicaScan,
+    PowerLog,
     nm,
     um,
 )
@@ -165,10 +170,12 @@ def _spectral(
     channel: LeicaChannel,
     dims: Sequence[str],
     leica_dims: Mapping[str, LeicaDimension],
+    log: PowerLog | None = None,
 ) -> tuple[Light, dict[str, LinearValueInput]]:
     """The light of a channel whose wavelength was scanned: the band or the laser moves along
     that axis. The setting holds one position of it, the first or the last; where it holds
-    neither, the scan is only what the file claims, by name."""
+    neither, the scan is only what the file claims, by name. ``log``: what the laser was
+    measured to give at each of its steps."""
     set_ = dict(light.set)
     claims: dict[str, LinearValueInput] = {}
     for axis, what in (("λ", "Emission wavelength"), ("Λ", "Excitation wavelength")):
@@ -194,6 +201,11 @@ def _spectral(
         ]
         if axis == "Λ" and len(scanned) == 1:
             set_[scanned[0]] = {**set_[scanned[0]], "wavelength": moved}
+            if log is not None and len(log.power_w) == dim.count:
+                for part, line in zip(_lasers(light), channel.lines, strict=False):
+                    given = log.power_w if part == scanned[0] else log.fixed_w
+                    if line.laser_name == log.laser and any(given):
+                        set_[part] = {**set_[part], "power": along(axis, given, "W", KnownBy.MEASURED)}
             continue
         claims[what] = moved
     return replace(light, set=set_), claims
@@ -311,7 +323,7 @@ def _reads(
             into=(only("c", n),) if "c" in dims and "c" not in (gives or ()) else None,
             settings=settings(own, kinds) or None,
             at=constant(seconds(start)),
-            duration=constant(seconds(width if counting else dwell) or _exposure(channel)),
+            duration=constant(seconds(width if counting else dwell)) or _exposure(channel),
         )
         (pulsed if counting else each).append(read)
         if counting and channel:
@@ -342,8 +354,17 @@ def _reads(
     return each
 
 
-def _exposure(channel: LeicaChannel | None) -> str | None:
-    return getattr(channel.widefield, "exposure_time", None) if channel else None
+def _exposure(channel: LeicaChannel | None) -> ConstantValueInput | None:
+    camera = channel.widefield if channel else None
+    if camera is None or not camera.exposure_time:
+        return None
+    if not camera.exposure_s:
+        return constant(camera.exposure_time)
+    return ConstantValueInput(
+        quantity=camera.exposure_time,
+        known_by=KnownBy.INFERRED,
+        reason=f"LAS X wrote {camera.exposure_s:.6g} without a unit, read as seconds",
+    )
 
 
 def recorded(
@@ -384,10 +405,13 @@ def recorded(
     scanned: dict[str, LinearValueInput] = {}
     for channel, light in zip(channels, acquisition.lights(channels), strict=True):
         if light is not None and channel is not None:
-            light, claims = _spectral(light, channel, dims, leica_dims)
+            light, claims = _spectral(light, channel, dims, leica_dims, acquisition.power_log)
             scanned |= claims
         lights.append(light)
-    path, lights = combine(lights)
+    bleaching = None
+    if merge_of is None and any(lights) and "t" in dims:
+        bleaching = acquisition.bleaching(channels)
+    path, (*lights, bleaching) = combine([*lights, bleaching])
     around_all: Set = {"stage": _stage(dims, acquisition, leica_dims, centre)}
     if path is None:
         plain = acquisition.image_light()
@@ -445,9 +469,11 @@ def recorded(
         )
         return repeated("line average", step.averages.line, block, combined=mean)
 
+    every_line = constant(seconds(_line_time(scan, len(steps))))
+
     def framed(averages: Averages, do: Do, how: Any = None) -> Block:
         """A frame, as often as it was averaged."""
-        block = over([line], do, how)
+        block = over([line], do, how, every=every_line)
         block = repeated(
             "frame accumulation", averages.frame_accumulation, block, combined=summed
         )
@@ -482,9 +508,37 @@ def recorded(
     if merge_of is not None:
         tree = repeated("tile", int(merge_of.sizes.get("M", 1)), tree)
     recording = around(around_all, kinds, tree)
+    if acquisition.bleach is not None and bleaching is not None:
+        recording = _bleached(acquisition.bleach, bleaching, kinds, recording)
     if acquisition.autofocus is not None and "stage" in kinds:
         recording = _focused(acquisition.autofocus, recording, frames.started_at is not None)
     return Recorded(instrument(path), recording, frames.started_at, stated)
+
+
+def _line_time(scan: LeicaScan | None, steps: int) -> float | None:
+    """The time from one line to the next, where what LAS X wrote of it is that: the lines a
+    second, times how often each was taken. In some files it is not, and with several settings
+    it does not say whose."""
+    if scan is None or not scan.line_time_s or not scan.scan_speed or steps > 1:
+        return None
+    each = (scan.averages.line or 1) * (scan.averages.line_accumulation or 1)
+    fits = math.isclose(scan.line_time_s * scan.scan_speed, each, rel_tol=0.01)
+    return scan.line_time_s if fits else None
+
+
+def _bleached(bleach: Bleach, light: Light, kinds: Mapping[str, str], recording: Block) -> Block:
+    """The recording, with the bleaching that ran right before it: which lasers, and how much of
+    them was let through. Where in the picture they were sent is a region of it."""
+    lit = {part: own for part, own in light.set.items() if kinds[part] in ("LASER", "MODULATOR")}
+    took = ConstantValueInput(
+        quantity=seconds(bleach.frames * bleach.frame_s),
+        known_by=KnownBy.INFERRED,
+        reason=f"{bleach.frames} bleach frames of {seconds(bleach.frame_s)} each, as set in LAS X",
+    )
+    hold = HoldInput(
+        role=HoldRole.MANIPULATION, settings=settings(lit, kinds), duration=took
+    )
+    return grouped([hold, grouped(recording, at=constant("0 s"))], IN_TURN)
 
 
 def _focused(autofocus: LeicaAutofocus, recording: Block, dated: bool) -> Block:

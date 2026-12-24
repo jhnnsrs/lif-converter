@@ -1,6 +1,7 @@
 """What one channel's light went through, from what LAS X wrote of it.
 
-Only what the file states becomes an element, so a lamp it does not name is not there.
+Only what the file states becomes an element, so a lamp it does not name is not there. Each says
+what it did itself: a laser what it gave, the AOTF behind it how much of that it let through.
 What every instrument of a design has besides belongs to that design's part.
 """
 
@@ -12,8 +13,11 @@ from collections.abc import Sequence
 from dataclasses import replace
 
 from mikro.api.schema import (
+    CameraNominalInput,
+    ChangerSlotInput,
     ClaimKind,
     DetectorMode,
+    FilterNominalInput,
     LightRole,
     ObjectiveImmersion,
     ObjectiveNominalInput,
@@ -21,19 +25,27 @@ from mikro.api.schema import (
     PartScope,
     PathBeamSplitterInput,
     PathCameraInput,
+    PathChangerInput,
     PathDetectorInput,
+    PathElementSubkind,
     PathFilterInput,
+    PathLampInput,
     PathLaserInput,
+    PathModulatorInput,
     PathObjectiveInput,
+    PathPhasePlateInput,
     PathPinholeInput,
     PathSampleInput,
     PathScannerInput,
     PathStageInput,
     SourceNominalInput,
+    SpectrumInput,
 )
 
 from leica_metadata import (
+    BLOCKING,
     CARS,
+    Bleach,
     LaserLine,
     LeicaChannel,
     LeicaDetector,
@@ -42,13 +54,23 @@ from leica_metadata import (
     um,
 )
 from leica_widefield import WidefieldChannel, WidefieldSetting
-from recorded import Light, PathBuilder, claim, identifier, seconds, slug, word
+from recorded import (
+    Light,
+    PathBuilder,
+    claim,
+    identifier,
+    seconds,
+    slot_of,
+    slug,
+    word,
+)
 
-EXCITATION, DEPLETION, EMISSION, ILLUMINATION = (
+EXCITATION, DEPLETION, EMISSION, ILLUMINATION, MANIPULATION = (
     LightRole.EXCITATION,
     LightRole.DEPLETION,
     LightRole.EMISSION,
     LightRole.ILLUMINATION,
+    LightRole.MANIPULATION,
 )
 
 
@@ -76,7 +98,9 @@ def _objective(path: PathBuilder, scan: LeicaScan | None) -> str | None:
                 numerical_aperture=scan.numerical_aperture,
                 immersion=immersion.value if immersion else None,
             ),
-        )
+        ),
+        # A percentage of its way, and no thickness of a coverslip.
+        named={"MotCorrPosition": word(scan.collar)},
     )
 
 
@@ -100,22 +124,52 @@ def image_light(
 # ---- A point scanner ----
 
 
-def _laser(path: PathBuilder, line: LaserLine) -> str:
+#: What dims a laser, by what LAS X calls it.
+_MODULATORS = {"AOTF": PathElementSubkind.AOM, "EOM": PathElementSubkind.EOM}
+
+
+def _laser(path: PathBuilder, line: LaserLine) -> list[str]:
+    """A laser line, and what stood in its beam alone: what dimmed it, what shaped it.
+
+    An AOTF dims every line on its own, so it is a part per line, as the lines of a white light
+    laser are.
+    """
     name = f"laser-{line.wavelength_nm:.4g}"
     again = sum(each.id.split(".")[0] == name for each in path.elements)
+    after = f".{again}" if again else ""
     wavelength = nm(line.wavelength_nm)
-    intensity = line.intensity_percent
-    return path.add(
-        PathLaserInput(
-            id=f"{name}.{again}" if again else name,
-            label=line.laser_name or line.source,
-            nominal=None if line.tunable else SourceNominalInput(wavelength=wavelength),
-        ),
-        wavelength=wavelength if line.tunable else None,
-        power=f"{line.power_w:.9g} W" if line.power_w else None,
-        intensity=None if intensity is None else round(min(intensity / 100, 1), 6),
-        named={"STEDDelayTimeOffset": seconds(line.delay_offset_s)},
-    )
+    let_through = line.intensity_percent
+    beam = [
+        path.add(
+            PathLaserInput(
+                id=f"{name}{after}",
+                label=line.laser_name or line.source,
+                nominal=None if line.tunable else SourceNominalInput(wavelength=wavelength),
+            ),
+            wavelength=wavelength if line.tunable else None,
+            power=f"{line.power_w:.9g} W" if line.power_w else None,
+            intensity=round(line.output_share, 6) if line.output_share else None,
+            named={"STEDDelayTimeOffset": seconds(line.delay_offset_s)},
+        )
+    ]
+    if line.modulator and let_through is not None:
+        beam.append(
+            path.add(
+                PathModulatorInput(
+                    id=f"{line.modulator.lower()}-{line.wavelength_nm:.4g}{after}",
+                    label=line.modulator,
+                    subkind=_MODULATORS.get(line.modulator),
+                ),
+                transmission=round(min(let_through / 100, 1), 6),
+            )
+        )
+    if line.phase_plate:
+        beam.append(
+            path.add(
+                PathPhasePlateInput(id=f"phase-plate{after}", label=line.phase_plate)
+            )
+        )
+    return beam
 
 
 def _scanner(path: PathBuilder, scan: LeicaScan | None) -> str | None:
@@ -186,17 +240,30 @@ def _detector(path: PathBuilder, detector: LeicaDetector) -> str:
     )
 
 
+def _wheel(path: PathBuilder, wheel: str, name: str) -> str:
+    """A filter wheel, and what it had in the beam."""
+    slot = slot_of(name, None, name)
+    if name == "Empty":
+        slot = ChangerSlotInput(name=name)
+    elif BLOCKING.search(name):
+        slot = slot_of(name, PathFilterInput(id=f"{slug(wheel)}-{slug(name)}", label=name))
+    return path.add(
+        PathChangerInput(id=slug(wheel), label=wheel, slots=(slot,)), slot=word(name)
+    )
+
+
 def confocal_light(
     channel: LeicaChannel,
     scan: LeicaScan | None,
     identifiers: Sequence[PartIdentifierInput] = (),
     *,
     has_aobs: bool = False,
+    purpose: LightRole | None = None,
 ) -> Light | None:
     """Lines → splitter → scanner → objective → sample, and back as far as the detector sits:
     behind the pinhole, beside the objective, or on the sample's other side. Where the file
     names no detector, the way back is not known. ``has_aobs``: another channel was split by
-    one."""
+    one. ``purpose``: what its lasers were for, where that is not to excite."""
     path = PathBuilder()
     detector = channel.detector
     if detector is None and not channel.lines:
@@ -209,14 +276,14 @@ def confocal_light(
     objective = _objective(path, scan)
     stage = _stage(path)
     for line in channel.lines:
-        role = EXCITATION
+        role = EXCITATION if purpose is None else purpose
         if line.depletes:
             role = DEPLETION
         elif placement == "transmitted" and line.source_type != CARS:
             role = ILLUMINATION
         path.way(
             [
-                _laser(path, line),
+                *_laser(path, line),
                 splitter if line in split else None,
                 scanner,
                 objective,
@@ -243,6 +310,8 @@ def confocal_light(
                     ),
                 )
             )
+        # After the pinhole, as far as LAS X says: their wheels have no place of their own.
+        back += [_wheel(path, wheel, name) for wheel, name in channel.blocking]
     reader = None
     if detector is not None:
         reader = _detector(path, detector)
@@ -262,7 +331,45 @@ def confocal_light(
     return path.light(reader, identifiers)
 
 
+def bleaching_light(bleach: Bleach, scan: LeicaScan | None, *, has_aobs: bool) -> Light | None:
+    """What a bleaching shone, on the way every laser of the microscope goes."""
+    channel = LeicaChannel(
+        index=0,
+        lut=None,
+        bits=None,
+        dye=None,
+        setting_name=None,
+        detector=None,
+        lines=bleach.lines,
+        pinhole_m=None,
+        pinhole_airy=None,
+        window=None,
+    )
+    return confocal_light(channel, scan, has_aobs=has_aobs, purpose=MANIPULATION)
+
+
 # ---- A camera ----
+
+
+def _lamps(path: PathBuilder, camera: WidefieldChannel | None) -> list[str]:
+    return [
+        path.add(
+            PathLampInput(
+                id=f"led-{nanometers:.4g}",
+                label="LED",
+                nominal=SourceNominalInput(wavelength=nm(nanometers), lamp_type="led"),
+            ),
+            intensity=None if share is None else round(share, 6),
+        )
+        for nanometers, share in (camera.leds if camera else ())
+    ]
+
+
+def _sensor(widefield: WidefieldSetting | None) -> CameraNominalInput | None:
+    if widefield is None or not (widefield.pixel_m or widefield.size):
+        return None
+    width, height = widefield.size or (None, None)
+    return CameraNominalInput(pixel_size=um(widefield.pixel_m), width=width, height=height)
 
 
 def widefield_light(
@@ -271,7 +378,8 @@ def widefield_light(
     widefield: WidefieldSetting | None,
     identifiers: Sequence[PartIdentifierInput] = (),
 ) -> Light | None:
-    """Filter cube → objective → sample → objective → cube → camera. The file names no lamp."""
+    """LEDs → filter cube → objective → sample → objective → cube → filter wheel → camera. Any
+    other lamp the file does not name."""
     path = PathBuilder()
     camera = (
         channel.widefield if isinstance(channel.widefield, WidefieldChannel) else None
@@ -292,7 +400,7 @@ def widefield_light(
     stage = _stage(path)
     binning = re.match(r"\s*(\d+)", (widefield.binning if widefield else None) or "")
     sensor = path.add(
-        PathCameraInput(id="camera", label=name),
+        PathCameraInput(id="camera", label=name, nominal=_sensor(widefield)),
         gain=gain,
         binning=int(binning[1]) if binning else None,
         # As written, where that does not say in what unit: with one it is the read's.
@@ -306,10 +414,22 @@ def widefield_light(
     role = None
     if method.upper().startswith("FLUO"):
         role = EMISSION
-        path.way([cube, objective, stage], EXCITATION, medium=medium)
+        for lamp in _lamps(path, camera) or [None]:
+            path.way([lamp, cube, objective, stage], EXCITATION, medium=medium)
     elif method:
         role = ILLUMINATION
-    path.way([stage, objective, cube, sensor], role, medium=medium)
+    wheel = None
+    if camera is not None and camera.emission_filter:
+        band = camera.emission_band_nm
+        wheel = path.add(
+            PathFilterInput(
+                id="emission-filter",
+                label=camera.emission_filter,
+                nominal=band
+                and FilterNominalInput(bands=(SpectrumInput(min=nm(band[0]), max=nm(band[1])),)),
+            )
+        )
+    path.way([stage, objective, cube, wheel, sensor], role, medium=medium)
     return path.light(sensor, identifiers)
 
 

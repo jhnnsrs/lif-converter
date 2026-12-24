@@ -168,8 +168,8 @@ def test_the_uv_diode_goes_around_the_aobs_the_white_light_through_it(stellaris)
     _, only, path = path_of(stellaris)
     assert [line.aobs_intensity for line in only.lines] == [None, 100.0, 100.0]
     back = ["stage", "objective", "scanner", "aobs", "pinhole", "hyd-s-1-band", "hyd-s-1"]
-    assert way(path, "laser-405")[:4] == ["laser-405", "scanner", "objective", "stage"]
-    assert way(path, "laser-485")[:3] == ["laser-485", "aobs", "scanner"]
+    assert way(path, "laser-405")[:5] == ["laser-405", "aotf-405", "scanner", "objective", "stage"]
+    assert way(path, "laser-485")[:4] == ["laser-485", "aotf-485", "aobs", "scanner"]
     assert way(path, "stage") == back
     # The diode is sold at its wavelength, the white light laser was tuned to it.
     assert by_id(path, "laser-405").nominal and not by_id(path, "laser-485").nominal

@@ -234,7 +234,7 @@ def _legacy_lines(image_el: ET.Element) -> tuple[LaserLine, ...] | None:
             wavelength = attr_float(line, "LaserLine")
             intensity = attr_float(line, "IntensityDev")
             if wavelength and intensity is not None and intensity > LINE_OFF_PERCENT:
-                found.append(LaserLine(wavelength, intensity, source))
+                found.append(LaserLine(wavelength, intensity, source, modulator="AOTF"))
     return tuple(found)
 
 

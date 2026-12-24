@@ -1,6 +1,8 @@
 """The light paths of public files (`tests/data/README.md`): what Leica's own headers say of
 STED, of a FLIM recording and of a Raman laser, which no fixture here would get right."""
 
+import pytest
+
 import app as M
 from leica_instruments import read_acquisition, read_channels
 
@@ -28,6 +30,37 @@ def test_a_sted_step_has_a_depletion_beam(opened):
     [first, *_] = opened("6348568")
     assert beams(lit(first, 0)) == {"488 nm": ["EXCITATION"]}
     assert beams(lit(first, 1)) == {"580 nm": ["EXCITATION"], "775 nm": ["DEPLETION"]}
+
+
+def test_what_dims_and_shapes_a_beam_is_no_part_of_the_laser(opened):
+    [first, *_] = opened("6348568")
+    light = lit(first, 1)
+    kinds = {e.id: (e.kind, e.label) for e in light.path.elements}
+    onward = {e.source: e.target for e in light.path.edges if "EMISSION" not in [r.value for r in e.roles]}
+    assert (onward["laser-580"], onward["laser-775"]) == ("aotf-580", "aotf-775")
+    assert kinds[onward["aotf-775"]] == ("PHASE_PLATE", "Vortex 780")
+    assert light.set["laser-580"]["intensity"].number == 0.7
+    assert light.set["aotf-580"]["transmission"].number == pytest.approx(0.1, abs=1e-3)
+    # Only a laser that measures its power says it in watts.
+    assert said(light.set["laser-775"]["power"]) == "1.501 W" and "power" not in light.set["laser-580"]
+
+
+def test_the_filters_that_keep_the_lasers_out_stand_before_the_detector(opened):
+    [first, *_] = opened("6348568")
+    held = [
+        {part: said["slot"].text for part, said in lit(first, n).set.items() if "slot" in said}
+        for n in range(3)
+    ]
+    assert held == [
+        {"notch-fw-2": "Empty", "polarization-fw": "NF 488"},
+        {"notch-fw-2": "NF 775", "polarization-fw": "Empty"},
+        {"notch-fw-2": "NF 775", "polarization-fw": "Empty"},
+    ]
+    onward = {e.source: e.target for e in lit(first, 1).path.edges}
+    assert onward["pinhole"] == "notch-fw-2" and onward["notch-fw-2"] == "polarization-fw"
+    # Wheels that were empty for every channel kept nothing out.
+    [empty, *_] = opened("5702329_fig4a")
+    assert not [e for e in lit(empty, 0).path.elements if e.kind == "CHANGER"]
 
 
 def test_a_lifetime_image_came_through_the_microscope_its_photons_did(opened):

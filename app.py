@@ -87,6 +87,7 @@ from leica_metadata import (
     LeicaChannel,
     LeicaDimension,
     LeicaScan,
+    calculated_from,
     dimensions,
     image_record,
 )
@@ -829,6 +830,30 @@ def lifetime_of(
     return None
 
 
+def deconvolved_from(images: Sequence[Any]) -> dict[int, int]:
+    """Which images LAS X calculated from which by deconvolution: ``{result: source}``.
+
+    Only where the source is in the file too, and the two are the same grid, so that a pixel
+    of the one is of that pixel of the other. The rest are images like any other.
+    """
+    found: dict[int, int] = {}
+    by_id = {image.uuid: n for n, image in enumerate(images) if image.uuid}
+    for n, image in enumerate(images):
+        try:
+            source = by_id.get(calculated_from(image.xml_element) or "")
+            if source is None or source == n:
+                continue
+            same = dict(images[source].sizes) == dict(image.sizes) and dimensions(
+                images[source].xml_element
+            ) == dimensions(image.xml_element)
+        except Exception:  # it is converted all the same
+            logger.exception("Could not read what %s was calculated from", image.path)
+            continue
+        if same:
+            found[n] = source
+    return found
+
+
 def channel_anchors(specs: Sequence[ChannelSpec]) -> list[CoordinateAnchorInput]:
     """One anchor per channel: its contrast window and its identity."""
     return [
@@ -1344,6 +1369,7 @@ def convert_tile(
     preview_side: int | None = None,
     merge_of: Any | None = None,
     lifetime: Lifetime | None = None,
+    source: Converted | None = None,
 ) -> Converted:
     """Upload one tile of an image (or the whole image), and place it if the file says
     where. Never stages it: that depends on the images around it — see `merged_partners`.
@@ -1357,6 +1383,8 @@ def convert_tile(
     `lifetime` is what recorded the photons it was calculated from (`lifetime_of`).
     `merge_of` is the scan whose tiles were stitched into this image: LAS X stamps a merged
     image with the first tile's frames alone.
+    `source` is what LAS X deconvolved it from. It is then a dataset derived from that one, and
+    has from it how it was recorded, out of which file, and where it is.
     """
     array, extra_types, packed_samples = tile_array(whole, tile)
     scan = acquisition.scan
@@ -1388,49 +1416,11 @@ def convert_tile(
 
     name = f"{file.name} - {image.path}" + (f" (tile {tile})" if tile is not None else "")
 
-    made_by, made = channels_recorded(specs, acquisition, lifetime)
-    how = recorded(
-        dims,
-        image,
-        tile,
-        made_by,
-        made,
-        leica_dims,
-        (centre.x, centre.y) if centre else None,
-        merge_of=merge_of,
-        packed=packed_samples,
-        calculated=made_by is not acquisition,
-    )
-
-    dataset = mikro.create_array_dataset(
-        data=pyramid[0],
-        scales=scales,
-        name=name,
-        axes=axes_for(
-            data, types=dict.fromkeys(extra_types, "INDEX"), long_names=AXIS_LONG_NAMES
-        ),
-        anchors=[
-            image_anchor(file, image, tile, acquisition, centre, scale_note),
-            *channel_anchors(specs),
-        ],
-        recorded_with=how.recorded_with,
-        recording=how.recording,
-        started_at=how.started_at,
-        stated=how.stated,
-        # The link back to the bytes these arrays were read out of. The identifier is
-        # Leica's own UniqueID of the image, plus the tile — what survives a reader that
-        # lists images in another order.
-        source_files=[
-            SourceFileInput(
-                file=file.id,
-                series_identifier=(image.uuid or image.path)
-                + (f":{tile}" if tile is not None else ""),
-                # liffile hands back the stored values and this converter only renames
-                # and reorders axes: the histograms are true of the file too.
-                value_relation=ValueRelation.IDENTICAL,
-            )
-        ],
-    )
+    axes = axes_for(data, types=dict.fromkeys(extra_types, "INDEX"), long_names=AXIS_LONG_NAMES)
+    anchors = [
+        image_anchor(file, image, tile, acquisition, centre, scale_note),
+        *channel_anchors(specs),
+    ]
 
     offsets = world_offsets(centre, scale, data, leica_dims) if scale is not None else None
 
@@ -1452,6 +1442,66 @@ def convert_tile(
             )
         except Exception:  # only costs the snapshot
             logger.exception("Could not render a preview of %s", name)
+
+    if source is not None:
+        result = mikro.create_derived_array_dataset(
+            data=pyramid[0],
+            key="deconvolved",
+            axes=axes,
+            derived_from=[
+                source.dataset.lens().derive_identity(value_relation=ValueRelation.TRANSFORMED)
+            ],
+            scales=scales,
+            anchors=anchors,
+        )
+        return dataclasses.replace(
+            source,
+            name=name,
+            dataset=result,
+            specs=specs,
+            is_volume=is_volume,
+            implicit_rgb=implicit_rgb,
+            preview=preview,
+        )
+
+    made_by, made = channels_recorded(specs, acquisition, lifetime)
+    how = recorded(
+        dims,
+        image,
+        tile,
+        made_by,
+        made,
+        leica_dims,
+        (centre.x, centre.y) if centre else None,
+        merge_of=merge_of,
+        packed=packed_samples,
+        calculated=made_by is not acquisition,
+    )
+
+    dataset = mikro.create_array_dataset(
+        data=pyramid[0],
+        scales=scales,
+        name=name,
+        axes=axes,
+        anchors=anchors,
+        recorded_with=how.recorded_with,
+        recording=how.recording,
+        started_at=how.started_at,
+        stated=how.stated,
+        # The link back to the bytes these arrays were read out of. The identifier is
+        # Leica's own UniqueID of the image, plus the tile — what survives a reader that
+        # lists images in another order.
+        source_files=[
+            SourceFileInput(
+                file=file.id,
+                series_identifier=(image.uuid or image.path)
+                + (f":{tile}" if tile is not None else ""),
+                # liffile hands back the stored values and this converter only renames
+                # and reorders axes: the histograms are true of the file too.
+                value_relation=ValueRelation.IDENTICAL,
+            )
+        ],
+    )
 
     if scale is None:
         logger.info("%s: %s", name, scale_note)
@@ -1594,12 +1644,21 @@ def convert_lif_file_to_datasets(
                     images[scan_index].path,
                 )
 
+            sources = deconvolved_from(images)
+            #: What was converted that something later is calculated from, by image and tile.
+            landed: dict[tuple[int, int | None], Converted] = {}
+            # As they are in the file, but a result never before what it was calculated from.
+            in_order = sorted(
+                range(len(images)), key=lambda n: (max(n, sources.get(n, n)), n in sources)
+            )
+
             units = sum(f.tiles if f else 1 for f in footprints) or 1
             done = 0
             datasets: list[ArrayDataset] = []
             failures: list[tuple[str, Exception]] = []
 
-            for index, image in enumerate(images):
+            for index in in_order:
+                image = images[index]
                 tiles = int(image.sizes.get("M", 1))
                 tile_indices: list[int | None] = list(range(tiles)) if "M" in image.sizes else [None]
                 try:
@@ -1633,6 +1692,8 @@ def convert_lif_file_to_datasets(
                     # would otherwise all wait for the end of the file.
                     scratch = tempfile.mkdtemp(prefix="tile-", dir=workdir)
                     try:
+                        # None where the source failed: then it is an image like any other.
+                        source = landed.get((sources[index], tile)) if index in sources else None
                         entries.append(
                             convert_tile(
                                 mikro,
@@ -1650,8 +1711,11 @@ def convert_lif_file_to_datasets(
                                 preview_side,
                                 images[scan_of[index]] if index in scan_of else None,
                                 lifetime,
+                                source,
                             )
                         )
+                        if index in sources.values():
+                            landed[index, tile] = entries[-1]
                     except Exception as exc:  # one bad tile must not cost the other 97
                         logger.exception("%s tile %s failed", image.path, tile)
                         failures.append((f"{image.path} [{tile}]", exc))

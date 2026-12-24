@@ -3426,9 +3426,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 16215.7549,
@@ -3444,30 +3444,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -3491,9 +3491,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 16215.7549,
@@ -3509,30 +3509,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -3556,9 +3556,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 16215.7549,
@@ -3574,30 +3574,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -3621,9 +3621,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 16215.7549,
@@ -3639,30 +3639,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -3686,9 +3686,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 16215.7549,
@@ -3704,30 +3704,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -3751,9 +3751,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 16215.7549,
@@ -3769,30 +3769,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -3816,9 +3816,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 16215.7549,
@@ -3834,30 +3834,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -3881,9 +3881,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 16215.7549,
@@ -3899,30 +3899,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -3946,9 +3946,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 16215.7549,
@@ -3964,30 +3964,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -4011,9 +4011,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 25215.7542,
@@ -4029,30 +4029,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -4076,9 +4076,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 25215.7542,
@@ -4094,30 +4094,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -4141,9 +4141,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 25215.7542,
@@ -4159,30 +4159,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -4206,9 +4206,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 25215.7542,
@@ -4224,30 +4224,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -4271,9 +4271,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 25215.7542,
@@ -4289,30 +4289,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -4336,9 +4336,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 25215.7542,
@@ -4354,30 +4354,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -4401,9 +4401,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 25215.7542,
@@ -4419,30 +4419,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -4466,9 +4466,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 25215.7542,
@@ -4484,30 +4484,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -4531,9 +4531,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 25215.7542,
@@ -4549,30 +4549,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -4596,9 +4596,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 34215.7554,
@@ -4614,30 +4614,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -4661,9 +4661,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 34215.7554,
@@ -4679,30 +4679,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -4726,9 +4726,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 34215.7554,
@@ -4744,30 +4744,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -4791,9 +4791,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 34215.7554,
@@ -4809,30 +4809,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -4856,9 +4856,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 34215.7554,
@@ -4874,30 +4874,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -4921,9 +4921,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 34215.7554,
@@ -4939,30 +4939,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -4986,9 +4986,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 34215.7554,
@@ -5004,30 +5004,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -5051,9 +5051,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 34215.7554,
@@ -5069,30 +5069,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -5116,9 +5116,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 34215.7554,
@@ -5134,30 +5134,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -5181,9 +5181,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 43215.7553,
@@ -5199,30 +5199,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -5246,9 +5246,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 43215.7553,
@@ -5264,30 +5264,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -5311,9 +5311,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 43215.7553,
@@ -5329,30 +5329,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -5376,9 +5376,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 43215.7553,
@@ -5394,30 +5394,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -5441,9 +5441,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 43215.7553,
@@ -5459,30 +5459,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -5506,9 +5506,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 43215.7553,
@@ -5524,30 +5524,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -5571,9 +5571,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 43215.7553,
@@ -5589,30 +5589,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -5636,9 +5636,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 43215.7553,
@@ -5654,30 +5654,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -5701,9 +5701,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 43215.7553,
@@ -5719,30 +5719,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -5766,9 +5766,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 52215.7552,
@@ -5784,30 +5784,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -5831,9 +5831,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 52215.7552,
@@ -5849,30 +5849,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -5896,9 +5896,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 52215.7552,
@@ -5914,30 +5914,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -5961,9 +5961,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 52215.7552,
@@ -5979,30 +5979,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -6026,9 +6026,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 52215.7552,
@@ -6044,30 +6044,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -6091,9 +6091,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 52215.7552,
@@ -6109,30 +6109,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -6156,9 +6156,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 52215.7552,
@@ -6174,30 +6174,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -6221,9 +6221,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 52215.7552,
@@ -6239,30 +6239,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -6286,9 +6286,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 52215.7552,
@@ -6304,30 +6304,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -6351,9 +6351,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 61215.7551,
@@ -6369,30 +6369,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -6416,9 +6416,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 61215.7551,
@@ -6434,30 +6434,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -6481,9 +6481,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 61215.7551,
@@ -6499,30 +6499,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -6546,9 +6546,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 61215.7551,
@@ -6564,30 +6564,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -6611,9 +6611,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 61215.7551,
@@ -6629,30 +6629,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -6676,9 +6676,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 61215.7551,
@@ -6694,30 +6694,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -6741,9 +6741,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 61215.7551,
@@ -6759,30 +6759,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -6806,9 +6806,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 61215.7551,
@@ -6824,30 +6824,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]
@@ -6871,9 +6871,9 @@
     "x": 0.16237982413287735
    },
    "objective": {
-    "magnification": null,
-    "na": null,
-    "immersion": null
+    "magnification": 40.0,
+    "na": 0.95,
+    "immersion": "AIR"
    },
    "stage_um": {
     "x": 61215.7551,
@@ -6889,30 +6889,30 @@
    "channels": [
     {
      "name": "Channel 0",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 435.0,
+     "excitation_nm": 390.0,
+     "exposure_ms": 70.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 519.0,
+     "excitation_nm": 476.00000000000006,
+     "exposure_ms": 200.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 2",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 594.0,
+     "excitation_nm": 554.0,
+     "exposure_ms": 150.0,
      "pinhole_um": null
     },
     {
      "name": "Channel 3",
-     "emission_nm": null,
-     "excitation_nm": null,
-     "exposure_ms": null,
+     "emission_nm": 695.0000000000001,
+     "excitation_nm": 636.0,
+     "exposure_ms": 250.0,
      "pinhole_um": null
     }
    ]

@@ -32,14 +32,19 @@ from leica_legacy import (
     legacy_system_name,
 )
 from leica_metadata import (
+    Bleach,
     LeicaAutofocus,
     LeicaChannel,
     LeicaScan,
     LeicaSystem,
+    PowerLog,
     autofocus_runs,
+    bleach_before,
+    dimensions,
     leica_channels,
     leica_scan,
     leica_system,
+    power_log,
     sequential_definitions,
     sequential_mode,
 )
@@ -48,7 +53,7 @@ from leica_widefield import (
     widefield_channels,
     widefield_setting,
 )
-from light_path import confocal_light, image_light, widefield_light
+from light_path import bleaching_light, confocal_light, image_light, widefield_light
 from recorded import Light, identifier
 
 logger = logging.getLogger(__name__)
@@ -211,6 +216,10 @@ class LeicaAcquisition:
     at_once: bool = False
     #: The searches for the focus that ran, not those that were only set up.
     autofocus: LeicaAutofocus | None = None
+    #: The bleaching right before it, by the FRAP wizard.
+    bleach: Bleach | None = None
+    #: What a laser was measured to give at each step of a wavelength scan.
+    power_log: PowerLog | None = None
 
     @property
     def scanned(self) -> bool:
@@ -218,24 +227,32 @@ class LeicaAcquisition:
 
     def lights(self, channels: Sequence[LeicaChannel | None]) -> list[Light | None]:
         """What each channel's light went through, and how that was set."""
-        has_aobs = any(
-            line.aobs_intensity is not None
-            for channel in channels
-            if channel is not None
-            for line in channel.lines
-        )
+        aobs = has_aobs(channels)
         return [
-            self.instrument.light(
-                channel, self.system, self.scan, self.widefield, has_aobs=has_aobs
-            )
+            self.instrument.light(channel, self.system, self.scan, self.widefield, has_aobs=aobs)
             if channel is not None
             else None
             for channel in channels
         ]
 
+    def bleaching(self, channels: Sequence[LeicaChannel | None]) -> Light | None:
+        """What the bleaching before it shone."""
+        if self.bleach is None or not self.scanned:
+            return None
+        return bleaching_light(self.bleach, self.scan, has_aobs=has_aobs(channels))
+
     def image_light(self) -> Light:
         """The same of the whole image, where no channel names what it came through."""
         return image_light(self.scan, self.instrument.identifiers(self.system, self.scan))
+
+
+def has_aobs(channels: Sequence[LeicaChannel | None]) -> bool:
+    return any(
+        line.aobs_intensity is not None
+        for channel in channels
+        if channel is not None
+        for line in channel.lines
+    )
 
 
 def read_acquisition(image_el: ET.Element) -> LeicaAcquisition:
@@ -244,6 +261,7 @@ def read_acquisition(image_el: ET.Element) -> LeicaAcquisition:
     is what the converter had before there were models."""
     system = leica_system(image_el)
     scan = leica_scan(image_el)
+    time = dimensions(image_el).get("T")
     legacy = False
     widefield = None
     try:
@@ -262,4 +280,6 @@ def read_acquisition(image_el: ET.Element) -> LeicaAcquisition:
         sequence=sequential_mode(image_el),
         at_once=scan is not None and not legacy and len(sequential_definitions(image_el)) < 2,
         autofocus=autofocus_runs(image_el),
+        bleach=bleach_before(image_el, time.count) if time else None,
+        power_log=power_log(image_el),
     )

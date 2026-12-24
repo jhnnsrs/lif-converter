@@ -10,7 +10,14 @@ import pytest
 from mikro.api.schema import KnownBy
 
 from leica_instruments import GENERIC, LeicaAcquisition, read_acquisition, read_channels
-from leica_metadata import LeicaDimension, _repetition, autofocus_runs, dimensions
+from leica_metadata import (
+    LaserLine,
+    LeicaChannel,
+    LeicaDimension,
+    _repetition,
+    autofocus_runs,
+    dimensions,
+)
 from leica_recording import frames_of, recorded
 
 
@@ -139,13 +146,13 @@ def test_settings_changed_between_lines_are_in_every_line(opened):
     assert outline(of(image).recording) == [
         "HOLD scanner stage pinhole",
         "  LOOP y IN_TURN",
-        "    HOLD laser-488",
+        "    HOLD laser-488 aotf-488",
         "      LOOP line average x2 MEAN",
         "        LOOP x TOGETHER",
         "          READ hyd-smd-2 -> [0]",
         "          READ hyd-5 -> [1]",
         "          READ pmt-trans -> [2]",
-        "    HOLD laser-590",
+        "    HOLD laser-590 aotf-590",
         "      LOOP line average x2 MEAN",
         "        LOOP x",
         "          READ hyd-smd-4 -> [3]",
@@ -157,7 +164,7 @@ def test_settings_changed_between_frames_each_have_their_own_lines_and_averages(
     how = of(image).recording
     [_, _, first, *rest] = outline(how)
     assert outline(how)[1] == "  BLOCK IN_TURN"
-    assert first == "    HOLD laser-405 pmt-1-band"
+    assert first == "    HOLD laser-405 aotf-405 notch-fw-2 pmt-1-band"
     assert rest[:3] == ["      LOOP y", "        LOOP x", "          READ pmt-1 -> [0]"]
     # The first was not accumulated, the others three times each.
     assert "\n".join(rest).count("line accumulation x3") == 3
@@ -169,9 +176,9 @@ def test_settings_changed_between_stacks_each_go_through_the_stack(opened):
     image = next(i for i in opened("6348568") if "Z" in i.dims)
     tree = outline(of(image).recording)
     assert tree[:4] == [
-        "HOLD scanner stage",
+        "HOLD scanner objective stage",
         "  BLOCK IN_TURN",
-        "    HOLD laser-488 pinhole hyd-smd-3-band",
+        "    HOLD laser-488 aotf-488 pinhole notch-fw-2 polarization-fw hyd-smd-3-band",
         "      LOOP z",
     ]
     assert tree.count("      LOOP z") == 3
@@ -236,10 +243,40 @@ def test_a_spectrum_moves_the_band_of_its_detector(opened):
     assert (text(band.band_min), text(band.band_max)) == ("λ: 410 nm + 5 nm", "λ: 415 nm + 5 nm")
 
 
-def test_a_spectrum_of_a_laser_that_is_not_named_is_what_the_file_claims(opened):
+def test_a_scanned_laser_was_measured_at_each_of_its_steps(opened):
     image = next(i for i in opened("18692967") if "Λ" in i.dims)
     how = of(image)
+    assert how.stated is None
+    tuned, fixed = [s for s in how.recording.settings if s.kind == "LASER"]
+    assert text(tuned.wavelength).startswith("Λ: 787.85")
+    assert (tuned.power.axes, tuned.power.unit, tuned.power.known_by) == (("Λ",), "W", KnownBy.MEASURED)
+    assert (len(tuned.power.numbers), text(tuned.power)[:2], text(fixed.power)[:2]) == (27, [0.155, 0.149], [0.301, 0.301])
+
+
+def test_a_spectrum_of_a_laser_that_is_not_named_is_what_the_file_claims(opened):
+    image = next(i for i in opened("18692967") if "Λ" in i.dims)
+    channels = [replace(channel, lines=()) for channel in read_channels(image.xml_element)]
+    how = of(image, channels)
     assert [(claim.name, claim.value.axis) for claim in how.stated] == [("Excitation wavelength", "Λ")]
+
+
+def test_an_led_an_exposure_and_a_filter_wheel_are_each_channels_own(opened):
+    [image, *_] = opened("18886230")
+    how = of(image)
+    lamps = [e for e in how.recorded_with.light_path.elements if e.kind == "LAMP"]
+    assert [e.id for e in lamps] == ["led-390", "led-475", "led-555", "led-635"]
+    lit = [s for hold in find(how.recording, "HOLD") for s in hold.settings if s.kind == "LAMP"]
+    assert [(s.part, s.intensity.number) for s in lit] == [
+        ("led-390", 0.37), ("led-475", 0.2), ("led-555", 0.2), ("led-635", 0.1),
+    ]
+    reads = list(find(how.recording, "READ"))
+    assert [text(read.duration) for read in reads] == ["70 ms", "200 ms", "150 ms", "250 ms"]
+    assert reads[0].duration.known_by == KnownBy.INFERRED
+    [wheel] = [e for e in how.recorded_with.light_path.elements if e.kind == "CHANGER"]
+    bands = [slot.holds.nominal and slot.holds.nominal.bands[0] for slot in wheel.slots]
+    assert [slot.name for slot in wheel.slots] == ["460/80", "535/70", "590/50", "642/80"]
+    assert bands[0].min.to_pint_string() == "420 nm"
+    assert bands[3] is None  # it would let its own LED through
 
 
 def test_a_camera_takes_one_channel_after_the_other_through_its_cubes(opened):
@@ -308,3 +345,68 @@ def test_of_several_searches_it_is_not_said_when_each_was():
 
 def test_a_search_that_was_only_set_up_is_not_recorded():
     assert focused("").recording.kind == "HOLD"
+
+
+# --- a bleaching, and the time of a line --------------------------------------------------
+
+
+def frap(frames, *, phases=((5, 1.29), (3, 1.29), (60, 2)), averaged=1):
+    """An image of the FRAP wizard: ``frames`` frames, out of a plan of these phases."""
+    times = "".join(f'<Block_FRAP_Time_Info FrameCount="{n}" Time="{each}" />' for n, each in phases)
+    lasers = '''<LaserArray><Laser LaserName="OPSL 488" LightSourceName="Visible" LightSourceType="0"
+        PowerState="On" Wavelength="488" /></LaserArray>'''
+    element = ET.fromstring(f'''<Element><Data><Image>
+      <ImageDescription><Dimensions>
+        <DimensionDescription DimID="4" NumberOfElements="{frames}" Origin="0" Length="1" Unit="s" />
+      </Dimensions><Channels><ChannelDescription BytesInc="0" /></Channels></ImageDescription>
+      <Attachment Name="HardwareSetting" SystemTypeName="STELLARIS 8">
+        <ATLConfocalSettingDefinition ScanSpeed="400" LineTime="0.0025" LineAverage="{averaged}"><AotfList>
+          <Aotf LightSourceName="Visible" LightSourceType="0">
+            <LaserLineSetting LaserLine="488" IntensityDev="2" AOBSIntensityDev="100" /></Aotf>
+        </AotfList>{lasers}</ATLConfocalSettingDefinition>
+      </Attachment>
+      <Attachment Name="ContextDescription"><FRAPplus><Block_FRAP>
+        <Block_FRAP_Time_List>{times}</Block_FRAP_Time_List>
+        <Block_FRAP_Bleach_Info><LaserLineSettingArray>
+          <LaserLineSetting LaserLine="488" IntensityDev="50" AOBSIntensityDev="100" LightSourceType="0" />
+          <LaserLineSetting LaserLine="561" IntensityDev="0" LightSourceType="0" />
+        </LaserLineSettingArray></Block_FRAP_Bleach_Info>
+      </Block_FRAP></FRAPplus></Attachment></Image></Data></Element>''')
+    line = LaserLine(488, 2, "Visible", aobs_intensity=100, laser_name="OPSL 488", modulator="AOTF")
+    channel = LeicaChannel(0, None, None, None, None, None, (line,), None, None, None)
+    image = Stamped({"T": frames, **PLANE}, range(frames))
+    acquisition = read_acquisition(element)
+    return recorded(["t", "c", "y", "x"], image, None, acquisition, [channel], dimensions(element), (1.0, 2.0))
+
+
+def test_the_frames_after_a_bleaching_say_what_bleached():
+    how = frap(60)
+    bleach, data = how.recording.do
+    assert (how.recording.how.value, bleach.role.value) == ("IN_TURN", "MANIPULATION")
+    [laser, aotf] = bleach.settings
+    assert (laser.part, aotf.part, aotf.transmission.number) == ("laser-488", "aotf-488", 0.5)
+    assert (text(bleach.duration), bleach.duration.known_by) == ("3.87 s", KnownBy.INFERRED)
+    assert bleach.duration.reason == "3 bleach frames of 1.29 s each, as set in LAS X"
+    # The same laser, and the same AOTF, imaged after it.
+    assert (data.kind, text(data.at)) == ("HOLD", "0 s")
+    [dimmed] = [s for s in data.settings if s.kind == "MODULATOR"]
+    assert (dimmed.part, dimmed.transmission.number) == ("aotf-488", 0.02)
+    path = how.recorded_with.light_path
+    assert [e.id for e in path.elements if e.kind in ("LASER", "MODULATOR")] == ["laser-488", "aotf-488"]
+    [edge] = [e for e in path.edges if e.source == "aotf-488"]
+    assert [role.value for role in edge.roles] == ["EXCITATION", "MANIPULATION"]
+
+
+def test_the_frames_before_a_bleaching_and_a_plan_that_is_not_clear_say_nothing_of_one():
+    assert frap(5).recording.kind == "HOLD"
+    assert frap(5, phases=((5, 1.29), (3, 1.29), (5, 2))).recording.kind == "HOLD"
+    assert frap(60, phases=((5, 1.29), (3, 1.29), (60, 2), (30, 10))).recording.kind == "HOLD"
+
+
+def test_a_line_took_what_las_x_wrote_only_where_that_fits_the_speed():
+    def every(how):
+        [lines] = [loop for loop in find(how.recording, "LOOP") if loop.over and loop.over[0].axis == "y"]
+        return text(lines.every)
+
+    assert every(frap(5)) == "2.5 ms"
+    assert every(frap(5, averaged=2)) is None

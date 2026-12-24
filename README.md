@@ -57,8 +57,11 @@ The order of the blocks is the order LAS X scanned in, from its `SequentialMode`
 - **Averages** of lines and frames are loops the data does not show, and say whether their turns
   were averaged (`MEAN`) or added up (`SUM`), as those of a laser's pulses are. An image calculated
   from the photons says neither.
-- **Lasers** carry their intensity and, where the file has it, their power. A tunable laser's
-  wavelength is a setting, a fixed line's belongs to the laser.
+- **Lasers** carry what they gave themselves: their share of full power, and watts where they
+  measure them (two-photon, STED and Raman lasers). What dimmed a line is a part of its own behind
+  it, an AOTF or an EOM, with how much it let through. A tunable laser's wavelength is a setting,
+  a fixed line's belongs to the laser. A Raman laser tuned from step to step has the power it was
+  measured to give at each (`LaserValues`).
   How often a white light laser pulsed is worked out from its pulse picker's ratio, and so marked
   `INFERRED`, with that as the reason; a rate the file states is not.
   A pulsed STED laser keeps its `STEDDelayTimeOffset` under that name: the file does not say from
@@ -66,6 +69,12 @@ The order of the blocks is the order LAS X scanned in, from its `SequentialMode`
 - **Detectors** carry gain and offset, and whether they counted photons or integrated. One with a time gate reads once per laser pulse, from
   when the gate opened for as long as it was open. A non-descanned detector (RLD, DIVE) takes
   the light straight off the objective, a transmitted one (TLD) sits behind the sample.
+- **Filters.** The wheels that keep the lasers out of the detectors (`Notch FW`, `Polarization FW`)
+  stand behind the pinhole, with what each had in the beam. A vortex plate shapes the STED beam it
+  was in. Other wheels and sliders are left out: LAS X does not say where they stand.
+- **Bleaching.** The images after the bleaching of a FRAP experiment begin with it: which lasers,
+  how much of them, and for how long. Where in the picture is not said here: that is a region of
+  the dataset.
 - **Autofocus** is a routine before the data, with where it found the focus. That is not taken for
   where the stage was: the file does not say that it stayed there. Only a search that ran is
   there (`AutoFocusTracking`), never one that was only set up (`Autofocus-config`).
@@ -75,9 +84,14 @@ The order of the blocks is the order LAS X scanned in, from its `SequentialMode`
   images LAS X calculated from it are converted, with the recording of the image it was taken
   with, a read per laser pulse, and the dead time and time resolution of the detector. A phasor
   plot gets none: it is no picture of the sample.
+- **Deconvolved images** are datasets derived from the image LAS X calculated them from, where that
+  is in the file. How it was recorded, and where it is, they have from that one.
+- **Line times** are only taken where `LineTime` fits the scan speed; in some files it does not.
 
-A camera image goes filter cube → objective → sample → objective → cube → camera
-(`leica_widefield.py`). Cubes that changed between the channels stand in one turret.
+A camera image goes LEDs → filter cube → objective → sample → objective → cube → filter wheel →
+camera (`leica_widefield.py`), as far as the file names them. Cubes and filters that changed between
+the channels stand in one turret or wheel. A THUNDER's exposures have no unit; its frame stamps
+only fit seconds, so they are marked `INFERRED`.
 
 `leica_instruments.py` identifies the microscope, from `HardwareSetting@SystemTypeName` or,
 on a LAS AF file, its `SystemType` scanner record. A camera setting definition always means
