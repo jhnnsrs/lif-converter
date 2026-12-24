@@ -498,10 +498,11 @@ def only(axis: str, index: int) -> SliceInput:
 
 
 def listed(
-    values: np.ndarray, axes: Sequence[str], *, within: float = 0.0
+    values: np.ndarray, axes: Sequence[str], *, within: float = 0.0, unit: str = "s"
 ) -> Value:
-    """Measured times in seconds over these axes: one, where they are all the same `within`
-    this much, else a list over the axes they change along. None when that is too long."""
+    """Measured times (or whatever `unit` says) over these axes: one, where they are all the
+    same `within` this much, else a list over the axes they change along. None when that is
+    too long."""
     values = np.asarray(values, dtype=float)
     axes = list(axes)
     if not np.isfinite(values).any():
@@ -514,7 +515,7 @@ def listed(
             values = np.median(values, axis=along)
             axes.remove(axis)
     if not axes:
-        return constant(f"{round(float(values), 7):.10g} s", KnownBy.MEASURED)
+        return constant(f"{round(float(values), 7):.10g} {unit}", KnownBy.MEASURED)
     if values.size > MAX_LISTED:
         return None
     return ListValueInput(
@@ -522,12 +523,14 @@ def listed(
         numbers=tuple(
             None if np.isnan(value) else round(float(value), 7) for value in values.flat
         ),
-        unit="s",
+        unit=unit,
         known_by=KnownBy.MEASURED,
     )
 
 
-def steady(turns: np.ndarray, axes: Sequence[str], *, tolerance: float = 0.05) -> Value:
+def steady(
+    turns: np.ndarray, axes: Sequence[str], *, tolerance: float = 0.05, unit: str = "s"
+) -> Value:
     """When each position of these axes began within its turn, where every turn (the first
     dimension) kept the same pace, to `tolerance` of a usual step. None where they did not.
     """
@@ -536,7 +539,7 @@ def steady(turns: np.ndarray, axes: Sequence[str], *, tolerance: float = 0.05) -
         return None
     if np.ptp(turns, axis=0).max() > tolerance * float(np.median(gaps)):
         return None
-    return listed(np.median(turns, axis=0), axes)
+    return listed(np.median(turns, axis=0), axes, unit=unit)
 
 
 def timed(
