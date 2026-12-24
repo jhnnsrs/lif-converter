@@ -175,78 +175,6 @@ class FakeLifImage:
         self.tilescan = tilescan
 
 
-class StampedImage:
-    """What `acquisition_window` reads of a LIF image: its dimensions and frame stamps."""
-
-    def __init__(self, sizes, stamps):
-        self.dims = tuple(sizes)
-        self.sizes = dict(sizes)
-        self.timestamps = None if stamps is None else np.array(stamps, dtype="datetime64[ms]")
-
-
-def stamp(second):
-    return np.datetime64("2026-03-19T17:00:00") + np.timedelta64(second, "s")
-
-
-def utc(second):
-    import datetime
-
-    return datetime.datetime(2026, 3, 19, 17, 0, second, tzinfo=datetime.UTC)
-
-
-def test_an_images_window_runs_from_its_first_frame_to_its_last():
-    window = M.acquisition_window(StampedImage({"C": 3, "Y": 8, "X": 8}, [stamp(5), stamp(1), stamp(3)]), None)
-    assert (window.start, window.end) == (utc(1), utc(5))
-    assert window.start.utcoffset() is not None, "a FILETIME is UTC, and says so"
-
-
-def test_an_unstamped_image_states_no_window():
-    assert M.acquisition_window(StampedImage({"Y": 8, "X": 8}, None), None) is None
-    assert M.acquisition_window(StampedImage({"Y": 8, "X": 8}, []), None) is None
-
-
-def test_a_tile_states_its_own_frames():
-    # M outermost, two channels per tile: frames in the image's dimension order.
-    image = StampedImage({"M": 3, "C": 2, "Y": 8, "X": 8}, [stamp(s) for s in (0, 1, 10, 11, 20, 21)])
-    window = M.acquisition_window(image, 1)
-    assert (window.start, window.end) == (utc(10), utc(11))
-
-
-def test_a_tile_states_nothing_when_its_frames_cannot_be_told_apart():
-    image = StampedImage({"M": 3, "C": 2, "Y": 8, "X": 8}, [stamp(0), stamp(1)])
-    assert M.acquisition_window(image, 1) is None
-
-
-def windows(per_t):
-    return [(index, (w.start, w.end)) for index, w in per_t]
-
-
-def test_each_timepoint_spans_its_own_frames():
-    image = StampedImage({"T": 3, "C": 2, "Y": 8, "X": 8}, [stamp(s) for s in (0, 1, 10, 12, 20, 21)])
-    whole, per_t = M.frame_windows(image, None)
-    assert (whole.start, whole.end) == (utc(0), utc(21))
-    assert windows(per_t) == [(0, (utc(0), utc(1))), (1, (utc(10), utc(12))), (2, (utc(20), utc(21)))]
-
-
-def test_a_tiles_timepoints_are_its_own():
-    image = StampedImage({"M": 2, "T": 2, "Y": 8, "X": 8}, [stamp(s) for s in (0, 1, 10, 11)])
-    whole, per_t = M.frame_windows(image, 1)
-    assert (whole.start, whole.end) == (utc(10), utc(11))
-    assert windows(per_t) == [(0, (utc(10), utc(10))), (1, (utc(11), utc(11)))]
-
-
-def test_no_time_axis_states_no_timepoints():
-    assert M.frame_windows(StampedImage({"C": 2, "Y": 8, "X": 8}, [stamp(0), stamp(1)]), None)[1] == []
-    assert M.frame_windows(StampedImage({"T": 1, "C": 2, "Y": 8, "X": 8}, [stamp(0), stamp(1)]), None)[1] == []
-
-
-def test_frames_that_cannot_be_told_apart_state_no_timepoints():
-    whole, per_t = M.frame_windows(StampedImage({"T": 3, "C": 2, "Y": 8, "X": 8}, [stamp(0), stamp(5)]), None)
-    assert (whole.start, whole.end) == (utc(0), utc(5)), "the whole is still every stamp there is"
-    assert per_t == []
-    assert M.frame_windows(StampedImage({"M": 3, "T": 2, "Y": 8, "X": 8}, [stamp(0)]), 1) == (None, [])
-
-
 def test_stage_centre_reads_tile_scan_info_in_micrometers():
     image = FakeLifImage(FakeTileScan([(0.08, 0.04), (0.081, 0.04)]))
     centre = M.stage_centre(image, 1, None)
@@ -760,11 +688,11 @@ def test_the_image_anchor_carries_no_channel_label(monkeypatch):
     """The image's name is the dataset's; as a label it read as a channel called "Series002"."""
     from types import SimpleNamespace
 
-    monkeypatch.setattr(M, "image_record", lambda *args: "{}")
-    monkeypatch.setattr(M, "series_optikit", lambda *args: None)
+    monkeypatch.setattr(M, "image_record", lambda *args, **notes: "{}")
     file = SimpleNamespace(name="x.lif", id="3")
     image = SimpleNamespace(path="Series002", uuid=None, xml_element=None, name="Series002")
-    anchor = M.image_anchor(file, image, None, None, {}, None, None, None)
+    nothing = M.LeicaAcquisition(M.GENERIC, None, None, None)
+    anchor = M.image_anchor(file, image, None, nothing, None, None)
     assert anchor.axis_anchors == ()
     assert anchor.label is None
 

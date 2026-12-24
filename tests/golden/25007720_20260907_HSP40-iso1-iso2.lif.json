@@ -992,7 +992,7 @@
    "channels": [
     {
      "name": "User/mTagBFP2 N7",
-     "emission_nm": 547.5,
+     "emission_nm": 412.5,
      "excitation_nm": 405.0,
      "exposure_ms": null,
      "pinhole_um": 218.051194539
@@ -1244,7 +1244,7 @@
    "channels": [
     {
      "name": "User/mTagBFP2 N7",
-     "emission_nm": 547.5,
+     "emission_nm": 412.5,
      "excitation_nm": 405.0,
      "exposure_ms": null,
      "pinhole_um": 100.764505119

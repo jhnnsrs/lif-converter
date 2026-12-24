@@ -8,13 +8,10 @@ can only confirm that reading; the checks that matter for those are the ones at 
 that a layout they do not expect degrades rather than fails.
 """
 
-from types import SimpleNamespace
 import xml.etree.ElementTree as ET
 
-import numpy as np
 import pytest
 
-import app as A
 import leica_instruments as I
 import leica_metadata as L
 
@@ -117,7 +114,7 @@ def stellaris():
 
 def path_of(element: ET.Element, index: int = 0):
     acquisition, channels = I.read_acquisition(element), I.read_channels(element)
-    return acquisition, channels[index], acquisition.channel_microscope(channels[index]).light_path
+    return acquisition, channels[index], acquisition.lights(channels)[index].path
 
 
 def by_id(path, element_id):
@@ -140,42 +137,26 @@ def role(path, source: str) -> list[str]:
 
 
 @pytest.mark.parametrize(
-    "name, key, variant",
+    "name, key",
     [
-        ("STELLARIS 5", "leica.stellaris", "5"),
-        ("Stellaris 8 STED", "leica.stellaris", "8 STED"),
-        ("TCS SP8 X", "leica.tcs-sp8", "X"),
-        ("TCS-SP8", "leica.tcs-sp8", None),
-        ("TCS SP8 STED 3X", "leica.tcs-sp8", "STED 3X"),
-        ("tcs sp5 II", "leica.tcs-sp5", "II"),
-        ("THUNDER Imager Live Cell", "leica.widefield", "Imager Live Cell"),
-        ("DMi8", "leica.widefield", None),
-        ("TCS SPE", "leica.confocal", None),
-        (None, "leica.confocal", None),
+        ("STELLARIS 5", "leica.stellaris"),
+        ("Stellaris 8 STED", "leica.stellaris"),
+        ("TCS SP8 X", "leica.tcs-sp8"),
+        ("TCS-SP8", "leica.tcs-sp8"),
+        ("tcs sp5 II", "leica.tcs-sp5"),
+        ("THUNDER Imager Live Cell", "leica.widefield"),
+        ("DMi8", "leica.widefield"),
+        ("TCS SPE", "leica.confocal"),
+        (None, "leica.confocal"),
     ],
 )
-def test_the_family_is_read_from_the_system_name(name, key, variant):
-    system = L.LeicaSystem(None, name, "Confocal", None, None)
-    instrument = I.identify(system)
-    assert instrument.key == key
-    assert instrument.variant(system) == variant
+def test_the_family_is_read_from_the_system_name(name, key):
+    assert I.identify(L.LeicaSystem(None, name, "Confocal", None, None)).key == key
 
 
 def test_a_camera_definition_is_widefield_whatever_its_name():
     system = L.LeicaSystem(None, "STELLARIS 5", "Confocal", None, None, camera=True)
     assert I.identify(system).key == "leica.widefield"
-
-
-def test_the_system_is_the_model_and_the_stand_is_the_stand(stellaris):
-    acquisition = I.read_acquisition(stellaris)
-    assert acquisition.instrument.key == "leica.stellaris"
-    [microscope, *_] = acquisition.devices()
-    values = {s.name: s.text or s.number or s.flag for s in microscope.settings}
-    assert values["model"] == "STELLARIS 5"
-    assert values["stand"] == "DMI8-CS"
-    assert values["instrument-model"] == "leica.stellaris"
-    assert values["system-type"] == 13.0
-    assert values["inverted"] is True
 
 
 # --- point scanners --------------------------------------------------------------------
@@ -186,7 +167,7 @@ SP8 = 'SystemTypeName="TCS SP8 X" DataSourceTypeName="Confocal"'
 def test_the_uv_diode_goes_around_the_aobs_the_white_light_through_it(stellaris):
     _, only, path = path_of(stellaris)
     assert [line.aobs_intensity for line in only.lines] == [None, 100.0, 100.0]
-    back = ["stage", "objective", "scanner", "aobs", "pinhole", "detection-band", "detector"]
+    back = ["stage", "objective", "scanner", "aobs", "pinhole", "hyd-s-1-band", "hyd-s-1"]
     assert way(path, "laser-405")[:4] == ["laser-405", "scanner", "objective", "stage"]
     assert way(path, "laser-485")[:3] == ["laser-485", "aobs", "scanner"]
     assert way(path, "stage") == back
@@ -196,7 +177,7 @@ def test_the_uv_diode_goes_around_the_aobs_the_white_light_through_it(stellaris)
     assert names == {
         ("UNIT", "8200000630"), ("PRODUCT", "STELLARIS 5"), ("SCHEMATIC", "leica.stellaris"),
     }
-    assert [i.value for i in by_id(path, "detector").identifiers] == ["1L001"]
+    assert [i.value for i in by_id(path, "hyd-s-1").identifiers] == ["1L001"]
 
 
 def test_a_non_descanned_detector_takes_the_light_off_the_objective():
@@ -209,7 +190,7 @@ def test_a_non_descanned_detector_takes_the_light_off_the_objective():
         'SystemTypeName="TCS SP8 DIVE"',
     )
     _, _, path = path_of(element)
-    assert way(path, "stage") == ["stage", "objective", "detector"]
+    assert way(path, "stage") == ["stage", "objective", "hyd-rld-1"]
 
 
 # --- SP5 (LAS AF records) ------------------------------------------------------------
@@ -320,16 +301,14 @@ def test_a_widefield_channel_is_a_camera_behind_a_cube():
     # A stand with a camera is no one design.
     assert [i.scope.value for i in path.identifiers] == ["PRODUCT"]
 
-    devices = {d.label: d for d in acquisition.devices()}
-    clearing = {s.name: s.text for s in devices["camera"].settings}
-    assert clearing["computational-clearing-ComputationalClearing"] == "ICC"
 
-
-def test_an_image_that_names_nothing_gets_no_identity():
+def test_an_image_that_names_nothing_has_only_a_stage():
     element = ET.fromstring('<Element Name="snap"><Data><Image /></Data></Element>')
     acquisition = I.read_acquisition(element)
     assert acquisition.instrument is I.GENERIC
-    assert acquisition.devices() == []
+    light = acquisition.image_light()
+    assert [e.id for e in light.path.elements] == ["stage"]
+    assert not light.path.identifiers
 
 
 # --- degrading -------------------------------------------------------------------------
@@ -361,9 +340,7 @@ def test_an_unexpected_layout_degrades_instead_of_failing(hardware, attrs):
     element = image(channel() + channel(), hardware, attrs)
     acquisition = I.read_acquisition(element)
     assert isinstance(acquisition.instrument, I.LeicaInstrument)
-    acquisition.devices()
-    for each in I.read_channels(element):
-        acquisition.channel_microscope(each)
+    acquisition.lights(I.read_channels(element))
 
 
 def test_a_reader_that_raises_costs_the_detectors_not_the_image(monkeypatch, sp5):
@@ -375,19 +352,3 @@ def test_a_reader_that_raises_costs_the_detectors_not_the_image(monkeypatch, sp5
     channels = I.read_channels(sp5)
     assert len(channels) == 2 and channels[0].detector is None
     assert I.read_acquisition(sp5).widefield is None
-
-
-# --- the app ------------------------------------------------------------------------
-
-
-def test_the_run_names_the_system_and_its_software(stellaris):
-    fake_image = SimpleNamespace(
-        tilescan=None, timestamps=None, sizes={}, path="img", name="img", uuid="u",
-        dtype=np.dtype("uint8"),
-    )
-    state = A.series_optikit(
-        SimpleNamespace(name="f.lif", id=1), fake_image, None, I.read_acquisition(stellaris), {}, None, None
-    )
-    by_label = {d.label: {s.name: s.text for s in d.settings} for d in state.devices}
-    assert by_label["acquisition"]["software"] == "LAS X 4.9.0.30221"
-    assert by_label["microscope"]["model"] == "STELLARIS 5"

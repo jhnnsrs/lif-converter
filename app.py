@@ -36,7 +36,6 @@ micrometer. Such a dataset is staged in its own pixel grid instead.
 from __future__ import annotations
 
 import dataclasses
-import datetime
 import logging
 import math
 import os
@@ -53,21 +52,9 @@ from typing import Annotated, Any
 import numpy as np
 import xarray as xr
 from arkitekt import App, DescriptorOperator, Requires, Task, run
-from leica_instruments import GENERIC, LeicaAcquisition, read_acquisition, read_channels
-from leica_metadata import (
-    LUT_RGB,
-    LeicaChannel,
-    LeicaDimension,
-    LeicaScan,
-    dimensions,
-    image_record,
-    nm,
-)
-from light_path import image_path, lifetime_channels
 from mikro import Mikro, build_pyramid, canonical, scales_from, space_3d
 from mikro.api.schema import (
     AcquisitionMetadataInput,
-    AcquisitionWindowInput,
     ArrayDataset,
     AxisAnchorInput,
     AxisType,
@@ -76,14 +63,11 @@ from mikro.api.schema import (
     CoordinateAnchorInput,
     File,
     LabelInput,
-    LightPathInput,
-    OptikitStateInput,
     PlacementValidity,
     PreferredView,
     ProjectionMode,
     Scene,
     SourceFileInput,
-    StageStateInput,
     ValueHistogramInput,
     ValueRelation,
 )
@@ -97,7 +81,17 @@ from mikro.inputs.render import (
 )
 from mikro.pyramid import axes_for
 
-from converter_metadata import device, devices, setting, text
+from leica_instruments import GENERIC, LeicaAcquisition, read_acquisition, read_channels
+from leica_metadata import (
+    LUT_RGB,
+    LeicaChannel,
+    LeicaDimension,
+    LeicaScan,
+    dimensions,
+    image_record,
+)
+from leica_recording import recorded
+from light_path import lifetime_channels
 from logos import declare_logos, logo_of
 
 logger = logging.getLogger(__name__)
@@ -636,174 +630,6 @@ def merged_partners(footprints: Sequence[Footprint | None]) -> dict[int, int]:
 # ---------------------------------------------------------------------------
 
 
-def frame_windows(
-    image: Any, tile: int | None
-) -> tuple[AcquisitionWindowInput | None, list[tuple[int, AcquisitionWindowInput]]]:
-    """When this image, or this tile of it, was acquired: as a whole, and per timepoint.
-
-    LAS X stamps every frame (every plane but Y/X/S) with a FILETIME, so UTC, in the
-    image's dimension order. The whole runs from the first frame to the last. A timepoint
-    spans its own frames — every plane and channel taken at it — and is only told apart
-    when there is exactly one stamp per frame; so is a tile, along M, which otherwise
-    states nothing rather than claim the whole scan's time. Timepoints are only stated
-    for a T longer than one, keyed by their index along it.
-    """
-    stamps = image.timestamps
-    if stamps is None or not len(stamps):
-        return None, []
-    stamps = np.asarray(stamps)
-    frame_dims = [str(d) for d in image.dims if str(d) not in ("Y", "X", "S")]
-    sizes = [int(image.sizes[d]) for d in frame_dims]
-    grid = stamps.reshape(sizes) if len(stamps) == math.prod(sizes) else None
-    if tile is not None:
-        if grid is None or "M" not in frame_dims:
-            return None, []
-        grid = np.moveaxis(grid, frame_dims.index("M"), 0)[tile]
-        frame_dims = [d for d in frame_dims if d != "M"]
-
-    whole = span(grid if grid is not None else stamps)
-    per_t: list[tuple[int, AcquisitionWindowInput]] = []
-    if grid is not None and "T" in frame_dims and grid.shape[frame_dims.index("T")] > 1:
-        for index, frames in enumerate(np.moveaxis(grid, frame_dims.index("T"), 0)):
-            window = span(frames)
-            if window is not None:
-                per_t.append((index, window))
-    return whole, per_t
-
-
-def acquisition_window(image: Any, tile: int | None) -> AcquisitionWindowInput | None:
-    """When this image, or this tile of it, was acquired: its first and last frame."""
-    return frame_windows(image, tile)[0]
-
-
-def span(stamps: np.ndarray) -> AcquisitionWindowInput | None:
-    """The first and last of these stamps, ignoring the missing ones; None when none is left."""
-    stamps = np.asarray(stamps).ravel()
-    stamps = stamps[~np.isnat(stamps)]
-    if not stamps.size:
-        return None
-    return AcquisitionWindowInput(start=utc(stamps.min()), end=utc(stamps.max()))
-
-
-def utc(stamp: np.datetime64) -> datetime.datetime:
-    """A LIF time stamp as an aware datetime: FILETIMEs are UTC."""
-    return stamp.astype("datetime64[us]").item().replace(tzinfo=datetime.UTC)
-
-
-def stage_position(
-    leica_dims: Mapping[str, LeicaDimension], centre: StageCentre | None
-) -> StageStateInput | None:
-    """Where the stage was, as far as the file says: the focus is recorded even where the
-    stage is not (`recorded_stage_xy`), and x and y then stay unstated rather than 0."""
-    z = leica_dims.get("Z")
-    z_um = f"{z.origin * 1e6:.12g} um" if z is not None and z.unit == "m" else None
-    if centre is not None:
-        return StageStateInput(x=f"{centre.x:.12g} um", y=f"{centre.y:.12g} um", z=z_um)
-    return StageStateInput(z=z_um) if z_um is not None else None
-
-
-def series_optikit(
-    file: File,
-    image: Any,
-    tile: int | None,
-    acquisition: LeicaAcquisition,
-    leica_dims: Mapping[str, LeicaDimension],
-    centre: StageCentre | None,
-    scale_note: str | None,
-    path: LightPathInput | None = None,
-) -> OptikitStateInput | None:
-    """The hardware state of the whole image (or tile): what the instrument is, and how the
-    run was set. ``path`` only where no channel has a light path of its own."""
-    scan = acquisition.scan
-    system = acquisition.system
-
-    info = image.tilescan
-    field = info.tiles[tile] if info is not None and tile is not None and tile < len(info) else None
-    timestamps = image.timestamps
-    t = leica_dims.get("T")
-
-    state_devices = devices(
-        *acquisition.devices(),
-        # The run itself. The only home the source file's identity has, so `source-file`
-        # and `source-file-id` are load-bearing rather than decorative.
-        device(
-            "acquisition",
-            "software",
-            setting("software", string=(system.software if system else None) or "LAS X"),
-            setting("source-file", string=file.name),
-            setting("source-file-id", string=str(file.id)),
-            setting("image-path", string=text(image.path)),
-            setting("image-name", string=text(image.name)),
-            setting("unique-id", string=text(image.uuid)),
-            setting("tile-index", number=float(tile) if tile is not None else None),
-            setting(
-                "tile-count",
-                number=float(image.sizes["M"]) if "M" in image.sizes else None,
-            ),
-            setting(
-                "field-x", number=float(field["field_x"]) if field is not None else None
-            ),
-            setting(
-                "field-y", number=float(field["field_y"]) if field is not None else None
-            ),
-            setting(
-                "acquisition-start",
-                string=str(timestamps[0]) if timestamps is not None and len(timestamps) else None,
-            ),
-            setting("pixel-type", string=str(image.dtype)),
-            *(
-                setting(f"size-{label.lower()}", number=float(dim.count))
-                for label, dim in leica_dims.items()
-            ),
-            *(
-                setting(f"spacing-{label.lower()}", quantity=f"{dim.spacing_um:.12g} um")
-                for label, dim in leica_dims.items()
-                if label in "XYZ" and dim.spacing_um is not None
-            ),
-            setting(
-                "time-increment",
-                quantity=f"{abs(t.length) / (t.count - 1):.12g} s"
-                if t is not None and t.unit == "s" and t.count > 1 and t.length
-                else None,
-            ),
-            # A spectral axis is an index to mikro: these say what each step was taken at.
-            *(
-                setting(f"{scan_name}-scan-{end}", quantity=nm(meters * 1e9))
-                for label, scan_name in (("λ", "emission"), ("Λ", "excitation"))
-                if (dim := leica_dims.get(label)) is not None and dim.unit == "m" and dim.count > 1
-                for end, meters in (("start", dim.origin), ("step", dim.length / (dim.count - 1)))
-            ),
-            # Says out loud what the registration had to assume. There is no way to
-            # express "unknown" through a BY_DIMENSION edge.
-            setting("scale-note", string=scale_note),
-        ),
-        device(
-            "stage",
-            "stage",
-            setting("position-source", string=centre.source if centre else None),
-            setting(
-                "flip-x",
-                flag=centre.flip_x if centre else (scan.flip_x if scan else None),
-            ),
-            setting(
-                "flip-y",
-                flag=centre.flip_y if centre else (scan.flip_y if scan else None),
-            ),
-            setting(
-                "swap-xy",
-                flag=centre.swap_xy if centre else (scan.swap_xy if scan else None),
-            ),
-            setting("scanner-flip-x", flag=scan.flip_x if scan else None),
-            setting("scanner-flip-y", flag=scan.flip_y if scan else None),
-            setting("scanner-swap-xy", flag=scan.swap_xy if scan else None),
-        ),
-    )
-
-    if path is None and not state_devices:
-        return None
-    return OptikitStateInput(light_path=path, devices=state_devices)
-
-
 def channel_label(channel: LeicaChannel | None, index: int, implicit_rgb: bool) -> str:
     if implicit_rgb:
         return (
@@ -1003,30 +829,26 @@ def lifetime_of(
     return None
 
 
-def channel_anchors(
-    specs: Sequence[ChannelSpec],
-    acquisition: LeicaAcquisition,
-    position: StageStateInput | None = None,
-    lifetime: Lifetime | None = None,
-) -> list[CoordinateAnchorInput]:
-    """One anchor per channel: its contrast window, its identity, and its microscope state,
-    with what its light went through."""
-    measured = lifetime.channels if lifetime and len(lifetime.channels) == len(specs) else None
+def channel_anchors(specs: Sequence[ChannelSpec]) -> list[CoordinateAnchorInput]:
+    """One anchor per channel: its contrast window and its identity."""
     return [
         CoordinateAnchorInput(
             axis_anchors=(AxisAnchorInput(axis="c", value=spec.index),),
             value_histogram=spec.histogram,
             label=LabelInput(label=spec.label),
-            microscope=(
-                lifetime.acquisition.channel_microscope(
-                    spec.leica, position, measured=measured[n]
-                )
-                if lifetime and measured
-                else acquisition.channel_microscope(spec.leica, position)
-            ),
         )
-        for n, spec in enumerate(specs)
+        for spec in specs
     ]
+
+
+def channels_recorded(
+    specs: Sequence[ChannelSpec], acquisition: LeicaAcquisition, lifetime: Lifetime | None
+) -> tuple[LeicaAcquisition, list[LeicaChannel | None]]:
+    """What each channel came through: its own, or, for an image calculated from photons,
+    what those did."""
+    if lifetime and len(lifetime.channels) == len(specs):
+        return lifetime.acquisition, list(lifetime.channels)
+    return acquisition, [spec.leica for spec in specs]
 
 
 def channel_lens(dataset: Any, index: int) -> Any:
@@ -1476,23 +1298,19 @@ def image_anchor(
     file: File,
     image: Any,
     tile: int | None,
-    acquisition: Any,
-    leica_dims: Mapping[str, LeicaDimension],
+    acquisition: LeicaAcquisition,
     centre: StageCentre | None,
     scale_note: str | None,
-    whole_window: Any,
-    path: LightPathInput | None = None,
 ) -> CoordinateAnchorInput:
-    """What the file says of the whole image (or tile), on the anchor that pins no axis.
+    """What the file says of the whole image (or tile), on the anchor that pins no axis:
+    Leica's own XML record, and what this converter had to assume of it.
 
-    No axis pinned, so it holds along all of the image: Leica's XML record, the stand and
-    scanner state, the stage, when it was acquired. **No label.** A channel label names a
-    channel and goes on that channel's anchor (`channel_anchors`); the image's name is the
-    dataset's name, and stated here it would read as a channel called "Series002".
+    **No label.** A channel label names a channel and goes on that channel's anchor
+    (`channel_anchors`); the image's name is the dataset's name, and stated here it would
+    read as a channel called "Series002".
     """
     return CoordinateAnchorInput(
         axis_anchors=(),
-        acquisition_window=whole_window,
         acquisition_metadata=AcquisitionMetadataInput(
             format="leica-lif",
             metadata_string=image_record(
@@ -1502,10 +1320,10 @@ def image_anchor(
                 image.uuid,
                 tile,
                 image.xml_element,
+                software=acquisition.system.software if acquisition.system else None,
+                scale_note=scale_note,
+                position_source=centre.source if centre else None,
             ),
-        ),
-        microscope=series_optikit(
-            file, image, tile, acquisition, leica_dims, centre, scale_note, path
         ),
     )
 
@@ -1524,7 +1342,7 @@ def convert_tile(
     method: str,
     scratch: str,
     preview_side: int | None = None,
-    stamped_by: Any | None = None,
+    merge_of: Any | None = None,
     lifetime: Lifetime | None = None,
 ) -> Converted:
     """Upload one tile of an image (or the whole image), and place it if the file says
@@ -1537,8 +1355,8 @@ def convert_tile(
 
     With a `preview_side`, also renders its `Preview` at most that many pixels on a side.
     `lifetime` is what recorded the photons it was calculated from (`lifetime_of`).
-    `stamped_by` is the image whose frames say when this one was acquired: the scan, for
-    its merged image, which LAS X stamps with the first tile's frames alone.
+    `merge_of` is the scan whose tiles were stitched into this image: LAS X stamps a merged
+    image with the first tile's frames alone.
     """
     array, extra_types, packed_samples = tile_array(whole, tile)
     scan = acquisition.scan
@@ -1566,21 +1384,22 @@ def convert_tile(
 
     scale, scale_note = voxel_scale(leica_dims, dims)
     centre = stage_centre(image, tile, scan)
-    # A merged image is stamped with its first tile's frames: its scan's whole window is
-    # the true one, and its timepoints are not the scan's.
-    if stamped_by is not None:
-        whole_window, timepoint_windows = acquisition_window(stamped_by, None), []
-    else:
-        whole_window, timepoint_windows = frame_windows(image, tile)
-    if "t" not in dims:
-        timepoint_windows = []
     specs = channel_specs(data, pyramid, leica, packed_samples, is_volume)
 
     name = f"{file.name} - {image.path}" + (f" (tile {tile})" if tile is not None else "")
 
-    position = stage_position(leica_dims, centre)
-    per_channel = channel_anchors(specs, acquisition, position, lifetime)
-    lit = any(anchor.microscope and anchor.microscope.light_path for anchor in per_channel)
+    made_by, made = channels_recorded(specs, acquisition, lifetime)
+    how = recorded(
+        dims,
+        image,
+        tile,
+        made_by,
+        made,
+        leica_dims,
+        (centre.x, centre.y) if centre else None,
+        merge_of=merge_of,
+        packed=packed_samples,
+    )
 
     dataset = mikro.create_array_dataset(
         data=pyramid[0],
@@ -1590,27 +1409,13 @@ def convert_tile(
             data, types=dict.fromkeys(extra_types, "INDEX"), long_names=AXIS_LONG_NAMES
         ),
         anchors=[
-            image_anchor(
-                file,
-                image,
-                tile,
-                acquisition,
-                leica_dims,
-                centre,
-                scale_note,
-                whole_window,
-                None if lit else image_path(acquisition.scan, position),
-            ),
-            *per_channel,
-            # When each timepoint was taken: intervals a nominal increment cannot state.
-            *(
-                CoordinateAnchorInput(
-                    axis_anchors=(AxisAnchorInput(axis="t", value=index),),
-                    acquisition_window=window,
-                )
-                for index, window in timepoint_windows
-            ),
+            image_anchor(file, image, tile, acquisition, centre, scale_note),
+            *channel_anchors(specs),
         ],
+        recorded_with=how.recorded_with,
+        recording=how.recording,
+        started_at=how.started_at,
+        stated=how.stated,
         # The link back to the bytes these arrays were read out of. The identifier is
         # Leica's own UniqueID of the image, plus the tile — what survives a reader that
         # lists images in another order.

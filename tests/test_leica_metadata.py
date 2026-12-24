@@ -261,7 +261,7 @@ def test_the_scan(dp):
     assert scan.objective_name == "HC PL APO CS2    63x/1.30 GLYC"
     assert (scan.magnification, scan.numerical_aperture) == (63.0, 1.3)
     assert scan.immersion_kind == L.ObjectiveImmersion.GLYCEROL
-    assert scan.line_accumulation == 2.0
+    assert scan.averages.line_accumulation == 2.0
     assert (scan.flip_x, scan.flip_y, scan.swap_xy) == (False, True, True)
     assert scan.stage_x_m == pytest.approx(0.06612836946257)
 

@@ -16,46 +16,59 @@ with [liffile](https://pypi.org/project/liffile/):
   a scratch Zarr. Only pyramid level 1 (¼ of the base, ⅛ for a z-stack) is persisted,
   next to the download, so that the coarser levels do not each re-read the base.
 - **Leica's own metadata.** The image's XML element goes on the image anchor verbatim,
-  as its acquisition metadata (`format: "leica-lif"`). Each channel anchor gets its dye,
-  its LUT, its sequential setting and its [light path](#light-paths).
-  The image anchor pins no axis, so it holds over the whole image. It carries the stand,
-  the scan settings no element of a light path holds, and the acquisition window, which runs from the first frame's time stamp to the last
-  (UTC). A tile gets its own frames' window, and a merged image gets its scan's window, since
-  LAS X stamps the merged image with the first tile's frames only. A time series also
-  states each timepoint's own window on its `{t: i}` anchor, so irregular intervals
-  survive. mikro derives the dataset's `acquisitionStart`/`acquisitionEnd` from these
-  windows. `leica_metadata.py` documents where in the XML each of these lives.
+  as its acquisition metadata (`format: "leica-lif"`), and each channel anchor gets its dye.
+  What the microscope was and did is the dataset's [recording](#recordings).
+  `leica_metadata.py` documents where in the XML each fact lives.
 - **Leica-derived display.** Each channel is drawn in its LAS X LUT colour and opens on
   the LAS X display window where one was saved, as a fraction of the recorded bit depth.
   Only otherwise does it fall back to p1/p99 of what the layer shows.
 - **Tuned pyramids.** `levels=0` (the default) halves until the coarsest level is
   ≤ 512 px. That gives one level for a 512 px field and six for an 11k stitched image.
 
-## Light paths
+## Recordings
 
-Each channel states what its light went through (`light_path.py`): the laser lines that
-fired, the beam splitter, the scanner, the objective, the sample on the stage, and back to
-the pinhole, the detection band and the detector. Every hop says what the light is there
-for: excitation, depletion, emission or illumination.
+A dataset says once what it was recorded with and how, over all its axes:
 
-- **Only what the file states is there.** A lamp LAS X does not name is left out. What every
-  instrument of a design has inside belongs to that design's part in mikro, which the path
-  names by its identifiers.
-- **Lasers** carry their intensity and, where the file has them, power and repetition rate.
-  A STED line has the role depletion. A tunable laser's wavelength is a setting, a fixed
-  line's belongs to the laser.
-- **Detectors** carry gain, offset and, where time gating was on, the gate. A non-descanned
-  detector (RLD, DIVE) takes the light straight off the objective, a transmitted one (TLD)
-  sits behind the sample.
-- **The pinhole in Airy units** is stated beside the path, with the wavelength it was
-  calculated for.
+- **`recordedWith`** is the light path of all channels as one (`light_path.py`): the laser
+  lines that fired, the beam splitter, the scanner, the objective, the sample on the stage,
+  and back to the pinhole, the detection band and the detector. Every hop says what the light
+  is there for: excitation, depletion, emission or illumination.
+- **`recording`** is what was done, as blocks in blocks (`leica_recording.py`): loops over the
+  frames, lines and pixels, what was held meanwhile, and which detector read which channel.
+- **`startedAt`** is the first frame's time stamp (UTC); every other frame's is a `starts` of
+  its loop, in seconds from there. A tile has its own frames' times. A merged image starts
+  when its scan did, and was recorded in a loop over the tiles.
+
+The order of the blocks is the order LAS X scanned in, from its `SequentialMode`:
+
+| Setting changed | Blocks, from the outside in |
+|---|---|
+| between lines | frames, lines, settings in turn, pixels, detectors together |
+| between frames | frames, settings in turn, lines, pixels, detectors together |
+| between stacks | time, settings in turn, planes, lines, pixels, detectors together |
+| a camera | frames, channels in turn, one read of the whole picture |
+
+- **Only what the file states is there.** A lamp LAS X does not name is left out, and so is
+  the way back to a detector it does not link to the channel. What every instrument of a
+  design has inside belongs to that design's part in mikro, which the path names by its
+  identifiers.
+- **Said once.** What every setting had alike is held around all of them, with where the stage
+  was. What only one of them had is held around that one.
+- **Averages** of lines and frames are loops the data does not show.
+- **Lasers** carry their intensity and, where the file has it, their power. A tunable laser's
+  wavelength is a setting, a fixed line's belongs to the laser.
+- **Detectors** carry gain and offset. One with a time gate reads once per laser pulse, from
+  when the gate opened for as long as it was open. A non-descanned detector (RLD, DIVE) takes
+  the light straight off the objective, a transmitted one (TLD) sits behind the sample.
+- **Spectra.** An emission scan moves the detector's band, an excitation scan the laser it
+  names. Where the file does not say which part moved, the wavelength is only what it claims.
 - **Lifetime images.** A raw TCSPC recording cannot be decompressed, so it is skipped. The
-  images LAS X calculated from it are converted, with the light path of the image the
-  recording was taken with and the repetition rate, dead time and time resolution of the
-  recording. A phasor plot gets none: it is no picture of the sample.
+  images LAS X calculated from it are converted, with the recording of the image it was taken
+  with, a read per laser pulse, and the dead time and time resolution of the detector. A phasor
+  plot gets none: it is no picture of the sample.
 
 A camera image goes filter cube → objective → sample → objective → cube → camera
-(`leica_widefield.py`).
+(`leica_widefield.py`). Cubes that changed between the channels stand in one turret.
 
 `leica_instruments.py` identifies the microscope, from `HardwareSetting@SystemTypeName` or,
 on a LAS AF file, its `SystemType` scanner record. A camera setting definition always means
@@ -70,7 +83,7 @@ widefield.
 | `leica.confocal` | anything else |
 
 The path's identifiers are the system's serial number, its product name and, for the first
-three, the model. The same facts are settings of the image anchor's `microscope` device.
+three, the model.
 
 Names are matched loosely, and only `STELLARIS 5` has been checked against real files. The
 SP5-legacy names come from Bio-Formats' reader, and the modern widefield names are

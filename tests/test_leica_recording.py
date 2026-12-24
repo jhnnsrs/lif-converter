@@ -1,0 +1,219 @@
+"""How the recording of an image is put together: what LAS X's own headers say of the order of
+things (`tests/data/README.md`), and when each frame was taken."""
+
+import datetime
+
+import numpy as np
+import pytest
+
+from leica_instruments import GENERIC, LeicaAcquisition, read_acquisition, read_channels
+from leica_metadata import dimensions
+from leica_recording import frames_of, recorded
+
+
+class Stamped:
+    """What `frames_of` reads of a LIF image: its dimensions and frame stamps."""
+
+    def __init__(self, sizes, stamps):
+        self.dims = tuple(sizes)
+        self.sizes = dict(sizes)
+        self.timestamps = (
+            None
+            if stamps is None
+            else np.datetime64("2026-03-19T17:00:00", "ms") + 1000 * np.array(stamps, dtype="timedelta64[ms]")
+        )
+
+
+PLANE = {"Y": 8, "X": 8}
+
+
+def utc(second):
+    return datetime.datetime(2026, 3, 19, 17, 0, second, tzinfo=datetime.UTC)
+
+
+def text(value):
+    if value is None:
+        return None
+    if value.kind == "LIST":
+        return [round(number, 3) for number in value.numbers]
+    if value.kind == "LINEAR":
+        return f"{value.axis}: {value.start.to_pint_string()} + {value.step.to_pint_string()}"
+    return value.quantity.to_pint_string() if value.quantity is not None else value.text
+
+
+def outline(block, depth=0):
+    """A recording, a line per block."""
+    if block.kind == "LOOP":
+        what = ",".join(cut.axis for cut in block.over) if block.over else f"{block.name} x{block.times}"
+    elif block.kind == "HOLD":
+        what = " ".join(setting.part for setting in block.settings)
+    elif block.kind == "READ":
+        what = f"{block.part} -> {[cut.start for cut in block.into or ()]}"
+    else:
+        what = ""
+    order = f" {block.how.value}" if getattr(block, "how", None) else ""
+    lines = [f"{'  ' * depth}{block.kind}{what and f' {what}'}{order}"]
+    for inner in getattr(block, "do", None) or ():
+        lines += outline(inner, depth + 1)
+    return lines
+
+
+def find(block, kind):
+    if block.kind == kind:
+        yield block
+    for inner in getattr(block, "do", None) or ():
+        yield from find(inner, kind)
+
+
+def of(image, channels=None, **more):
+    acquisition = read_acquisition(image.xml_element)
+    dims = [d.lower() if d in "TCZYX" else d for d in image.dims]
+    return recorded(
+        dims if "c" in dims else ["c", *dims],
+        image,
+        None,
+        acquisition,
+        channels or read_channels(image.xml_element),
+        dimensions(image.xml_element),
+        (1.0, 2.0),
+        **more,
+    )
+
+
+# --- when ---------------------------------------------------------------------------------
+
+
+def test_it_starts_with_its_first_frame_and_says_that_it_is_utc():
+    frames = frames_of(Stamped({"C": 3, **PLANE}, [5, 1, 3]), None)
+    assert frames.started_at == utc(1)
+    assert frames.starts.tolist() == [4, 0, 2]
+
+
+@pytest.mark.parametrize("stamps", [None, []])
+def test_an_unstamped_image_has_no_start(stamps):
+    assert frames_of(Stamped(PLANE, stamps), None).started_at is None
+
+
+def test_a_tile_has_its_own_frames():
+    image = Stamped({"M": 3, "T": 2, "C": 2, **PLANE}, [0, 1, 4, 5, 10, 11, 14, 15, 20, 21, 24, 25])
+    frames = frames_of(image, 1)
+    assert (frames.axes, frames.started_at) == (("t",), utc(10))
+    assert frames.starts.tolist() == [[0, 1], [4, 5]]
+
+
+def test_frames_that_cannot_be_told_apart_have_no_times_of_their_own():
+    image = Stamped({"T": 3, "C": 2, **PLANE}, [0, 5])
+    assert (frames_of(image, None).started_at, frames_of(image, None).starts) == (utc(0), None)
+    assert frames_of(Stamped({"M": 3, **PLANE}, [0]), 1).started_at is None
+
+
+def test_a_scan_changed_between_stacks_is_stamped_in_the_order_it_was_taken():
+    image = Stamped({"Z": 3, "C": 2, **PLANE}, [0, 1, 2, 10, 11, 12])
+    assert frames_of(image, None, stacks_in_turn=True).starts.tolist() == [[0, 10], [1, 11], [2, 12]]
+
+
+def test_an_image_that_says_nothing_only_has_its_start():
+    nothing = LeicaAcquisition(GENERIC, None, None, None)
+    how = recorded(["c", "y", "x"], Stamped(PLANE, [3]), None, nothing, [None], {}, None)
+    assert (how.recorded_with, how.recording, how.started_at) == (None, None, utc(3))
+
+
+# --- the order of things --------------------------------------------------------------------
+
+
+def test_settings_changed_between_lines_are_in_every_line(opened):
+    [image, *_] = opened("13752242")
+    assert outline(of(image).recording) == [
+        "HOLD scanner stage pinhole",
+        "  LOOP y IN_TURN",
+        "    HOLD laser-488",
+        "      LOOP line average x2",
+        "        LOOP x TOGETHER",
+        "          READ hyd-smd-2 -> [0]",
+        "          READ hyd-5 -> [1]",
+        "          READ pmt-trans -> [2]",
+        "    HOLD laser-590",
+        "      LOOP line average x2",
+        "        LOOP x",
+        "          READ hyd-smd-4 -> [3]",
+    ]
+
+
+def test_settings_changed_between_frames_each_have_their_own_lines_and_averages(opened):
+    [image, *_] = opened("18851060")
+    how = of(image).recording
+    [_, _, first, *rest] = outline(how)
+    assert outline(how)[1] == "  BLOCK IN_TURN"
+    assert first == "    HOLD laser-405 pmt-1-band"
+    assert rest[:3] == ["      LOOP y", "        LOOP x", "          READ pmt-1 -> [0]"]
+    # The first was not accumulated, the others three times each.
+    assert "\n".join(rest).count("line accumulation x3") == 3
+    assert [text(step.at) for step in how.do[0].do] == ["0 s", "6.625 s", "11.722 s", "16.914 s"]
+    assert how.do[0].do[1].at.known_by.value == "MEASURED"
+
+
+def test_settings_changed_between_stacks_each_go_through_the_stack(opened):
+    image = next(i for i in opened("6348568") if "Z" in i.dims)
+    tree = outline(of(image).recording)
+    assert tree[:4] == [
+        "HOLD scanner stage",
+        "  BLOCK IN_TURN",
+        "    HOLD laser-488 pinhole hyd-smd-3-band",
+        "      LOOP z",
+    ]
+    assert tree.count("      LOOP z") == 3
+
+
+def test_a_gated_detector_reads_once_per_pulse(opened):
+    [image, *_] = opened("6348568")
+    how = of(image).recording
+    [_, sted, _] = find(how, "READ")
+    assert (text(sted.at), text(sted.duration)) == ("900 ps", "4.7 ns")
+    pixels = [loop for loop in find(how, "LOOP") if loop.over and loop.over[0].axis == "x"]
+    assert {text(loop.every) for loop in pixels} == {"781.25 ns"}
+    # The depletion laser is only held where it shone.
+    lasers = [[s.part for s in step.settings if s.kind == "LASER"] for step in how.do[0].do]
+    assert lasers == [["laser-488"], ["laser-580", "laser-775"], ["laser-640", "laser-775"]]
+
+
+def test_a_stack_says_where_and_when_each_plane_was(opened):
+    image = next(i for i in opened("25007720") if "Z" in i.dims)
+    how = of(image).recording
+    [stage] = [s for s in how.settings if s.kind == "STAGE"]
+    assert text(stage.z) == "z: -195.7247 um + 5.00011333333 um".replace("um", "μm")
+    [planes] = how.do
+    assert (planes.over[0].axis, text(planes.starts)[:2]) == ("z", [0, 3.614])
+
+
+def test_a_spectrum_moves_the_band_of_its_detector(opened):
+    image = next(i for i in opened("25007720") if "λ" in i.dims)
+    [band] = [s for s in of(image).recording.settings if s.kind == "FILTER"]
+    assert (text(band.band_min), text(band.band_max)) == ("λ: 410 nm + 5 nm", "λ: 415 nm + 5 nm")
+
+
+def test_a_spectrum_of_a_laser_that_is_not_named_is_what_the_file_claims(opened):
+    image = next(i for i in opened("18692967") if "Λ" in i.dims)
+    how = of(image)
+    assert [(claim.name, claim.value.axis) for claim in how.stated] == [("Excitation wavelength", "Λ")]
+
+
+def test_a_camera_takes_one_channel_after_the_other_through_its_cubes(opened):
+    [image, *_] = opened("7225975")
+    how = of(image)
+    [cubes] = [e for e in how.recorded_with.light_path.elements if e.kind == "CHANGER"]
+    assert [slot.name for slot in cubes.slots] == ["DAP", "GFP", "TXR", "Y5"]
+    reads = list(find(how.recording, "READ"))
+    assert {read.gives for read in reads} == {("y", "x")}
+    changed = [text(s.slot) for hold in find(how.recording, "HOLD") for s in hold.settings if s.kind == "CHANGER"]
+    assert changed == ["DAP", "GFP", "TXR", "Y5"]
+    assert [(claim.name, text(claim.value)) for claim in how.stated] == [("Emission wavelength", [550, 525, 624, 700])]
+
+
+def test_a_merged_image_was_recorded_tile_by_tile(opened):
+    [image, *_] = opened("13752242")
+    scan = Stamped({"M": 6, "C": 4, **PLANE}, range(24))
+    how = of(image, merge_of=scan)
+    assert how.started_at == utc(0)
+    assert outline(how.recording)[1] == "  LOOP tile x6"
+    # The stage was at each tile's place, not at the middle of them.
+    assert "stage" not in [s.part for s in how.recording.settings]

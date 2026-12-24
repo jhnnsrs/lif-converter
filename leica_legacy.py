@@ -32,6 +32,7 @@ from dataclasses import dataclass
 
 from leica_metadata import (
     LINE_OFF_PERCENT,
+    Averages,
     LaserLine,
     LeicaChannel,
     LeicaDetector,
@@ -159,10 +160,7 @@ def legacy_scan(image_el: ET.Element) -> LeicaScan | None:
         scan_direction=None,
         scan_mode=None,
         pixel_dwell_time_s=None,
-        line_average=None,
-        frame_average=None,
-        line_accumulation=None,
-        frame_accumulation=None,
+        averages=Averages(),
         bit_size=None,
         rotator_angle=None,
         z_mode=None,

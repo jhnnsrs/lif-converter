@@ -12,12 +12,6 @@ from collections.abc import Sequence
 from dataclasses import replace
 
 from mikro.api.schema import (
-    ApertureConfigInput,
-    ChannelSpectrumInput,
-    DetectorConfigInput,
-    DetectorGateInput,
-    FilterConfigInput,
-    LightPathInput,
     LightRole,
     ObjectiveImmersion,
     ObjectiveNominalInput,
@@ -33,16 +27,9 @@ from mikro.api.schema import (
     PathSampleInput,
     PathScannerInput,
     PathStageInput,
-    ScannerConfigInput,
-    SourceConfigInput,
     SourceNominalInput,
-    SpectrumInput,
-    StageConfigInput,
-    StageStateInput,
-    StatedPinholeInput,
 )
 
-from converter_metadata import PathBuilder, identifier, seconds, slug
 from leica_metadata import (
     CARS,
     LaserLine,
@@ -53,6 +40,7 @@ from leica_metadata import (
     um,
 )
 from leica_widefield import WidefieldChannel, WidefieldSetting
+from recorded import Light, PathBuilder, identifier, seconds, slug, word
 
 EXCITATION, DEPLETION, EMISSION, ILLUMINATION = (
     LightRole.EXCITATION,
@@ -62,36 +50,11 @@ EXCITATION, DEPLETION, EMISSION, ILLUMINATION = (
 )
 
 
-def spectrum(channel: LeicaChannel) -> ChannelSpectrumInput | None:
-    """What the channel excited and detected: the one line that excites, and the band."""
-    camera = channel.widefield
-    if isinstance(camera, WidefieldChannel):
-        exciting, emission, band = [camera.excitation_nm], camera.emission_nm, None
-    else:
-        band = channel.detector.band_nm if channel.detector else None
-        exciting = [line.wavelength_nm for line in channel.lines if not line.depletes]
-        emission = sum(band) / 2 if band else channel.emission_nm
-    excitation = exciting[0] if len(exciting) == 1 else None
-    if excitation is None and emission is None:
-        return None
-    return ChannelSpectrumInput(
-        excitation=nm(excitation),
-        emission=nm(emission),
-        detection=SpectrumInput(min=nm(band[0]), max=nm(band[1])) if band else None,
-    )
-
-
 # ---- What every path has ----
 
 
-def _stage(path: PathBuilder, position: StageStateInput | None) -> str:
-    return path.add(
-        PathStageInput(
-            id="stage",
-            config=StageConfigInput(position=position) if position else None,
-            holds=PathSampleInput(id="sample"),
-        )
-    )
+def _stage(path: PathBuilder) -> str:
+    return path.add(PathStageInput(id="stage", holds=PathSampleInput(id="sample")))
 
 
 def _objective(path: PathBuilder, scan: LeicaScan | None) -> str | None:
@@ -122,16 +85,14 @@ def _medium(scan: LeicaScan | None) -> str | None:
     return immersion.value.lower()
 
 
-def image_path(
-    scan: LeicaScan | None, position: StageStateInput | None
-) -> LightPathInput | None:
+def image_light(
+    scan: LeicaScan | None, identifiers: Sequence[PartIdentifierInput] = ()
+) -> Light:
     """What holds for the whole image, where no channel says more."""
     path = PathBuilder()
-    objective = _objective(path, scan)
-    if objective is None and position is None:
-        return None
-    path.way([_stage(path, position), objective], medium=_medium(scan))
-    return path.path()
+    _scanner(path, scan)
+    path.way([_stage(path), _objective(path, scan)], medium=_medium(scan))
+    return path.light(identifiers=identifiers)
 
 
 # ---- A point scanner ----
@@ -147,51 +108,44 @@ def _laser(path: PathBuilder, line: LaserLine) -> str:
             id=f"{name}.{again}" if again else name,
             label=line.laser_name or line.source,
             nominal=None if line.tunable else SourceNominalInput(wavelength=wavelength),
-            config=SourceConfigInput(
-                wavelength=wavelength if line.tunable else None,
-                power=f"{line.power_w:.9g} W" if line.power_w else None,
-                intensity=None
-                if intensity is None
-                else round(min(intensity / 100, 1), 6),
-                repetition_rate=f"{line.repetition_hz / 1e6:.9g} MHz"
-                if line.repetition_hz
-                else None,
-            ),
-        )
+        ),
+        wavelength=wavelength if line.tunable else None,
+        power=f"{line.power_w:.9g} W" if line.power_w else None,
+        intensity=None if intensity is None else round(min(intensity / 100, 1), 6),
     )
 
 
 def _scanner(path: PathBuilder, scan: LeicaScan | None) -> str | None:
     if scan is None:
         return None
-    averages = [n for n in (scan.line_average, scan.frame_average) if n is not None]
     direction = (scan.scan_direction or "").lower()
-    config = ScannerConfigInput(
-        zoom=scan.zoom or None,
-        dwell_time=seconds(scan.pixel_dwell_time_s),
-        averaging=int(averages[0] * averages[-1] if len(averages) > 1 else averages[0])
-        if averages
-        else None,
-        bidirectional={"unidirectional": False, "bidirectional": True}.get(direction),
-    )
-    if not config.model_dump(exclude_none=True):
-        return None
-    return path.add(
+    name = path.add(
         PathScannerInput(
-            id="scanner",
-            behaviour="leica/resonant" if scan.resonant else None,
-            config=config,
-        )
+            id="scanner", behaviour="leica/resonant" if scan.resonant else None
+        ),
+        zoom=scan.zoom or None,
+        bidirectional={"unidirectional": False, "bidirectional": True}.get(direction),
+        named={
+            "ScanSpeed": f"{scan.scan_speed:.9g} Hz" if scan.scan_speed else None,
+            "RotatorAngle": scan.rotator_angle or None,
+        },
     )
+    if not path.set[name]:  # a stand's setting that says nothing of a scan
+        path.elements.pop()
+        del path.set[name]
+        return None
+    return name
 
 
 def _splitter(
-    path: PathBuilder, channel: LeicaChannel
+    path: PathBuilder, channel: LeicaChannel, has_aobs: bool
 ) -> tuple[str | None, list[LaserLine]]:
     """The main beam splitter, and the lines it sends to the sample: an AOBS those it was
-    set for, a dichroic all."""
+    set for, a dichroic all. What comes back passes an AOBS whichever line it was."""
     notched = [line for line in channel.lines if line.aobs_intensity is not None]
-    if notched:
+    if notched or (
+        has_aobs and channel.detector and channel.detector.placement == "descanned"
+    ):
         return path.add(
             PathBeamSplitterInput(id="aobs", label="AOBS", behaviour="leica/aobs")
         ), notched
@@ -203,46 +157,44 @@ def _splitter(
 
 
 def _detector(path: PathBuilder, detector: LeicaDetector) -> str:
-    gate = detector.gate_s
     return path.add(
         PathDetectorInput(
-            id="detector",
+            id=slug(detector.name) or "detector",
             label=detector.name or None,
             behaviour=f"leica/{slug(detector.model)}" if detector.model else None,
             identifiers=tuple(identifier(PartScope.UNIT, detector.vendor_serial))
             or None,
-            config=DetectorConfigInput(
-                gain=detector.gain,
-                offset=detector.offset,
-                gate=DetectorGateInput(
-                    delay=seconds(gate[0]), width=seconds(gate[1] - gate[0])
-                )
-                if gate
-                else None,
-                dead_time=seconds(detector.dead_time_s),
-                time_resolution=seconds(detector.time_resolution_s),
-            ),
-        )
+        ),
+        gain=detector.gain,
+        offset=detector.offset,
+        dead_time=seconds(detector.dead_time_s),
+        time_resolution=seconds(detector.time_resolution_s),
+        named={"AcquisitionModeName": word(detector.mode)},
     )
 
 
-def confocal_path(
+def confocal_light(
     channel: LeicaChannel,
     scan: LeicaScan | None,
-    position: StageStateInput | None = None,
     identifiers: Sequence[PartIdentifierInput] = (),
-) -> LightPathInput | None:
+    *,
+    has_aobs: bool = False,
+) -> Light | None:
     """Lines → splitter → scanner → objective → sample, and back as far as the detector sits:
-    behind the pinhole, beside the objective, or on the sample's other side."""
+    behind the pinhole, beside the objective, or on the sample's other side. Where the file
+    names no detector, the way back is not known. ``has_aobs``: another channel was split by
+    one."""
     path = PathBuilder()
     detector = channel.detector
+    if detector is None and not channel.lines:
+        return None
     placement = detector.placement if detector else "descanned"
     medium = _medium(scan)
 
-    splitter, split = _splitter(path, channel)
+    splitter, split = _splitter(path, channel, has_aobs)
     scanner = _scanner(path, scan)
     objective = _objective(path, scan)
-    stage = _stage(path, position)
+    stage = _stage(path)
     for line in channel.lines:
         role = EXCITATION
         if line.depletes:
@@ -269,55 +221,50 @@ def confocal_path(
         if channel.pinhole_m:
             back.append(
                 path.add(
-                    PathPinholeInput(
-                        id="pinhole",
-                        config=ApertureConfigInput(diameter=um(channel.pinhole_m)),
-                    )
+                    PathPinholeInput(id="pinhole"),
+                    diameter=um(channel.pinhole_m),
+                    named=_airy(channel),
                 )
             )
+    reader = None
     if detector is not None:
+        reader = _detector(path, detector)
         if detector.band_nm:
             low, high = detector.band_nm
             back.append(
                 path.add(
-                    PathFilterInput(
-                        id="detection-band",
-                        config=FilterConfigInput(
-                            band=SpectrumInput(min=nm(low), max=nm(high))
-                        ),
-                    )
+                    PathFilterInput(id=f"{reader}-band"),
+                    band_min=nm(low),
+                    band_max=nm(high),
                 )
             )
-        back.append(_detector(path, detector))
-    role = None
-    if detector is not None:
+        back.append(reader)
         role = ILLUMINATION if placement == "transmitted" else EMISSION
-    path.way(back, role, medium=medium)
+        path.way(back, role, medium=medium)
 
-    if len(path.elements) == 1:
-        return None
-    stated = []
-    if channel.pinhole_m and channel.pinhole_airy and placement == "descanned":
-        stated.append(
-            StatedPinholeInput(
-                pinhole="pinhole",
-                airy=round(channel.pinhole_airy, 6),
-                wavelength=nm(channel.airy_wavelength_nm or None),
-            )
-        )
-    return path.path(identifiers, stated)
+    return path.light(reader, identifiers)
+
+
+def _airy(channel: LeicaChannel) -> dict[str, float | str | None]:
+    if not channel.pinhole_airy:
+        return {}
+    return {
+        "PinholeAiry": round(channel.pinhole_airy, 6),
+        "EmissionWavelengthForPinholeAiryCalculation": nm(
+            channel.airy_wavelength_nm or None
+        ),
+    }
 
 
 # ---- A camera ----
 
 
-def widefield_path(
+def widefield_light(
     channel: LeicaChannel,
     scan: LeicaScan | None,
     widefield: WidefieldSetting | None,
-    position: StageStateInput | None = None,
     identifiers: Sequence[PartIdentifierInput] = (),
-) -> LightPathInput | None:
+) -> Light | None:
     """Filter cube → objective → sample → objective → cube → camera. The file names no lamp."""
     path = PathBuilder()
     camera = (
@@ -336,16 +283,18 @@ def widefield_path(
     gain = camera.gain if camera else None
     if cube is None and objective is None and name is None and gain is None:
         return None
-    stage = _stage(path, position)
+    stage = _stage(path)
     binning = re.match(r"\s*(\d+)", (widefield.binning if widefield else None) or "")
     sensor = path.add(
-        PathCameraInput(
-            id="camera",
-            label=name,
-            config=DetectorConfigInput(
-                gain=gain, binning=int(binning[1]) if binning else None
-            ),
-        )
+        PathCameraInput(id="camera", label=name),
+        gain=gain,
+        binning=int(binning[1]) if binning else None,
+        # As written, where that does not say in what unit: with one it is the read's.
+        named={
+            "Exposure": word(camera.exposure)
+            if camera and not camera.exposure_time
+            else None
+        },
     )
     method = (camera.contrasting_method if camera else None) or ""
     role = None
@@ -355,7 +304,7 @@ def widefield_path(
     elif method:
         role = ILLUMINATION
     path.way([stage, objective, cube, sensor], role, medium=medium)
-    return path.path(identifiers)
+    return path.light(sensor, identifiers)
 
 
 # ---- A lifetime image ----
@@ -374,9 +323,11 @@ def lifetime_channels(
     if raw is None:
         return []
     return [
-        _lifetime_channel(raw, detector, channels, index)
-        for index, detector in enumerate(
-            raw.findall("./Sequence/SequenceItem/Detectors/Detectors")
+        replace(_lifetime_channel(raw, detector, channels, index), step=step)
+        for index, (step, detector) in enumerate(
+            (step, detector)
+            for step, item in enumerate(raw.findall("./Sequence/SequenceItem"))
+            for detector in item.findall("./Detectors/Detectors")
         )
     ]
 

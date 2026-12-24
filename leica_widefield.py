@@ -21,8 +21,8 @@ import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 
-from leica_metadata import attr_float, attr_text, scan_definition
 from leica_legacy import scanner_records
+from leica_metadata import attr_float, attr_text, scan_definition
 
 WFC_RECORD = re.compile(r"^WFC\s*(\d+)\s*(\w+)$")
 
@@ -38,6 +38,12 @@ class WidefieldChannel:
     # A wavelength LAS AF recorded without saying which side of the cube it is on.
     wavelength_nm: float | None = None
     name: str | None = None
+
+    @property
+    def exposure_time(self) -> str | None:
+        """The exposure as a duration, where the file gives its unit."""
+        match = re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*(us|ms|s)\s*", self.exposure or "")
+        return f"{match[1]} {match[2]}" if match else None
 
 
 @dataclass(frozen=True)

@@ -1168,14 +1168,14 @@
     {
      "name": "Channel 0",
      "emission_nm": null,
-     "excitation_nm": null,
+     "excitation_nm": 787.8519,
      "exposure_ms": null,
      "pinhole_um": null
     },
     {
      "name": "Channel 1",
      "emission_nm": null,
-     "excitation_nm": null,
+     "excitation_nm": 787.8519,
      "exposure_ms": null,
      "pinhole_um": null
     }

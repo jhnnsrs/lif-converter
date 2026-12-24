@@ -43,7 +43,7 @@ from dataclasses import dataclass
 
 from mikro.api.schema import ObjectiveImmersion
 
-from converter_metadata import device, devices, setting, text
+from recorded import text
 
 logger = logging.getLogger(__name__)
 
@@ -244,6 +244,46 @@ def sequential_definitions(image_el: ET.Element) -> list[ET.Element]:
     return [el for el in listing if _is_setting_definition(el)]
 
 
+#: `SequentialMode`: what the scan went through before it changed to the next setting.
+BETWEEN_LINES, BETWEEN_FRAMES, BETWEEN_STACKS = 0, 1, 2
+
+
+def sequential_mode(image_el: ET.Element) -> int | None:
+    """When a sequential scan changed its setting; None for a scan in one go."""
+    hardware = hardware_setting(image_el)
+    if hardware is None or len(sequential_definitions(image_el)) < 2:
+        return None
+    mode = attr_float(hardware.find("./LDM_Block_Sequential"), "SequentialMode")
+    return None if mode is None else int(mode)
+
+
+@dataclass(frozen=True)
+class Averages:
+    """How often each line and frame was scanned for the one that was kept."""
+
+    line: float | None = None
+    line_accumulation: float | None = None
+    frame: float | None = None
+    frame_accumulation: float | None = None
+
+
+def averages_of(setting_el: ET.Element | None, scan: Averages | None = None) -> Averages:
+    """A setting's averages; where it says none, the scan's."""
+    scan = scan or Averages()
+
+    def said(name: str, else_: float | None) -> float | None:
+        own = attr_float(setting_el, name)
+        return else_ if own is None else own
+
+    return Averages(
+        line=said("LineAverage", scan.line),
+        # Sic: LAS X writes the line one with an underscore.
+        line_accumulation=said("Line_Accumulation", scan.line_accumulation),
+        frame=said("FrameAverage", scan.frame),
+        frame_accumulation=said("FrameAccumulation", scan.frame_accumulation),
+    )
+
+
 @dataclass(frozen=True)
 class LeicaScan:
     """The scan-wide state, from the top setting definition."""
@@ -263,10 +303,7 @@ class LeicaScan:
     scan_direction: str | None
     scan_mode: str | None
     pixel_dwell_time_s: float | None
-    line_average: float | None
-    frame_average: float | None
-    line_accumulation: float | None
-    frame_accumulation: float | None
+    averages: Averages
     bit_size: float | None
     rotator_angle: float | None
     z_mode: str | None
@@ -336,11 +373,7 @@ def leica_scan(image_el: ET.Element) -> LeicaScan | None:
         scan_direction=attr_text(top, "ScanDirectionXName"),
         scan_mode=attr_text(top, "ScanMode"),
         pixel_dwell_time_s=attr_float(top, "PixelDwellTime"),
-        line_average=attr_float(top, "LineAverage"),
-        frame_average=attr_float(top, "FrameAverage"),
-        # Sic: LAS X writes the line one with an underscore.
-        line_accumulation=attr_float(top, "Line_Accumulation"),
-        frame_accumulation=attr_float(top, "FrameAccumulation"),
+        averages=averages_of(top),
         bit_size=attr_float(top, "BitSize"),
         rotator_angle=attr_float(top, "RotatorAngle"),
         z_mode=attr_text(top, "ZUseModeName"),
@@ -462,6 +495,9 @@ class LeicaChannel:
     airy_wavelength_nm: float | None = None
     # What the fluorophore emits at, where the file says so instead of a band.
     emission_nm: float | None = None
+    # Which of the sequential settings recorded it, where the file says.
+    step: int | None = None
+    averages: Averages | None = None
     # A camera channel's own settings (leica_widefield.WidefieldChannel), or None.
     widefield: object | None = None
 
@@ -762,61 +798,11 @@ def leica_channels(image_el: ET.Element) -> list[LeicaChannel]:
                 ),
                 window=window,
                 beam_splitter=_beam_splitter(step) if step is not None else None,
+                step=steps.index(step) if step is not None else None,
+                averages=averages_of(step, averages_of(scan)) if step is not None else None,
             )
         )
     return channels
-
-
-# ---------------------------------------------------------------------------
-# Device state
-# ---------------------------------------------------------------------------
-
-
-def scanner_device(scan: LeicaScan | None):
-    """What a scan set that no element of a light path holds."""
-    if scan is None:
-        return None
-    return device(
-        "scanner",
-        "scanner",
-        setting(
-            "type",
-            string=None if scan.resonant is None else ("resonant" if scan.resonant else "galvo"),
-        ),
-        setting("scan-mode", string=scan.scan_mode),
-        setting("scan-speed-hz", number=scan.scan_speed),
-        setting("line-average", number=scan.line_average),
-        setting("frame-average", number=scan.frame_average),
-        setting("line-accumulation", number=scan.line_accumulation),
-        setting("frame-accumulation", number=scan.frame_accumulation),
-        setting("bit-size", number=scan.bit_size),
-        setting("rotator-angle", number=scan.rotator_angle),
-        setting("z-mode", string=scan.z_mode),
-    )
-
-
-def channel_devices(channel: LeicaChannel) -> list:
-    """What was set for one channel that no element of a light path holds."""
-    detector, window = channel.detector, channel.window
-    return devices(
-        device(
-            f"channel-{channel.index}",
-            "channel",
-            setting("lut", string=channel.lut),
-            setting("bits", number=float(channel.bits) if channel.bits else None),
-            setting("dye", string=channel.dye),
-            setting("sequential-setting", string=channel.setting_name),
-            setting("display-black", number=window.black if window else None),
-            setting("display-white", number=window.white if window else None),
-            setting("display-gamma", number=window.gamma if window else None),
-        ),
-        device(
-            f"detector-{channel.index}",
-            "detector",
-            setting("acquisition-mode", string=detector.mode if detector else None),
-            setting("scan-type", string=detector.scan_type if detector else None),
-        ),
-    )
 
 
 # ---------------------------------------------------------------------------
@@ -842,9 +828,10 @@ def image_record(
     unique_id: str | None,
     tile: int | None,
     image_el: ET.Element,
+    **notes: str | None,
 ) -> str:
     """The image's XML element verbatim, as JSON: nothing LAS X recorded is lost to what
-    this converter happens to read."""
+    this converter happens to read. ``notes``: what the converter had to assume of it."""
     return json.dumps(
         {
             "source_file": file_name,
@@ -852,6 +839,7 @@ def image_record(
             "image_path": path,
             "unique_id": unique_id,
             "tile_index": tile,
+            **{name: note for name, note in notes.items() if note is not None},
             "xml": ET.tostring(own_element(image_el), encoding="unicode"),
         }
     )
