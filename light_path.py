@@ -12,6 +12,7 @@ from collections.abc import Sequence
 from dataclasses import replace
 
 from mikro.api.schema import (
+    ClaimKind,
     DetectorMode,
     LightRole,
     ObjectiveImmersion,
@@ -41,7 +42,7 @@ from leica_metadata import (
     um,
 )
 from leica_widefield import WidefieldChannel, WidefieldSetting
-from recorded import Light, PathBuilder, identifier, seconds, slug, word
+from recorded import Light, PathBuilder, claim, identifier, seconds, slug, word
 
 EXCITATION, DEPLETION, EMISSION, ILLUMINATION = (
     LightRole.EXCITATION,
@@ -234,7 +235,11 @@ def confocal_light(
                 path.add(
                     PathPinholeInput(id="pinhole"),
                     diameter=um(channel.pinhole_m),
-                    named=_airy(channel),
+                    **claim(
+                        ClaimKind.PINHOLE_AIRY,
+                        round(channel.pinhole_airy, 6) if channel.pinhole_airy else None,
+                        of=nm(channel.airy_wavelength_nm or None),
+                    ),
                 )
             )
     reader = None
@@ -254,17 +259,6 @@ def confocal_light(
         path.way(back, role, medium=medium)
 
     return path.light(reader, identifiers)
-
-
-def _airy(channel: LeicaChannel) -> dict[str, float | str | None]:
-    if not channel.pinhole_airy:
-        return {}
-    return {
-        "PinholeAiry": round(channel.pinhole_airy, 6),
-        "EmissionWavelengthForPinholeAiryCalculation": nm(
-            channel.airy_wavelength_nm or None
-        ),
-    }
 
 
 # ---- A camera ----

@@ -123,6 +123,15 @@ def test_an_image_that_says_nothing_only_has_its_start():
 # --- the order of things --------------------------------------------------------------------
 
 
+def test_a_pinhole_is_set_to_a_width_and_comes_to_airy_units(opened):
+    [image, *_] = opened("13752242")
+    held = of(image).recording
+    [pinhole] = [part for part in held.settings if part.kind == "PINHOLE"]
+    assert pinhole.diameter and not pinhole.named
+    [claim] = [claim for claim in held.stated if claim.part == pinhole.part]
+    assert (claim.kind.value, claim.value.number > 0) == ("PINHOLE_AIRY", True)
+
+
 def test_settings_changed_between_lines_are_in_every_line(opened):
     [image, *_] = opened("13752242")
     assert outline(of(image).recording) == [
