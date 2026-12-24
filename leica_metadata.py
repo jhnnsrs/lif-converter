@@ -457,6 +457,9 @@ class LaserLine:
     source_type: int | None = None
     repetition_hz: float | None = None
     power_w: float | None = None
+    # Of a pulsed depletion laser: what LAS X calls its STEDDelayTimeOffset, in seconds.
+    # It does not say what from, so it is no time at which the pulse came.
+    delay_offset_s: float | None = None
 
     @property
     def depletes(self) -> bool:
@@ -659,6 +662,8 @@ def _lines(setting_el: ET.Element) -> tuple[LaserLine, ...]:
             if wavelength and intensity is not None and intensity > LINE_OFF_PERCENT:
                 aobs = attr_float(line, "AOBSIntensityDev")
                 laser = _laser(setting_el, source, wavelength)
+                kind = _source_type(aotf)
+                pulsed = kind == STED and attr_flag(laser, "CanDoPulsing")
                 found.append(
                     LaserLine(
                         wavelength,
@@ -666,8 +671,9 @@ def _lines(setting_el: ET.Element) -> tuple[LaserLine, ...]:
                         source,
                         aobs_intensity=aobs if aobs is not None and aobs >= 0 else None,
                         laser_name=attr_text(laser, "LaserName"),
-                        source_type=_source_type(aotf),
+                        source_type=kind,
                         repetition_hz=_repetition(aotf, laser),
+                        delay_offset_s=attr_float(setting_el, "STEDDelayTimeOffset") if pulsed else None,
                     )
                 )
     if not any(line.depletes for line in found):

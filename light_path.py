@@ -114,6 +114,7 @@ def _laser(path: PathBuilder, line: LaserLine) -> str:
         wavelength=wavelength if line.tunable else None,
         power=f"{line.power_w:.9g} W" if line.power_w else None,
         intensity=None if intensity is None else round(min(intensity / 100, 1), 6),
+        named={"STEDDelayTimeOffset": seconds(line.delay_offset_s)},
     )
 
 

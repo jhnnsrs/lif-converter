@@ -185,6 +185,9 @@ def test_a_gated_detector_reads_once_per_pulse(opened):
     # The depletion laser is only held where it shone.
     lasers = [[s.part for s in step.settings if s.kind == "LASER"] for step in how.do[0].do]
     assert lasers == [["laser-488"], ["laser-580", "laser-775"], ["laser-640", "laser-775"]]
+    # Its delay as LAS X names it: no pulse is said to have come then.
+    [delay] = next(s.named for s in how.do[0].do[1].settings if s.part == "laser-775")
+    assert (delay.name, text(delay.value)) == ("STEDDelayTimeOffset", "300 ps")
 
 
 def test_a_stack_says_where_and_when_each_plane_was(opened):
