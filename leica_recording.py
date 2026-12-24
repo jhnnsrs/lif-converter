@@ -26,6 +26,7 @@ from mikro.api.schema import (
     ClaimInput,
     ClaimKind,
     Combination,
+    ConstantValueInput,
     KnownBy,
     LightPathInstrumentInput,
     LinearValueInput,
@@ -295,7 +296,7 @@ def _reads(
     pulse, or time each photon after it, do so once per pulse."""
     each: list[Block] = []
     pulsed: list[Block] = []
-    rates: list[float] = []
+    rates: list[tuple[float, str | None]] = []
     for n in step.channels:
         light, channel = lights[n], channels[n]
         detector = channel.detector if channel else None
@@ -314,17 +315,27 @@ def _reads(
         )
         (pulsed if counting else each).append(read)
         if counting and channel:
-            rates += [x.repetition_hz for x in channel.lines if x.repetition_hz]
+            rates += [
+                (x.repetition_hz, x.repetition_reason) for x in channel.lines if x.repetition_hz
+            ]
     if pulsed:
         # Lasers that fire together do so at one rate; a slower one is the odd pulse picked.
-        rate = max(rates, default=None)
+        # Of two that say the same, the one that states it.
+        rate, reason = max(rates, key=lambda one: (one[0], one[1] is None), default=(None, None))
+        every = None
+        if rate:
+            every = ConstantValueInput(
+                quantity=seconds(1 / rate),
+                known_by=KnownBy.INFERRED if reason else None,
+                reason=reason,
+            )
         each.append(
             repeated(
                 "pulse",
                 None,
                 pulsed,
                 TOGETHER,
-                every=constant(seconds(1 / rate)) if rate else None,
+                every=every,
                 combined=combined,
             )
         )

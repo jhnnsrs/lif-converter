@@ -391,7 +391,9 @@ def _lifetime_channel(
             time_resolution_s=number(raw, "ClockPeriod"),
         ),
         lines=tuple(
-            replace(line, repetition_hz=rate) if rate and not line.depletes else line
+            replace(line, repetition_hz=rate, repetition_reason=None)
+            if rate and not line.depletes
+            else line
             for line in channel.lines
         ),
     )

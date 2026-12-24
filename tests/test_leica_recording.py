@@ -3,12 +3,14 @@ things (`tests/data/README.md`), and when each frame was taken."""
 
 import datetime
 import xml.etree.ElementTree as ET
+from dataclasses import replace
 
 import numpy as np
 import pytest
+from mikro.api.schema import KnownBy
 
 from leica_instruments import GENERIC, LeicaAcquisition, read_acquisition, read_channels
-from leica_metadata import LeicaDimension, autofocus_runs, dimensions
+from leica_metadata import LeicaDimension, _repetition, autofocus_runs, dimensions
 from leica_recording import frames_of, recorded
 
 
@@ -188,6 +190,35 @@ def test_a_gated_detector_reads_once_per_pulse(opened):
     # Its delay as LAS X names it: no pulse is said to have come then.
     [delay] = next(s.named for s in how.do[0].do[1].settings if s.part == "laser-775")
     assert (delay.name, text(delay.value)) == ("STEDDelayTimeOffset", "300 ps")
+
+
+def test_a_pulse_rate_that_was_worked_out_says_from_what(opened):
+    laser = ET.fromstring('<Laser PulsePickerRatio="40" />')
+    assert _repetition(ET.fromstring("<Aotf />"), laser) == (
+        40e6,
+        "the laser's PulsePickerRatio of 40, read as MHz",
+    )
+    diode = ET.fromstring('<Aotf CanDoPulseFreq="1" PulsFreq="20000000" />')
+    assert _repetition(diode, laser) == (20e6, None)
+
+    [image, *_] = opened("6348568")
+
+    def rate(*lines):
+        channels = read_channels(image.xml_element)
+        pulsed = [
+            replace(line, repetition_hz=hertz, repetition_reason=reason)
+            for line, (hertz, reason) in zip(channels[1].lines, lines, strict=False)
+        ]
+        channels = [channels[0], replace(channels[1], lines=tuple(pulsed)), channels[2]]
+        [every] = [
+            loop.every
+            for loop in find(of(image, channels).recording, "LOOP")
+            if loop.name == "pulse" and loop.every
+        ]
+        return text(every), every.known_by, every.reason
+
+    assert rate((40e6, "why")) == ("25 ns", KnownBy.INFERRED, "why")
+    assert rate((40e6, "why"), (40e6, None)) == ("25 ns", None, None)
 
 
 def test_a_stack_says_where_and_when_each_plane_was(opened):

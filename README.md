@@ -59,6 +59,8 @@ The order of the blocks is the order LAS X scanned in, from its `SequentialMode`
   from the photons says neither.
 - **Lasers** carry their intensity and, where the file has it, their power. A tunable laser's
   wavelength is a setting, a fixed line's belongs to the laser.
+  How often a white light laser pulsed is worked out from its pulse picker's ratio, and so marked
+  `INFERRED`, with that as the reason; a rate the file states is not.
   A pulsed STED laser keeps its `STEDDelayTimeOffset` under that name: the file does not say from
   when it counts, nor how long a pulse lasts, so no time of a pulse is made of it.
 - **Detectors** carry gain and offset, and whether they counted photons or integrated. One with a time gate reads once per laser pulse, from

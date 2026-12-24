@@ -456,6 +456,8 @@ class LaserLine:
     laser_name: str | None = None
     source_type: int | None = None
     repetition_hz: float | None = None
+    # Why that is so, where the file states no rate but what it follows from.
+    repetition_reason: str | None = None
     power_w: float | None = None
     # Of a pulsed depletion laser: what LAS X calls its STEDDelayTimeOffset, in seconds.
     # It does not say what from, so it is no time at which the pulse came.
@@ -638,13 +640,16 @@ def _laser(setting_el: ET.Element, source: str | None, wavelength: float) -> ET.
     return next((laser for laser in lasers if attr_float(laser, "Wavelength") == wavelength), None)
 
 
-def _repetition(aotf: ET.Element, laser: ET.Element | None) -> float | None:
-    """How often the laser fires: a pulsed diode states it in Hz, a white light laser as
-    its pulse picker's ratio, in MHz (the FLIM header beside a 40 measures 39.01)."""
+def _repetition(aotf: ET.Element, laser: ET.Element | None) -> tuple[float | None, str | None]:
+    """How often the laser fires, and why where that is worked out: a pulsed diode states it in Hz,
+    a white light laser as its pulse picker's ratio, in MHz (the FLIM header beside a 40 measures
+    39.01)."""
     if attr_flag(aotf, "CanDoPulseFreq"):
-        return attr_float(aotf, "PulsFreq") or None
+        return attr_float(aotf, "PulsFreq") or None, None
     ratio = attr_float(laser, "PulsePickerRatio")
-    return ratio * 1e6 if ratio else None
+    if not ratio:
+        return None, None
+    return ratio * 1e6, f"the laser's PulsePickerRatio of {ratio:g}, read as MHz"
 
 
 def _source_type(element: ET.Element) -> int | None:
@@ -663,6 +668,7 @@ def _lines(setting_el: ET.Element) -> tuple[LaserLine, ...]:
                 aobs = attr_float(line, "AOBSIntensityDev")
                 laser = _laser(setting_el, source, wavelength)
                 kind = _source_type(aotf)
+                rate, reason = _repetition(aotf, laser)
                 pulsed = kind == STED and attr_flag(laser, "CanDoPulsing")
                 found.append(
                     LaserLine(
@@ -672,7 +678,8 @@ def _lines(setting_el: ET.Element) -> tuple[LaserLine, ...]:
                         aobs_intensity=aobs if aobs is not None and aobs >= 0 else None,
                         laser_name=attr_text(laser, "LaserName"),
                         source_type=kind,
-                        repetition_hz=_repetition(aotf, laser),
+                        repetition_hz=rate,
+                        repetition_reason=reason,
                         delay_offset_s=attr_float(setting_el, "STEDDelayTimeOffset") if pulsed else None,
                     )
                 )
