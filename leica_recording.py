@@ -30,9 +30,9 @@ from mikro.api.schema import (
     HoldInput,
     HoldRole,
     KnownBy,
-    LightPathInstrumentInput,
     LinearValueInput,
     ReadInput,
+    RecordedWithInput,
     RoutineInput,
     StageSettingsInput,
 )
@@ -66,7 +66,6 @@ from recorded import (
     combine,
     constant,
     grouped,
-    instrument,
     kinds_of,
     linear,
     listed,
@@ -89,7 +88,7 @@ logger = logging.getLogger(__name__)
 class Recorded:
     """What `create_array_dataset` takes of how a dataset came to be."""
 
-    recorded_with: LightPathInstrumentInput | None = None
+    recorded_with: RecordedWithInput | None = None
     recording: Block | None = None
     started_at: datetime.datetime | None = None
     stated: tuple[ClaimInput, ...] | None = None
@@ -417,7 +416,7 @@ def recorded(
         plain = acquisition.image_light()
         path, around_all = plain.path, merged([plain.set, around_all])
     stated = _claims(channels, scanned, acquisition)
-    if len(path.elements) == 1 and not (
+    if set(kinds_of(path)) == {"stage", "sample"} and not (
         around_all["stage"] or frames.axes or merge_of is not None or acquisition.autofocus
     ):
         return Recorded(started_at=frames.started_at, stated=stated)
@@ -512,7 +511,7 @@ def recorded(
         recording = _bleached(acquisition.bleach, bleaching, kinds, recording)
     if acquisition.autofocus is not None and "stage" in kinds:
         recording = _focused(acquisition.autofocus, recording, frames.started_at is not None)
-    return Recorded(instrument(path), recording, frames.started_at, stated)
+    return Recorded(path, recording, frames.started_at, stated)
 
 
 def _line_time(scan: LeicaScan | None, steps: int) -> float | None:

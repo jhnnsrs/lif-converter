@@ -167,10 +167,10 @@ SP8 = 'SystemTypeName="TCS SP8 X" DataSourceTypeName="Confocal"'
 def test_the_uv_diode_goes_around_the_aobs_the_white_light_through_it(stellaris):
     _, only, path = path_of(stellaris)
     assert [line.aobs_intensity for line in only.lines] == [None, 100.0, 100.0]
-    back = ["stage", "objective", "scanner", "aobs", "pinhole", "hyd-s-1-band", "hyd-s-1"]
-    assert way(path, "laser-405")[:5] == ["laser-405", "aotf-405", "scanner", "objective", "stage"]
+    back = ["sample", "objective", "scanner", "aobs", "pinhole", "hyd-s-1-band", "hyd-s-1"]
+    assert way(path, "laser-405")[:5] == ["laser-405", "aotf-405", "scanner", "objective", "sample"]
     assert way(path, "laser-485")[:4] == ["laser-485", "aotf-485", "aobs", "scanner"]
-    assert way(path, "stage") == back
+    assert way(path, "sample") == back
     # The diode is sold at its wavelength, the white light laser was tuned to it; what a
     # STELLARIS 5's can be tuned over no data sheet at hand says.
     assert by_id(path, "laser-405").nominal and not by_id(path, "laser-485").nominal
@@ -197,7 +197,7 @@ def test_a_non_descanned_detector_takes_the_light_off_the_objective():
         'SystemTypeName="TCS SP8 DIVE"',
     )
     _, _, path = path_of(element)
-    assert way(path, "stage") == ["stage", "objective", "hyd-rld-1"]
+    assert way(path, "sample") == ["sample", "objective", "hyd-rld-1"]
 
 
 # --- SP5 (LAS AF records) ------------------------------------------------------------
@@ -302,7 +302,7 @@ def test_a_widefield_channel_is_a_camera_behind_a_cube():
     )
     acquisition, _, path = path_of(element, 1)
     assert acquisition.instrument.key == "leica.widefield"
-    assert way(path, "stage") == ["stage", "objective", "filter-cube", "camera"]
+    assert way(path, "sample") == ["sample", "objective", "filter-cube", "camera"]
     assert role(path, "filter-cube") == ["EXCITATION", "EMISSION"]
     assert by_id(path, "camera").label == "DFC9000 GTC"
     # A stand with a camera is no one design.
@@ -314,7 +314,7 @@ def test_an_image_that_names_nothing_has_only_a_stage():
     acquisition = I.read_acquisition(element)
     assert acquisition.instrument is I.GENERIC
     light = acquisition.image_light()
-    assert [e.id for e in light.path.elements] == ["stage"]
+    assert [e.id for e in light.path.elements] == ["stage", "sample"]
     assert not light.path.identifiers
 
 

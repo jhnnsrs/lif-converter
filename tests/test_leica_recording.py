@@ -263,7 +263,7 @@ def test_a_spectrum_of_a_laser_that_is_not_named_is_what_the_file_claims(opened)
 def test_an_led_an_exposure_and_a_filter_wheel_are_each_channels_own(opened):
     [image, *_] = opened("18886230")
     how = of(image)
-    lamps = [e for e in how.recorded_with.light_path.elements if e.kind == "LAMP"]
+    lamps = [e for e in how.recorded_with.elements if e.kind == "LAMP"]
     assert [e.id for e in lamps] == ["led-390", "led-475", "led-555", "led-635"]
     lit = [s for hold in find(how.recording, "HOLD") for s in hold.settings if s.kind == "LAMP"]
     assert [(s.part, s.intensity.number) for s in lit] == [
@@ -272,8 +272,9 @@ def test_an_led_an_exposure_and_a_filter_wheel_are_each_channels_own(opened):
     reads = list(find(how.recording, "READ"))
     assert [text(read.duration) for read in reads] == ["70 ms", "200 ms", "150 ms", "250 ms"]
     assert reads[0].duration.known_by == KnownBy.INFERRED
-    [wheel] = [e for e in how.recorded_with.light_path.elements if e.kind == "CHANGER"]
-    bands = [slot.holds.nominal and slot.holds.nominal.bands[0] for slot in wheel.slots]
+    [wheel] = [e for e in how.recorded_with.elements if e.kind == "CHANGER"]
+    inside = {e.id: e.nominal for e in how.recorded_with.elements if e.kind == "FILTER"}
+    bands = [inside[slot.holds] and inside[slot.holds].bands[0] for slot in wheel.slots]
     assert [slot.name for slot in wheel.slots] == ["460/80", "535/70", "590/50", "642/80"]
     assert bands[0].min.to_pint_string() == "420 nm"
     assert bands[3] is None  # it would let its own LED through
@@ -282,7 +283,7 @@ def test_an_led_an_exposure_and_a_filter_wheel_are_each_channels_own(opened):
 def test_a_camera_takes_one_channel_after_the_other_through_its_cubes(opened):
     [image, *_] = opened("7225975")
     how = of(image)
-    [cubes] = [e for e in how.recorded_with.light_path.elements if e.kind == "CHANGER"]
+    [cubes] = [e for e in how.recorded_with.elements if e.kind == "CHANGER"]
     assert [slot.name for slot in cubes.slots] == ["DAP", "GFP", "TXR", "Y5"]
     reads = list(find(how.recording, "READ"))
     assert {read.gives for read in reads} == {("y", "x")}
@@ -391,7 +392,7 @@ def test_the_frames_after_a_bleaching_say_what_bleached():
     assert (data.kind, text(data.at)) == ("HOLD", "0 s")
     [dimmed] = [s for s in data.settings if s.kind == "MODULATOR"]
     assert (dimmed.part, dimmed.transmission.number) == ("aotf-488", 0.02)
-    path = how.recorded_with.light_path
+    path = how.recorded_with
     assert [e.id for e in path.elements if e.kind in ("LASER", "MODULATOR")] == ["laser-488", "aotf-488"]
     [edge] = [e for e in path.edges if e.source == "aotf-488"]
     assert [role.value for role in edge.roles] == ["EXCITATION", "MANIPULATION"]

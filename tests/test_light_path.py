@@ -89,7 +89,7 @@ def test_both_beams_of_a_raman_laser_excite(opened):
     assert beams(light) == {"795.8 nm": ["EXCITATION"], "1031.7 nm": ["EXCITATION"]}
     # It sits behind the sample.
     [last] = [e for e in light.path.edges if e.target == light.detector]
-    assert (last.source, [r.value for r in last.roles]) == ("stage", ["ILLUMINATION"])
+    assert (last.source, [r.value for r in last.roles]) == ("sample", ["ILLUMINATION"])
 
 
 def test_a_way_back_is_only_there_with_a_detector(opened):

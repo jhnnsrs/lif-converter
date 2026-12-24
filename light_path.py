@@ -17,31 +17,28 @@ from collections.abc import Sequence
 from dataclasses import replace
 
 from mikro.api.schema import (
+    BeamSplitterInput,
+    CameraInput,
     CameraNominalInput,
-    ChangerSlotInput,
     ClaimKind,
+    CustomInput,
+    DetectorInput,
     DetectorMode,
+    FilterInput,
     FilterNominalInput,
+    LampInput,
+    LaserInput,
     LightRole,
+    ModulatorInput,
     ObjectiveImmersion,
+    ObjectiveInput,
     ObjectiveNominalInput,
     PartIdentifierInput,
     PartScope,
-    PathBeamSplitterInput,
-    PathCameraInput,
-    PathChangerInput,
-    PathDetectorInput,
     PathElementSubkind,
-    PathFilterInput,
-    PathLampInput,
-    PathLaserInput,
-    PathModulatorInput,
-    PathObjectiveInput,
-    PathPhasePlateInput,
-    PathPinholeInput,
-    PathSampleInput,
-    PathScannerInput,
-    PathStageInput,
+    PhasePlateInput,
+    PinholeInput,
+    ScannerInput,
     SourceNominalInput,
     SpectrumInput,
 )
@@ -66,7 +63,6 @@ from recorded import (
     claim,
     identifier,
     seconds,
-    slot_of,
     slug,
     word,
 )
@@ -83,10 +79,6 @@ EXCITATION, DEPLETION, EMISSION, ILLUMINATION, MANIPULATION = (
 # ---- What every path has ----
 
 
-def _stage(path: PathBuilder) -> str:
-    return path.add(PathStageInput(id="stage", holds=PathSampleInput(id="sample")))
-
-
 def _objective(path: PathBuilder, scan: LeicaScan | None) -> str | None:
     if scan is None or not (
         scan.objective_name or scan.numerical_aperture or scan.magnification
@@ -94,7 +86,7 @@ def _objective(path: PathBuilder, scan: LeicaScan | None) -> str | None:
         return None
     immersion = scan.immersion_kind
     return path.add(
-        PathObjectiveInput(
+        ObjectiveInput(
             id="objective",
             label=scan.objective_name and " ".join(scan.objective_name.split()),
             identifiers=tuple(identifier(PartScope.PRODUCT, scan.objective_number))
@@ -128,7 +120,7 @@ def image_light(
     """What holds for the whole image, where no channel says more."""
     path = PathBuilder()
     _scanner(path, scan)
-    path.way([_stage(path), _objective(path, scan)], medium=_medium(scan))
+    path.way([path.sample(), _objective(path, scan)], medium=_medium(scan))
     return path.light(identifiers=identifiers)
 
 
@@ -159,7 +151,7 @@ def _laser(path: PathBuilder, line: LaserLine, system: str | None) -> list[str]:
     )
     beam = [
         path.add(
-            PathLaserInput(
+            LaserInput(
                 id=f"{name}{after}",
                 label=line.laser_name or line.source,
                 nominal=SourceNominalInput(**nominal) if nominal else None,
@@ -173,7 +165,7 @@ def _laser(path: PathBuilder, line: LaserLine, system: str | None) -> list[str]:
     if line.modulator and let_through is not None:
         beam.append(
             path.add(
-                PathModulatorInput(
+                ModulatorInput(
                     id=f"{line.modulator.lower()}-{line.wavelength_nm:.4g}{after}",
                     label=line.modulator,
                     subkind=_MODULATORS.get(line.modulator),
@@ -184,7 +176,7 @@ def _laser(path: PathBuilder, line: LaserLine, system: str | None) -> list[str]:
     if line.phase_plate:
         beam.append(
             path.add(
-                PathPhasePlateInput(id=f"phase-plate{after}", label=line.phase_plate)
+                PhasePlateInput(id=f"phase-plate{after}", label=line.phase_plate)
             )
         )
     return beam
@@ -195,7 +187,7 @@ def _scanner(path: PathBuilder, scan: LeicaScan | None) -> str | None:
         return None
     direction = (scan.scan_direction or "").lower()
     name = path.add(
-        PathScannerInput(
+        ScannerInput(
             id="scanner", behaviour="leica/resonant" if scan.resonant else None
         ),
         zoom=scan.zoom or None,
@@ -222,11 +214,11 @@ def _splitter(
         has_aobs and channel.detector and channel.detector.placement == "descanned"
     ):
         return path.add(
-            PathBeamSplitterInput(id="aobs", label="AOBS", behaviour="leica/aobs")
+            BeamSplitterInput(id="aobs", label="AOBS", behaviour="leica/aobs")
         ), notched
     if channel.beam_splitter:
         return path.add(
-            PathBeamSplitterInput(id="beam-splitter", label=channel.beam_splitter)
+            BeamSplitterInput(id="beam-splitter", label=channel.beam_splitter)
         ), [line for line in channel.lines if not line.depletes]
     return None, []
 
@@ -241,7 +233,7 @@ _MODES = {
 def _detector(path: PathBuilder, detector: LeicaDetector) -> str:
     mode = _MODES.get(slug(detector.mode or "").replace("-", ""))
     return path.add(
-        PathDetectorInput(
+        DetectorInput(
             id=slug(detector.name) or "detector",
             label=detector.name or None,
             behaviour=f"leica/{slug(detector.model)}" if detector.model else None,
@@ -260,14 +252,14 @@ def _detector(path: PathBuilder, detector: LeicaDetector) -> str:
 
 def _wheel(path: PathBuilder, wheel: str, name: str) -> str:
     """A filter wheel, and what it had in the beam."""
-    slot = slot_of(name, None, name)
-    if name == "Empty":
-        slot = ChangerSlotInput(name=name)
-    elif BLOCKING.search(name):
-        slot = slot_of(name, PathFilterInput(id=f"{slug(wheel)}-{slug(name)}", label=name))
-    return path.add(
-        PathChangerInput(id=slug(wheel), label=wheel, slots=(slot,)), slot=word(name)
-    )
+    held = None
+    if BLOCKING.search(name):
+        held = FilterInput(id=f"{slug(wheel)}-{slug(name)}", label=name)
+    elif name != "Empty":
+        held = CustomInput(
+            id=f"{slug(name) or 'slot'}-content", label=name, custom_kind="unknown"
+        )
+    return path.changer(slug(wheel), name, held, label=wheel)
 
 
 def confocal_light(
@@ -293,7 +285,7 @@ def confocal_light(
     splitter, split = _splitter(path, channel, has_aobs)
     scanner = _scanner(path, scan)
     objective = _objective(path, scan)
-    stage = _stage(path)
+    sample = path.sample()
     for line in channel.lines:
         role = EXCITATION if purpose is None else purpose
         if line.depletes:
@@ -306,13 +298,13 @@ def confocal_light(
                 splitter if line in split else None,
                 scanner,
                 objective,
-                stage,
+                sample,
             ],
             role,
             medium=medium,
         )
 
-    back: list[str | None] = [stage]
+    back: list[str | None] = [sample]
     if placement != "transmitted":
         back.append(objective)
     if placement == "descanned":
@@ -320,7 +312,7 @@ def confocal_light(
         if channel.pinhole_m:
             back.append(
                 path.add(
-                    PathPinholeInput(id="pinhole"),
+                    PinholeInput(id="pinhole"),
                     diameter=um(channel.pinhole_m),
                     **claim(
                         ClaimKind.PINHOLE_AIRY,
@@ -338,7 +330,7 @@ def confocal_light(
             low, high = detector.band_nm
             back.append(
                 path.add(
-                    PathFilterInput(id=f"{reader}-band"),
+                    FilterInput(id=f"{reader}-band"),
                     band_min=nm(low),
                     band_max=nm(high),
                 )
@@ -379,7 +371,7 @@ def bleaching_light(
 def _lamps(path: PathBuilder, camera: WidefieldChannel | None) -> list[str]:
     return [
         path.add(
-            PathLampInput(
+            LampInput(
                 id=f"led-{nanometers:.4g}",
                 label="LED",
                 nominal=SourceNominalInput(wavelength=nm(nanometers), lamp_type="led"),
@@ -413,7 +405,7 @@ def widefield_light(
     cube = None
     if camera is not None and camera.cube:
         cube = path.add(
-            PathFilterInput(
+            FilterInput(
                 id="filter-cube", label=camera.cube, behaviour="leica/filter-cube"
             )
         )
@@ -422,10 +414,10 @@ def widefield_light(
     gain = camera.gain if camera else None
     if cube is None and objective is None and name is None and gain is None:
         return None
-    stage = _stage(path)
+    sample = path.sample()
     binning = re.match(r"\s*(\d+)", (widefield.binning if widefield else None) or "")
     sensor = path.add(
-        PathCameraInput(id="camera", label=name, nominal=_sensor(widefield)),
+        CameraInput(id="camera", label=name, nominal=_sensor(widefield)),
         gain=gain,
         binning=int(binning[1]) if binning else None,
         # As written, where that does not say in what unit: with one it is the read's.
@@ -440,21 +432,21 @@ def widefield_light(
     if method.upper().startswith("FLUO"):
         role = EMISSION
         for lamp in _lamps(path, camera) or [None]:
-            path.way([lamp, cube, objective, stage], EXCITATION, medium=medium)
+            path.way([lamp, cube, objective, sample], EXCITATION, medium=medium)
     elif method:
         role = ILLUMINATION
     wheel = None
     if camera is not None and camera.emission_filter:
         band = camera.emission_band_nm
         wheel = path.add(
-            PathFilterInput(
+            FilterInput(
                 id="emission-filter",
                 label=camera.emission_filter,
                 nominal=band
                 and FilterNominalInput(bands=(SpectrumInput(min=nm(band[0]), max=nm(band[1])),)),
             )
         )
-    path.way([stage, objective, cube, wheel, sensor], role, medium=medium)
+    path.way([sample, objective, cube, wheel, sensor], role, medium=medium)
     return path.light(sensor, identifiers)
 
 
