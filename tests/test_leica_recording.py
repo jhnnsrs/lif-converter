@@ -2,12 +2,13 @@
 things (`tests/data/README.md`), and when each frame was taken."""
 
 import datetime
+import xml.etree.ElementTree as ET
 
 import numpy as np
 import pytest
 
 from leica_instruments import GENERIC, LeicaAcquisition, read_acquisition, read_channels
-from leica_metadata import dimensions
+from leica_metadata import LeicaDimension, autofocus_runs, dimensions
 from leica_recording import frames_of, recorded
 
 
@@ -218,3 +219,49 @@ def test_a_merged_image_was_recorded_tile_by_tile(opened):
     assert outline(how.recording)[1] == "  LOOP tile x6"
     # The stage was at each tile's place, not at the middle of them.
     assert "stage" not in [s.part for s in how.recording.settings]
+
+
+# --- the focus ----------------------------------------------------------------------------
+
+
+def focused(runs, config='<Autofocus-config FocusRange="1e-05" AFSubsystemName="AFC" />'):
+    element = ET.fromstring(
+        '<Element><Data><Image><Attachment Name="HardwareSetting">'
+        f"<ATLCameraSettingDefinition>{config}</ATLCameraSettingDefinition></Attachment>"
+        f'<Attachment Name="AutoFocusTracking" ZDevice="z-wide">{runs}</Attachment>'
+        "</Image></Data></Element>"
+    )
+    nothing = LeicaAcquisition(GENERIC, None, None, None, autofocus=autofocus_runs(element))
+    z = {"Z": LeicaDimension("Z", 1, 0.0009, 0.0, "m")}
+    return recorded(["c", "y", "x"], Stamped(PLANE, [3]), None, nothing, [None], z, None)
+
+
+def test_a_search_for_the_focus_is_a_routine_before_the_data():
+    recording = focused('<Run Success="1" FocusPos="0.000909711" />').recording
+    routine, data = recording.do
+    assert (recording.how.value, routine.name, routine.parts) == ("IN_TURN", "Autofocus", ("stage",))
+    assert text(routine.found[0].z) == "909.711 μm"
+    assert routine.description == (
+        "LAS X searched for the focus with AFC by moving z-wide over a range of 10 um."
+    )
+    # What it found is not where the stage was.
+    assert (data.kind, text(data.settings[0].z)) == ("HOLD", "900 μm")
+    assert text(data.at) == "0 s"
+
+
+def test_a_search_that_failed_found_nothing():
+    [routine, _] = focused('<Run Success="0" FocusPos="0" />').recording.do
+    assert routine.found is None
+    assert routine.description.endswith("It found none.")
+
+
+def test_of_several_searches_it_is_not_said_when_each_was():
+    recording = focused('<Run Success="1" FocusPos="0.0009" /><Run Success="0" />').recording
+    [routine, _] = recording.do
+    assert (recording.how.value, routine.found) == ("UNKNOWN", None)
+    assert "2 times" in routine.description
+    assert "1 of them found none" in routine.description
+
+
+def test_a_search_that_was_only_set_up_is_not_recorded():
+    assert focused("").recording.kind == "HOLD"

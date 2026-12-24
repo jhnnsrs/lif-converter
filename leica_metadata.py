@@ -391,6 +391,50 @@ def leica_scan(image_el: ET.Element) -> LeicaScan | None:
 
 
 # ---------------------------------------------------------------------------
+# Autofocus
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class LeicaAutofocus:
+    """The searches for the focus that ran for an image."""
+
+    #: Where each found it, in metres; None for one that did not.
+    found: tuple[float | None, ...]
+    device: str | None = None  # what moved, e.g. "z-wide"
+    system: str | None = None  # what searched, e.g. "AFC"
+    range_m: float | None = None
+    #: Which channels, times and positions it was set up for, in LAS X's own words.
+    scope: tuple[str, ...] = ()
+
+
+def autofocus_runs(image_el: ET.Element) -> LeicaAutofocus | None:
+    """What `AutoFocusTracking` says ran. An `Autofocus-config` alone is only how it was set up:
+    LAS X writes one for images that nothing was ever focused for."""
+    tracking = next(
+        (a for a in image_el.iter("Attachment") if a.get("Name") == "AutoFocusTracking"), None
+    )
+    runs = [] if tracking is None else tracking.findall("Run")
+    if tracking is None or not runs:
+        return None
+    top = hardware_setting(image_el)
+    config = None if top is None else next(top.iter("Autofocus-config"), None)
+    words = (
+        attr_text(config, name)
+        for name in ("AFAnalyseTypeName", "WorkflowTimelapseName", "WorkflowXYName")
+    )
+    return LeicaAutofocus(
+        found=tuple(
+            attr_float(run, "FocusPos") if attr_flag(run, "Success") else None for run in runs
+        ),
+        device=attr_text(tracking, "ZDevice"),
+        system=attr_text(config, "AFSubsystemName"),
+        range_m=attr_float(config, "FocusRange") or None,
+        scope=tuple(word for word in words if word),
+    )
+
+
+# ---------------------------------------------------------------------------
 # Channels
 # ---------------------------------------------------------------------------
 

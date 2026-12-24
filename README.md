@@ -62,6 +62,9 @@ The order of the blocks is the order LAS X scanned in, from its `SequentialMode`
 - **Detectors** carry gain and offset, and whether they counted photons or integrated. One with a time gate reads once per laser pulse, from
   when the gate opened for as long as it was open. A non-descanned detector (RLD, DIVE) takes
   the light straight off the objective, a transmitted one (TLD) sits behind the sample.
+- **Autofocus** is a routine before the data, with where it found the focus. That is not taken for
+  where the stage was: the file does not say that it stayed there. Only a search that ran is
+  there (`AutoFocusTracking`), never one that was only set up (`Autofocus-config`).
 - **Spectra.** An emission scan moves the detector's band, an excitation scan the laser it
   names. Where the file does not say which part moved, the wavelength is only what it claims.
 - **Lifetime images.** A raw TCSPC recording cannot be decompressed, so it is skipped. The

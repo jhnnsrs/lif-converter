@@ -32,9 +32,11 @@ from leica_legacy import (
     legacy_system_name,
 )
 from leica_metadata import (
+    LeicaAutofocus,
     LeicaChannel,
     LeicaScan,
     LeicaSystem,
+    autofocus_runs,
     leica_channels,
     leica_scan,
     leica_system,
@@ -207,6 +209,8 @@ class LeicaAcquisition:
     sequence: int | None = None
     #: Whether the file says that a scan was made in one go: all its detectors at once.
     at_once: bool = False
+    #: The searches for the focus that ran, not those that were only set up.
+    autofocus: LeicaAutofocus | None = None
 
     @property
     def scanned(self) -> bool:
@@ -257,4 +261,5 @@ def read_acquisition(image_el: ET.Element) -> LeicaAcquisition:
         widefield=widefield,
         sequence=sequential_mode(image_el),
         at_once=scan is not None and not legacy and len(sequential_definitions(image_el)) < 2,
+        autofocus=autofocus_runs(image_el),
     )

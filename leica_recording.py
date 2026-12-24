@@ -26,9 +26,12 @@ from mikro.api.schema import (
     ClaimInput,
     ClaimKind,
     Combination,
+    KnownBy,
     LightPathInstrumentInput,
     LinearValueInput,
     ReadInput,
+    RoutineInput,
+    StageSettingsInput,
 )
 
 from leica_instruments import LeicaAcquisition
@@ -36,6 +39,7 @@ from leica_metadata import (
     BETWEEN_LINES,
     BETWEEN_STACKS,
     Averages,
+    LeicaAutofocus,
     LeicaChannel,
     LeicaDimension,
     nm,
@@ -379,7 +383,7 @@ def recorded(
         path, around_all = plain.path, merged([plain.set, around_all])
     stated = _claims(channels, scanned, acquisition)
     if len(path.elements) == 1 and not (
-        around_all["stage"] or frames.axes or merge_of is not None
+        around_all["stage"] or frames.axes or merge_of is not None or acquisition.autofocus
     ):
         return Recorded(started_at=frames.started_at, stated=stated)
 
@@ -466,9 +470,41 @@ def recorded(
     tree = timed(outer, starts, do, order)
     if merge_of is not None:
         tree = repeated("tile", int(merge_of.sizes.get("M", 1)), tree)
-    return Recorded(
-        instrument(path), around(around_all, kinds, tree), frames.started_at, stated
+    recording = around(around_all, kinds, tree)
+    if acquisition.autofocus is not None and "stage" in kinds:
+        recording = _focused(acquisition.autofocus, recording, frames.started_at is not None)
+    return Recorded(instrument(path), recording, frames.started_at, stated)
+
+
+def _focused(autofocus: LeicaAutofocus, recording: Block, dated: bool) -> Block:
+    """The recording, with the search for the focus that ran before it.
+
+    What it found is not taken for where the stage was: LAS X does not say it stayed there. Of
+    several searches it does not say which came before which frame, so only that they ran.
+    """
+    runs = autofocus.found
+    once = len(runs) == 1
+    failed = sum(z is None for z in runs)
+    said = [
+        "LAS X searched for the focus" + ("" if once else f" {len(runs)} times"),
+        autofocus.system and f"with {autofocus.system}",
+        autofocus.device and f"by moving {autofocus.device}",
+        autofocus.range_m and f"over a range of {um(autofocus.range_m)}",
+    ]
+    description = " ".join(part for part in said if part) + "."
+    if autofocus.scope:
+        description += f" Set up for {', '.join(autofocus.scope)}."
+    if failed:
+        description += " It found none." if once else f" {failed} of them found none."
+    found = None
+    if once and not failed:
+        found = (StageSettingsInput(part="stage", z=constant(um(runs[0]), KnownBy.MEASURED)),)
+    routine = RoutineInput(
+        name="Autofocus", parts=("stage",), description=description, found=found
     )
+    # `startedAt` is the first frame's stamp: the search was before it, however long it took.
+    first = grouped(recording, at=constant("0 s")) if dated else recording
+    return grouped([routine, first], IN_TURN if once else UNKNOWN)
 
 
 #: How often LAS X says a frame was averaged that was recorded until somebody stopped it.
