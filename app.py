@@ -1399,6 +1399,7 @@ def convert_tile(
         (centre.x, centre.y) if centre else None,
         merge_of=merge_of,
         packed=packed_samples,
+        calculated=made_by is not acquisition,
     )
 
     dataset = mikro.create_array_dataset(

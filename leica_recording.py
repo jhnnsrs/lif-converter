@@ -25,6 +25,7 @@ import numpy as np
 from mikro.api.schema import (
     ClaimInput,
     ClaimKind,
+    Combination,
     LightPathInstrumentInput,
     LinearValueInput,
     ReadInput,
@@ -42,6 +43,8 @@ from leica_metadata import (
 )
 from recorded import (
     IN_TURN,
+    MEAN,
+    SUM,
     TOGETHER,
     UNKNOWN,
     Block,
@@ -282,6 +285,7 @@ def _reads(
     kinds: Mapping[str, str],
     gives: tuple[str, ...] | None,
     dwell: float | None,
+    combined: Combination | None,
 ) -> list[Block]:
     """What a step's detectors read at once; those that count only at a time within every laser
     pulse, or time each photon after it, do so once per pulse."""
@@ -317,6 +321,7 @@ def _reads(
                 pulsed,
                 TOGETHER,
                 every=constant(seconds(1 / rate)) if rate else None,
+                combined=combined,
             )
         )
     return each
@@ -337,14 +342,17 @@ def recorded(
     *,
     merge_of: Any | None = None,
     packed: bool = False,
+    calculated: bool = False,
 ) -> Recorded:
     """How this image, or this tile of it, was recorded.
 
     ``dims``: the dataset's axes. ``channels``: along its ``c``; those the photons came
     through, for an image calculated from them. ``centre``: where the stage was, in um.
     ``merge_of``: the scan whose tiles were stitched into it, which says when; ``packed``: its
-    channels are the samples of one pixel.
+    channels are the samples of one pixel; ``calculated``: from the photons, as a lifetime is,
+    so no value of it is a sum or a mean of what was read.
     """
+    summed, mean = (None, None) if calculated else (SUM, MEAN)
     stacks = acquisition.scanned and acquisition.sequence == BETWEEN_STACKS
     frames = frames_of(image, tile, stacks_in_turn=stacks)
     kept = tuple(axis for axis in frames.axes if axis in dims)
@@ -407,7 +415,8 @@ def recorded(
         gives = ("c", line, pixel)
 
     def reads(step: Step) -> list[Block]:
-        return _reads(step, channels, lights, dims, kinds, gives, dwell if pointwise else None)
+        each = dwell if pointwise else None
+        return _reads(step, channels, lights, dims, kinds, gives, each, summed)
 
     def pixels(step: Step) -> Block:
         """One line of a step, as often as it was averaged."""
@@ -416,15 +425,19 @@ def recorded(
         block = over(
             [pixel], found, TOGETHER, every=constant(seconds(dwell)) if gated else None
         )
-        block = repeated("line accumulation", step.averages.line_accumulation, block)
-        return repeated("line average", step.averages.line, block)
+        block = repeated(
+            "line accumulation", step.averages.line_accumulation, block, combined=summed
+        )
+        return repeated("line average", step.averages.line, block, combined=mean)
 
     def framed(averages: Averages, do: Do, how: Any = None) -> Block:
         """A frame, as often as it was averaged."""
         block = over([line], do, how)
-        block = repeated("frame accumulation", averages.frame_accumulation, block)
+        block = repeated(
+            "frame accumulation", averages.frame_accumulation, block, combined=summed
+        )
         times = averages.frame if averages.frame != UNLIMITED else None
-        return repeated("frame average", times, block)
+        return repeated("frame average", times, block, combined=mean)
 
     def in_turn(blocks: Sequence[Block], ats: Sequence[Any]) -> list[Block]:
         return [

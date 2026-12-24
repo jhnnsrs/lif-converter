@@ -54,10 +54,12 @@ The order of the blocks is the order LAS X scanned in, from its `SequentialMode`
   identifiers.
 - **Said once.** What every setting had alike is held around all of them, with where the stage
   was. What only one of them had is held around that one.
-- **Averages** of lines and frames are loops the data does not show.
+- **Averages** of lines and frames are loops the data does not show, and say whether their turns
+  were averaged (`MEAN`) or added up (`SUM`), as those of a laser's pulses are. An image calculated
+  from the photons says neither.
 - **Lasers** carry their intensity and, where the file has it, their power. A tunable laser's
   wavelength is a setting, a fixed line's belongs to the laser.
-- **Detectors** carry gain and offset. One with a time gate reads once per laser pulse, from
+- **Detectors** carry gain and offset, and whether they counted photons or integrated. One with a time gate reads once per laser pulse, from
   when the gate opened for as long as it was open. A non-descanned detector (RLD, DIVE) takes
   the light straight off the objective, a transmitted one (TLD) sits behind the sample.
 - **Spectra.** An emission scan moves the detector's band, an excitation scan the laser it

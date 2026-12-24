@@ -12,6 +12,7 @@ from collections.abc import Sequence
 from dataclasses import replace
 
 from mikro.api.schema import (
+    DetectorMode,
     LightRole,
     ObjectiveImmersion,
     ObjectiveNominalInput,
@@ -156,7 +157,15 @@ def _splitter(
     return None, []
 
 
+#: What LAS X calls a detector's modes, and what it did in them.
+_MODES = {
+    "photoncounting": DetectorMode.COUNTING.value,
+    "photonintegration": DetectorMode.INTEGRATING.value,
+}
+
+
 def _detector(path: PathBuilder, detector: LeicaDetector) -> str:
+    mode = _MODES.get(slug(detector.mode or "").replace("-", ""))
     return path.add(
         PathDetectorInput(
             id=slug(detector.name) or "detector",
@@ -169,7 +178,9 @@ def _detector(path: PathBuilder, detector: LeicaDetector) -> str:
         offset=detector.offset,
         dead_time=seconds(detector.dead_time_s),
         time_resolution=seconds(detector.time_resolution_s),
-        named={"AcquisitionModeName": word(detector.mode)},
+        mode=word(mode),
+        # What it is called where that does not say what it does.
+        named=None if mode else {"AcquisitionModeName": word(detector.mode)},
     )
 
 

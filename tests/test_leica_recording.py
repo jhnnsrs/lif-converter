@@ -52,6 +52,7 @@ def outline(block, depth=0):
     else:
         what = ""
     order = f" {block.how.value}" if getattr(block, "how", None) else ""
+    order += f" {block.combined.value}" if getattr(block, "combined", None) else ""
     lines = [f"{'  ' * depth}{block.kind}{what and f' {what}'}{order}"]
     for inner in getattr(block, "do", None) or ():
         lines += outline(inner, depth + 1)
@@ -127,13 +128,13 @@ def test_settings_changed_between_lines_are_in_every_line(opened):
         "HOLD scanner stage pinhole",
         "  LOOP y IN_TURN",
         "    HOLD laser-488",
-        "      LOOP line average x2",
+        "      LOOP line average x2 MEAN",
         "        LOOP x TOGETHER",
         "          READ hyd-smd-2 -> [0]",
         "          READ hyd-5 -> [1]",
         "          READ pmt-trans -> [2]",
         "    HOLD laser-590",
-        "      LOOP line average x2",
+        "      LOOP line average x2 MEAN",
         "        LOOP x",
         "          READ hyd-smd-4 -> [3]",
     ]

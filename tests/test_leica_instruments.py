@@ -180,6 +180,12 @@ def test_the_uv_diode_goes_around_the_aobs_the_white_light_through_it(stellaris)
     assert [i.value for i in by_id(path, "hyd-s-1").identifiers] == ["1L001"]
 
 
+def test_a_hybrid_detector_says_that_it_counted(stellaris):
+    acquisition, channels = I.read_acquisition(stellaris), I.read_channels(stellaris)
+    said = acquisition.lights(channels)[0].set["hyd-s-1"]
+    assert said["mode"].text == "COUNTING" and not said.get("named")
+
+
 def test_a_non_descanned_detector_takes_the_light_off_the_objective():
     element = image(
         channel(None, "HyD RLD 1"),
