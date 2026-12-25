@@ -2,6 +2,54 @@
 
 <!-- version list -->
 
+## v2.0.0 (2026-12-25)
+
+### Build System
+
+- Need the released mikro 17 and arkitekt 19.10
+  ([`167d32d`](https://github.com/jhnnsrs/lif-converter/commit/167d32d78e9e67af9a9badbc99de3c75e99f68f5))
+
+### Features
+
+- A dataset is recorded with one instrument, whatever goes through it
+  ([`25f4aae`](https://github.com/jhnnsrs/lif-converter/commit/25f4aae61c998a585a610c557c264f8cd960b84b))
+
+- A pinhole's Airy units are stated of it, with the wavelength they are for
+  ([`b02bb95`](https://github.com/jhnnsrs/lif-converter/commit/b02bb95d6db6c2f06fdcb77f8022b225988a0a40))
+
+- A pulse rate worked out from the pulse picker says so
+  ([`779cd72`](https://github.com/jhnnsrs/lif-converter/commit/779cd72c5c1847077e7a658b96c28a05d0d9346e))
+
+- A pulsed STED laser keeps the delay LAS X wrote of it
+  ([`f7f5b23`](https://github.com/jhnnsrs/lif-converter/commit/f7f5b2394cce2c5a153e228d111a52698898412b))
+
+- An autofocus that ran is a routine of the recording, with what it found
+  ([`d1c4059`](https://github.com/jhnnsrs/lif-converter/commit/d1c405926145817c2e532a51cfcd137b8370987e))
+
+- An image says once what it was recorded with, and how
+  ([`95db9df`](https://github.com/jhnnsrs/lif-converter/commit/95db9dfb261421340a6bb263cdbe851e06afec21))
+
+- What dimmed each laser, a FRAP's bleaching, THUNDER's LEDs and exposures, and deconvolved images
+  as results
+  ([`d430606`](https://github.com/jhnnsrs/lif-converter/commit/d43060640b09ad339479d0cc66639a2206fd0a76))
+
+- What the makers' data sheets say of a part fills what the file leaves open
+  ([`34ff8c0`](https://github.com/jhnnsrs/lif-converter/commit/34ff8c0a255609e4fb122c91965c64d1fe6890ec))
+
+- **recording**: Averaged and accumulated lines say so, and detectors how they worked
+  ([`62ac6a2`](https://github.com/jhnnsrs/lif-converter/commit/62ac6a2d2e6d3fa9d0aeafafa6788122754a1436))
+
+### Refactoring
+
+- A measured list says its unit, as in the sibling converters
+  ([`665be11`](https://github.com/jhnnsrs/lif-converter/commit/665be1124b92b3c9895df46a60bd69fd95db919e))
+
+### Testing
+
+- The micro sign kanne writes
+  ([`60e0bf4`](https://github.com/jhnnsrs/lif-converter/commit/60e0bf4893426406964e1a0ea9f88dadd988ca43))
+
+
 ## v1.3.0 (2026-12-22)
 
 ### Bug Fixes
