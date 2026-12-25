@@ -232,7 +232,7 @@ def test_a_stack_says_where_and_when_each_plane_was(opened):
     image = next(i for i in opened("25007720") if "Z" in i.dims)
     how = of(image).recording
     [stage] = [s for s in how.settings if s.kind == "STAGE"]
-    assert text(stage.z) == "z: -195.7247 um + 5.00011333333 um".replace("um", "μm")
+    assert text(stage.z) == "z: -195.7247 um + 5.00011333333 um".replace("um", "µm")
     [planes] = how.do
     assert (planes.over[0].axis, text(planes.starts)[:2]) == ("z", [0, 3.614])
 
@@ -321,12 +321,12 @@ def test_a_search_for_the_focus_is_a_routine_before_the_data():
     recording = focused('<Run Success="1" FocusPos="0.000909711" />').recording
     routine, data = recording.do
     assert (recording.how.value, routine.name, routine.parts) == ("IN_TURN", "Autofocus", ("stage",))
-    assert text(routine.found[0].z) == "909.711 μm"
+    assert text(routine.found[0].z) == "909.711 µm"
     assert routine.description == (
         "LAS X searched for the focus with AFC by moving z-wide over a range of 10 um."
     )
     # What it found is not where the stage was.
-    assert (data.kind, text(data.settings[0].z)) == ("HOLD", "900 μm")
+    assert (data.kind, text(data.settings[0].z)) == ("HOLD", "900 µm")
     assert text(data.at) == "0 s"
 
 
