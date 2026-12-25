@@ -8,10 +8,10 @@ what an OME translation drops: which sequential setting and detector recorded ea
 channel, its laser lines, the pinhole in Airy units, the display window LAS X showed it
 in, and where the stage put every tile. See `leica_metadata`.
 
-Everything the file says about an image is pinned to a *coordinate*: facts true of the
-whole image (the Leica XML record, the stand, the objective, the scanner, the stage, when
-it was acquired) hang off the anchor that pins no axis; facts true of one channel (its
-histogram, dye, detector, laser lines, instrument) hang off that channel's anchor.
+What the file says of an image (the Leica XML record) is kept with the file, under the
+image's own identifier (`keep_record`). What it was recorded with and how is said once, of
+the dataset. Facts true of one channel (its histogram, its dye) hang off that channel's
+anchor.
 Physical scale is an edge, not a property. An image shares the file's micrometer world
 only where the file says where it sits along EVERY spatial axis it has: x and y, and z
 for a stack (`world_offsets`). Sharing a space is the claim that positions in it compare,
@@ -54,7 +54,6 @@ import xarray as xr
 from arkitekt import App, DescriptorOperator, Requires, Task, run
 from mikro import Mikro, build_pyramid, canonical, scales_from, space_3d
 from mikro.api.schema import (
-    AcquisitionMetadataInput,
     ArrayDataset,
     AxisAnchorInput,
     AxisType,
@@ -436,8 +435,8 @@ def stage_centre(image: Any, tile: int | None, scan: LeicaScan | None) -> StageC
     no centre at all. x and y stay unplaced rather than piling every image onto (0, 0).
 
     Leica's flips apply to the TileScanInfo positions, in which they are recorded. The
-    scan-wide flags describe the scanner rather than the stage, so they are kept as
-    settings on the anchor and not applied here.
+    scan-wide flags describe the scanner rather than the stage, so they are not
+    applied here; the record kept with the file has them.
     """
     info = image.tilescan
     if info is not None and len(info):
@@ -1319,36 +1318,38 @@ def packs_one_pixel(packed_samples: bool, channels: int, dtype: Any) -> bool:
     return packed_samples and channels in (3, 4) and np.dtype(dtype) == np.uint8
 
 
-def image_anchor(
+def series_of(image: Any, tile: int | None) -> str:
+    """What names this image (or tile) within its file: Leica's own UniqueID of it, which
+    survives a reader that lists images in another order."""
+    return (image.uuid or image.path) + (f":{tile}" if tile is not None else "")
+
+
+def keep_record(
+    mikro: Mikro,
     file: File,
     image: Any,
     tile: int | None,
     acquisition: LeicaAcquisition,
     centre: StageCentre | None,
     scale_note: str | None,
-) -> CoordinateAnchorInput:
-    """What the file says of the whole image (or tile), on the anchor that pins no axis:
-    Leica's own XML record, and what this converter had to assume of it.
-
-    **No label.** A channel label names a channel and goes on that channel's anchor
-    (`channel_anchors`); the image's name is the dataset's name, and stated here it would
-    read as a channel called "Series002".
-    """
-    return CoordinateAnchorInput(
-        axis_anchors=(),
-        acquisition_metadata=AcquisitionMetadataInput(
-            format="leica-lif",
-            metadata_string=image_record(
-                file.name,
-                str(file.id),
-                image.path,
-                image.uuid,
-                tile,
-                image.xml_element,
-                software=acquisition.system.software if acquisition.system else None,
-                scale_note=scale_note,
-                position_source=centre.source if centre else None,
-            ),
+) -> None:
+    """Put what the file says of this image (or tile) on the file: Leica's own XML record,
+    and what this converter had to assume of it. It is the file's to say, so the dataset
+    reaches it over its source file and carries no copy."""
+    mikro.set_file_metadata(
+        file=file.id,
+        series_identifier=series_of(image, tile),
+        format="leica-lif",
+        metadata_string=image_record(
+            file.name,
+            str(file.id),
+            image.path,
+            image.uuid,
+            tile,
+            image.xml_element,
+            software=acquisition.system.software if acquisition.system else None,
+            scale_note=scale_note,
+            position_source=centre.source if centre else None,
         ),
     )
 
@@ -1417,10 +1418,8 @@ def convert_tile(
     name = f"{file.name} - {image.path}" + (f" (tile {tile})" if tile is not None else "")
 
     axes = axes_for(data, types=dict.fromkeys(extra_types, "INDEX"), long_names=AXIS_LONG_NAMES)
-    anchors = [
-        image_anchor(file, image, tile, acquisition, centre, scale_note),
-        *channel_anchors(specs),
-    ]
+    anchors = channel_anchors(specs)
+    keep_record(mikro, file, image, tile, acquisition, centre, scale_note)
 
     offsets = world_offsets(centre, scale, data, leica_dims) if scale is not None else None
 
@@ -1488,14 +1487,12 @@ def convert_tile(
         recording=how.recording,
         started_at=how.started_at,
         stated=how.stated,
-        # The link back to the bytes these arrays were read out of. The identifier is
-        # Leica's own UniqueID of the image, plus the tile — what survives a reader that
-        # lists images in another order.
+        # The link back to the bytes these arrays were read out of, and to what the file
+        # says of them (`keep_record`).
         source_files=[
             SourceFileInput(
                 file=file.id,
-                series_identifier=(image.uuid or image.path)
-                + (f":{tile}" if tile is not None else ""),
+                series_identifier=series_of(image, tile),
                 # liffile hands back the stored values and this converter only renames
                 # and reorders axes: the histograms are true of the file too.
                 value_relation=ValueRelation.IDENTICAL,

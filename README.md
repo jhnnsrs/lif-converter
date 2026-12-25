@@ -15,8 +15,9 @@ with [liffile](https://pypi.org/project/liffile/):
   one plane at a time. Nothing is decoded into RAM, and the whole file is never copied to
   a scratch Zarr. Only pyramid level 1 (¼ of the base, ⅛ for a z-stack) is persisted,
   next to the download, so that the coarser levels do not each re-read the base.
-- **Leica's own metadata.** The image's XML element goes on the image anchor verbatim,
-  as its acquisition metadata (`format: "leica-lif"`), and each channel anchor gets its dye.
+- **Leica's own metadata.** The image's XML element is kept verbatim with the file, under
+  the image's identifier (`setFileMetadata`, `format: "leica-lif"`), and each channel anchor
+  gets its dye.
   What the microscope was and did is the dataset's [recording](#recordings).
   `leica_metadata.py` documents where in the XML each fact lives.
 - **Leica-derived display.** Each channel is drawn in its LAS X LUT colour and opens on

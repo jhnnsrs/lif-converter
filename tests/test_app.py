@@ -684,17 +684,28 @@ def test_a_composed_scene_is_each_datasets_default():
     assert nominations == [{"lens": "lens", "scene": "s1"}] * 2
 
 
-def test_the_image_anchor_carries_no_channel_label(monkeypatch):
-    """The image's name is the dataset's; as a label it read as a channel called "Series002"."""
+def test_the_record_goes_on_the_file_under_the_name_the_dataset_links_to(monkeypatch):
+    """What the file says of an image is the file's: found over the dataset's source file."""
     from types import SimpleNamespace
 
     monkeypatch.setattr(M, "image_record", lambda *args, **notes: "{}")
     file = SimpleNamespace(name="x.lif", id="3")
     image = SimpleNamespace(path="Series002", uuid=None, xml_element=None, name="Series002")
     nothing = M.LeicaAcquisition(M.GENERIC, None, None, None)
-    anchor = M.image_anchor(file, image, None, nothing, None, None)
-    assert anchor.axis_anchors == ()
-    assert anchor.label is None
+    calls = []
+    M.keep_record(_RecordingMikro(calls), file, image, 3, nothing, None, None)
+    assert calls == [
+        (
+            "set_file_metadata",
+            {
+                "file": "3",
+                "series_identifier": M.series_of(image, 3),
+                "format": "leica-lif",
+                "metadata_string": "{}",
+            },
+        )
+    ]
+    assert M.series_of(image, 3) == "Series002:3"
 
 
 def test_no_stage_centre_from_a_zero_stage():
