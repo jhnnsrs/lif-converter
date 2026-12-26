@@ -2,6 +2,19 @@
 
 <!-- version list -->
 
+## v2.1.0 (2026-12-26)
+
+### Build System
+
+- Needs the mikro client 17.2, which keeps a file's header with the file
+  ([`56c6c8c`](https://github.com/jhnnsrs/lif-converter/commit/56c6c8cea7b371b279503efcdd0fe53779890f92))
+
+### Features
+
+- What the file says of itself is kept with the file
+  ([`5265c94`](https://github.com/jhnnsrs/lif-converter/commit/5265c94c9066f759f3748f966ab10a74ac2a8b1b))
+
+
 ## v2.0.0 (2026-12-25)
 
 ### Build System
