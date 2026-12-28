@@ -2,6 +2,19 @@
 
 <!-- version list -->
 
+## v2.2.0 (2026-12-28)
+
+### Build System
+
+- Lock mikro 17.3 and kanne 2.8
+  ([`00d60b0`](https://github.com/jhnnsrs/lif-converter/commit/00d60b03c1d9cac1561ac1ce030751fb8d1d4a78))
+
+### Features
+
+- A counting detector's values are in photons
+  ([`fd86cfd`](https://github.com/jhnnsrs/lif-converter/commit/fd86cfdf38da2e9c8518c9f0a80356cb411aa5fc))
+
+
 ## v2.1.1 (2026-12-28)
 
 ### Bug Fixes
