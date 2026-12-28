@@ -532,6 +532,11 @@ def bleach_before(image_el: ET.Element, frames: int) -> Bleach | None:
     return Bleach(lines, int(count), each)
 
 
+def was_processed(image_el: ET.Element) -> bool:
+    """Whether LAS X says it calculated this image."""
+    return image_el.find("./Data/Image/Attachment/ProcessingHistory") is not None
+
+
 def calculated_from(image_el: ET.Element) -> str | None:
     """The `UniqueID` of the image LAS X calculated this one from by deconvolution."""
     history = image_el.find("./Data/Image/Attachment/ProcessingHistory")

@@ -8,12 +8,14 @@ can only confirm that reading; the checks that matter for those are the ones at 
 that a layout they do not expect degrades rather than fails.
 """
 
+import dataclasses
 import xml.etree.ElementTree as ET
 
 import pytest
 
 import leica_instruments as I
 import leica_metadata as L
+from light_path import counted_photons
 
 # --- fixtures ------------------------------------------------------------------------
 
@@ -185,6 +187,18 @@ def test_a_hybrid_detector_says_that_it_counted(stellaris):
     acquisition, channels = I.read_acquisition(stellaris), I.read_channels(stellaris)
     said = acquisition.lights(channels)[0].set["hyd-s-1"]
     assert said["mode"].text == "COUNTING" and not said.get("named")
+
+
+def test_only_a_count_that_was_not_averaged_is_in_photons(stellaris):
+    counted = I.read_channels(stellaris)[0]
+
+    def photons(offset: float = 0.0, **averages: float) -> bool:
+        detector = dataclasses.replace(counted.detector, offset=offset)
+        once = L.Averages(**{"line": 1, "line_accumulation": 1, "frame": 1, **averages})
+        return counted_photons(dataclasses.replace(counted, detector=detector, averages=once))
+
+    assert photons() and photons(line_accumulation=3) and photons(offset=-0.0067)
+    assert not (photons(line=2) or photons(frame=4) or photons(offset=5))
 
 
 def test_a_non_descanned_detector_takes_the_light_off_the_objective():

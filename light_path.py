@@ -229,8 +229,26 @@ _MODES = {
 }
 
 
+def _mode(detector: LeicaDetector) -> str | None:
+    return _MODES.get(slug(detector.mode or "").replace("-", ""))
+
+
+def counted_photons(channel: LeicaChannel) -> bool:
+    """Whether a value of it is a number of photons. An average is none, nor is a count with
+    an offset; accumulated lines and frames were added up, and are one still."""
+    detector, averages = channel.detector, channel.averages
+    return (
+        detector is not None
+        and _mode(detector) == DetectorMode.COUNTING.value
+        # LAS X writes a zero as -0.0067, too.
+        and abs(detector.offset or 0) < 0.05
+        and averages is not None
+        and averages.line == averages.frame == 1
+    )
+
+
 def _detector(path: PathBuilder, detector: LeicaDetector) -> str:
-    mode = _MODES.get(slug(detector.mode or "").replace("-", ""))
+    mode = _mode(detector)
     return path.add(
         DetectorInput(
             id=slug(detector.name) or "detector",

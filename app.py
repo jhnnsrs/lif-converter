@@ -68,6 +68,8 @@ from mikro.api.schema import (
     Scene,
     SourceFileInput,
     ValueHistogramInput,
+    ValueMeaningInput,
+    ValueQuantity,
     ValueRelation,
 )
 from mikro.arkitekt.specs import EXTENSION
@@ -89,9 +91,10 @@ from leica_metadata import (
     calculated_from,
     dimensions,
     image_record,
+    was_processed,
 )
 from leica_recording import recorded
-from light_path import lifetime_channels
+from light_path import counted_photons, lifetime_channels
 from logos import declare_logos, logo_of
 
 logger = logging.getLogger(__name__)
@@ -853,13 +856,19 @@ def deconvolved_from(images: Sequence[Any]) -> dict[int, int]:
     return found
 
 
-def channel_anchors(specs: Sequence[ChannelSpec]) -> list[CoordinateAnchorInput]:
-    """One anchor per channel: its contrast window and its identity."""
+def channel_anchors(
+    specs: Sequence[ChannelSpec], *, as_read: bool
+) -> list[CoordinateAnchorInput]:
+    """One anchor per channel: its contrast window, its identity, and that it is in photons
+    where a detector counted them and LAS X left the values `as_read`."""
     return [
         CoordinateAnchorInput(
             axis_anchors=(AxisAnchorInput(axis="c", value=spec.index),),
             value_histogram=spec.histogram,
             label=LabelInput(label=spec.label),
+            meaning=ValueMeaningInput(quantity=ValueQuantity.SIGNAL, unit="photon")
+            if as_read and spec.leica and counted_photons(spec.leica)
+            else None,
         )
         for spec in specs
     ]
@@ -1418,7 +1427,14 @@ def convert_tile(
     name = f"{file.name} - {image.path}" + (f" (tile {tile})" if tile is not None else "")
 
     axes = axes_for(data, types=dict.fromkeys(extra_types, "INDEX"), long_names=AXIS_LONG_NAMES)
-    anchors = channel_anchors(specs)
+    anchors = channel_anchors(
+        specs,
+        # A merge blends its tiles where they overlap.
+        as_read=source is None
+        and merge_of is None
+        and data.dtype.kind in "iu"
+        and not was_processed(image.xml_element),
+    )
     keep_record(mikro, file, image, tile, acquisition, centre, scale_note)
 
     offsets = world_offsets(centre, scale, data, leica_dims) if scale is not None else None

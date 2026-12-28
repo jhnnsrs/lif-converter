@@ -72,8 +72,10 @@ The order of the blocks is the order LAS X scanned in, from its `SequentialMode`
   `INFERRED`, with that as the reason; a rate the file states is not.
   A pulsed STED laser keeps its `STEDDelayTimeOffset` under that name: the file does not say from
   when it counts, nor how long a pulse lasts, so no time of a pulse is made of it.
-- **Detectors** carry gain and offset, and whether they counted photons or integrated. One with a time gate reads once per laser pulse, from
-  when the gate opened for as long as it was open. A non-descanned detector (RLD, DIVE) takes
+- **Detectors** carry gain and offset, and whether they counted photons or integrated. Where one
+  counted, and nothing was averaged, offset, merged or processed, the values are in `photon`.
+  One with a time gate reads once per laser pulse, from when the gate opened for as long as it
+  was open. A non-descanned detector (RLD, DIVE) takes
   the light straight off the objective, a transmitted one (TLD) sits behind the sample.
 - **Filters.** The wheels that keep the lasers out of the detectors (`Notch FW`, `Polarization FW`)
   stand behind the pinhole, with what each had in the beam. A vortex plate shapes the STED beam it
