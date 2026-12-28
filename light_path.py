@@ -89,8 +89,7 @@ def _objective(path: PathBuilder, scan: LeicaScan | None) -> str | None:
         ObjectiveInput(
             id="objective",
             label=scan.objective_name and " ".join(scan.objective_name.split()),
-            identifiers=tuple(identifier(PartScope.PRODUCT, scan.objective_number))
-            or None,
+            identifiers=tuple(identifier(PartScope.PRODUCT, scan.objective_number)),
             nominal=ObjectiveNominalInput(
                 **filled(
                     {
@@ -237,8 +236,7 @@ def _detector(path: PathBuilder, detector: LeicaDetector) -> str:
             id=slug(detector.name) or "detector",
             label=detector.name or None,
             behaviour=f"leica/{slug(detector.model)}" if detector.model else None,
-            identifiers=tuple(identifier(PartScope.UNIT, detector.vendor_serial))
-            or None,
+            identifiers=tuple(identifier(PartScope.UNIT, detector.vendor_serial)),
         ),
         gain=detector.gain,
         offset=detector.offset,
