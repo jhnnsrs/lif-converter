@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v2.1.1 (2026-12-28)
+
+### Bug Fixes
+
+- A part without an identifier has an empty list of them
+  ([`fdc6f4f`](https://github.com/jhnnsrs/lif-converter/commit/fdc6f4f237fd72f33737722a4af85715e2869494))
+
+
 ## v2.1.0 (2026-12-26)
 
 ### Build System
